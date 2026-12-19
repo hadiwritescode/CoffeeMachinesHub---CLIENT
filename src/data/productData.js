@@ -73,7 +73,7 @@ export const REAL_PRODUCTS = [
     specs: [
       { label: 'Brand / Model', value: 'Nuova Simonelli Appia Life' },
       { label: 'Version', value: 'Standard Appia Life without display' },
-      { label: 'Condition', value: 'Brand new' },
+      { label: 'Condition', value: 'Brand New' },
       { label: 'Configuration', value: '2-Group' },
       { label: 'Finish', value: 'Black or White' },
       { label: 'Type', value: 'Commercial espresso machine' },

@@ -68,7 +68,7 @@ export const productImageAlt = (p, index = 0) => {
 };
 
 const shortValue = (label, value) => {
-  if (norm(label) === 'condition') return /brand new/i.test(value) ? 'Brand new' : 'Pre-Owned, serviced by our technicians';
+  if (norm(label) === 'condition') return /brand new/i.test(value) ? 'Brand New' : 'Pre-Owned, serviced by our technicians';
   const v = String(value || '').replace(/\s*\([^)]*\)/g, '').split(/[:;]/)[0].trim();
   return clip(v, 90);
 };
@@ -191,6 +191,10 @@ export const productJsonLd = (p) => {
   }
   if (!isQuoteProduct(p)) {
     data.offers = { '@type': 'Offer', url, priceCurrency: 'PKR', price: p.price, availability: p.soldOut ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock', itemCondition: isPreOwnedProduct(p) ? 'https://schema.org/UsedCondition' : 'https://schema.org/NewCondition', seller: { '@type': 'Organization', name: SITE_NAME } };
+  } else if (!isPreOwnedProduct(p)) {
+    // Quote listings have no public price, but a brand-new machine still needs NewCondition.
+    data.itemCondition = 'https://schema.org/NewCondition';
+    data.offers = { '@type': 'Offer', url, availability: p.soldOut ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', seller: { '@type': 'Organization', name: SITE_NAME } };
   }
   return data;
 };
