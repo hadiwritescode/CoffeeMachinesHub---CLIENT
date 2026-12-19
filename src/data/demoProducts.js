@@ -61,17 +61,12 @@ const A = (title, brand, noun, sub, extra = {}) => make({ title, brand, category
 const P = (title, brand, kind, groups, extra = {}) => make({ title, brand, category: PRE_OWNED, kind, groups, pre: true, sub: kind === 'grinder' ? 'Pre-Owned Grinders' : 'Pre-Owned Commercial Espresso Machines', ...extra });
 
 export const DEMO_PRODUCTS = [
-  // ----- Machines (15) -----
-  M('La Marzocco Linea PB 2-Group', 'La Marzocco', 2),
-  M('La Marzocco Linea PB 3-Group', 'La Marzocco', 3, 'multi'),
+  // ----- Machines (placeholder listings that do not yet have a photographed catalog match) -----
   M('La Marzocco GB5 2-Group', 'La Marzocco', 2),
   M('Nuova Simonelli Musica 1-Group', 'Nuova Simonelli', 1),
   M('Nuova Simonelli Appia II 3-Group', 'Nuova Simonelli', 3, 'multi'),
   M('Nuova Simonelli Aurelia Wave T3 2-Group', 'Nuova Simonelli', 2),
-  M('Victoria Arduino Eagle One 2-Group', 'Victoria Arduino', 2),
-  M('Victoria Arduino Eagle One 3-Group', 'Victoria Arduino', 3, 'multi'),
   M('Faema Emblema 3-Group', 'Faema', 3, 'multi'),
-  M('Faema E71E 2-Group', 'Faema', 2),
   M('Sanremo Opera 2-Group', 'Sanremo', 2),
   M('Rancilio Classe 9 USB 2-Group', 'Rancilio', 2),
   M('Rancilio Classe 5 USB 3-Group', 'Rancilio', 3, 'multi'),
