@@ -13,9 +13,9 @@ export const SHOP_CATEGORIES = [
   {
     name: 'Machines',
     slug: 'commercial-coffee-machines', // primary URL (was /category/machines, now a 301)
-    guides: [{ label: 'Commercial coffee machine price in Pakistan', path: '/blogs/commercial-coffee-machine-price-in-pakistan' }, { label: '1-group vs 2-group vs 3-group machines', path: '/blogs/1-group-vs-2-group-vs-3-group-espresso-machine' }, { label: 'Coffee machine repair & servicing in Lahore', path: '/blogs/coffee-machine-repair-servicing-lahore' }, { label: 'Commercial coffee machine in Islamabad', path: '/blogs/commercial-coffee-machine-islamabad-buying-guide' }, { label: 'Super-automatic vs semi-automatic machines', path: '/blogs/super-automatic-vs-semi-automatic-commercial-espresso-machine' }], // buying guides linked under the category intro
-    title: 'Commercial Espresso Machines in Pakistan | Coffee Machines Hub',
-    description: 'Italian commercial espresso machines for cafés, restaurants & hotels: La Marzocco, Sanremo, Simonelli. Price on request; free install in Lahore & Islamabad.',
+    guides: [{ label: '2026 Pakistan price guide', path: '/commercial-coffee-machine-prices-pakistan' }, { label: 'La Marzocco', path: '/brands/la-marzocco' }, { label: 'Nuova Simonelli', path: '/brands/nuova-simonelli' }, { label: 'Rancilio', path: '/brands/rancilio' }, { label: 'Lahore showroom', path: '/commercial-coffee-machines-lahore' }, { label: 'Islamabad showroom', path: '/commercial-coffee-machines-islamabad' }, { label: '1-group vs 2-group vs 3-group machines', path: '/blogs/1-group-vs-2-group-vs-3-group-espresso-machine' }], // buying guides linked under the category intro
+    title: 'Commercial Italian Espresso Machines | Coffee Machines Hub',
+    description: 'Italian commercial espresso machines in Pakistan for cafés and hotels. Lahore & Islamabad showrooms. Free delivery and installation. Ask for a quote.',
     h1: 'Commercial Espresso Machines',
     intro: 'Commercial coffee machines and espresso machines for cafés, restaurants, hotels and offices, from Italian brands such as La Marzocco, Sanremo, Nuova Simonelli, Victoria Arduino, Faema and Rancilio. Every machine is quoted on request, with Free Delivery & Installation in Lahore and Islamabad.',
     match: ['machines', 'espresso machine', 'commercial espresso machines', 'commercial coffee machine', 'coffee machine', 'multi group machines'],
@@ -29,9 +29,9 @@ export const SHOP_CATEGORIES = [
   {
     name: 'Grinders',
     slug: 'grinders',
-    guides: [{ label: 'Commercial coffee grinder price in Pakistan', path: '/blogs/commercial-coffee-grinder-price-in-pakistan' }, { label: 'Burr vs blade grinders', path: '/blogs/burr-grinder-vs-blade-grinder-pakistan' }], // buying guides linked under the category intro
-    title: 'Automatic Coffee Grinders in Pakistan | Coffee Machines Hub',
-    description: 'Commercial automatic coffee grinders from Mahlkönig and Fiorenzato, plus PUQpress automatic tampers, for cafés in Lahore, Islamabad and across Pakistan.',
+    guides: [{ label: 'Commercial coffee grinders in Pakistan', path: '/commercial-coffee-grinders-pakistan' }, { label: 'Commercial coffee grinder price in Pakistan', path: '/blogs/commercial-coffee-grinder-price-in-pakistan' }, { label: 'Burr vs blade grinders', path: '/blogs/burr-grinder-vs-blade-grinder-pakistan' }], // buying guides linked under the category intro
+    title: 'Shop Automatic Coffee Grinders | Coffee Machines Hub',
+    description: 'Shop commercial coffee grinders in Pakistan. Manual from PKR 80,000, automatic from PKR 180,000. Free delivery and installation in Lahore and Islamabad.',
     h1: 'Automatic Coffee Grinders',
     intro: 'On-demand commercial grinders from Mahlkönig and Fiorenzato and PUQpress automatic tampers, matched to your espresso machine and daily volume. Tell us your machine and cups per day and we will recommend the right grinder and share a written quote.',
     match: ['grinders', 'grinder', 'automatic coffee grinders', 'commercial grinders', 'tampers & dosing'],

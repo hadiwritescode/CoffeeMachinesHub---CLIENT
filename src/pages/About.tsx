@@ -113,9 +113,14 @@ const About: React.FC = () => {
             <span className="text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase mb-3 block">Brands We Supply</span>
             <h2 className="text-2xl md:text-4xl font-serif font-bold mb-6">Commercial brands you can rely on</h2>
             <ul className="flex flex-wrap gap-2">
-              {BRANDS.map((b) => (
-                <li key={b} className="px-4 py-2 rounded-full border border-nomad-gold/40 text-sm">{b}</li>
-              ))}
+              {BRANDS.map((b) => {
+                const href = b === 'La Marzocco' ? '/brands/la-marzocco' : b === 'Nuova Simonelli' ? '/brands/nuova-simonelli' : b === 'Rancilio' ? '/brands/rancilio' : '';
+                return (
+                  <li key={b} className="px-4 py-2 rounded-full border border-nomad-gold/40 text-sm">
+                    {href ? <Link to={href} className="hover:text-nomad-gold">{b}</Link> : b}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </section>

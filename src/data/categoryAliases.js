@@ -15,6 +15,11 @@ export const CATEGORY_ALIASES = {
   'pre-owned-coffee-machines': 'pre-owned',
   'used-coffee-machines': 'pre-owned',
   'preowned': 'pre-owned',
+  'drinkware': 'accessories',
+  'drink-ware': 'accessories',
+  'serveware': 'accessories',
+  'cups': 'accessories',
+  'mugs': 'accessories',
 };
 
 /** Real category slug for an alias, or null. Case-insensitive. */

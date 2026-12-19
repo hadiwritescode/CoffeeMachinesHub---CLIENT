@@ -4,15 +4,15 @@
 export const SEO_ROUTES = {
   "home": {
     "path": "/",
-    "title": "Coffee Machine Price in Pakistan | Coffee Machines Hub",
-    "description": "Five years as a leading supplier of Italian commercial coffee machines in Lahore: La Marzocco, Sanremo and grinders. Free installation in Lahore, Islamabad.",
+    "title": "Italian Commercial Espresso Machines | Coffee Machines Hub",
+    "description": "Italian commercial espresso machines in Pakistan. Visit Lahore & Islamabad showrooms. Free delivery & installation. WhatsApp for a quote.",
     "h1": "Coffee Machines Hub: Italian Commercial Coffee Machines in Lahore",
     "intro": "For five years, Coffee Machines Hub has been a leading supplier of Italian commercial coffee machines in Lahore. We supply commercial espresso machines, automatic coffee grinders and barista equipment, with Free Delivery & Installation in Lahore and Islamabad and technical support across Pakistan."
   },
   "shop": {
     "path": "/shop",
-    "title": "Espresso Machine Price in Pakistan | Coffee Machines Hub",
-    "description": "Commercial coffee machine prices in Pakistan: espresso machines, automatic grinders and barista equipment. Free delivery & installation in Lahore, Islamabad.",
+    "title": "Shop Italian Espresso Machines | Coffee Machines Hub",
+    "description": "Shop Italian commercial espresso machines, grinders and barista gear in Pakistan. Lahore & Islamabad showrooms. Free delivery and installation.",
     "h1": "Commercial Coffee Machines & Automatic Grinders in Pakistan",
     "intro": "Shop commercial coffee machines, commercial espresso machines, automatic coffee grinders and barista equipment. Ask for current coffee machine prices on WhatsApp +923104811011."
   },
@@ -39,8 +39,8 @@ export const SEO_ROUTES = {
   },
   "contact": {
     "path": "/contact",
-    "title": "Contact Coffee Machines Hub | Lahore & Islamabad Branches",
-    "description": "Visit our Lahore Branch in Model Town Extension or Islamabad Branch on Lehtrar Road, open daily 11 AM-11 PM, or WhatsApp +923104811011 for prices.",
+    "title": "Lahore & Islamabad Showrooms | Coffee Machines Hub",
+    "description": "Visit Lahore Model Town or Islamabad Lehtrar Road showrooms. Italian commercial espresso machines, free delivery and installation. WhatsApp us.",
     "h1": "Contact Our Coffee Machine Showrooms in Lahore & Islamabad",
     "intro": "Visit Coffee Machines Hub at our Lahore Branch, 189/F, P Block, Model Town Extension, Lahore, or our Islamabad Branch, Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Open daily 11 AM to 11 PM, or message +923104811011 on WhatsApp."
   }
