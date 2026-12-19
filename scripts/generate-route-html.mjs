@@ -11,7 +11,9 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { SEO_ROUTES } from '../src/data/seoRoutes.js';
-import { DEFAULT_BLOG_POSTS } from '../src/data/defaultBlogs.js';
+import { DEFAULT_BLOG_POSTS as ALL_DEFAULT_BLOG_POSTS } from '../src/data/defaultBlogs.js';
+import { isPlaceholderBlogPost } from '../src/data/blogFilters.js';
+const DEFAULT_BLOG_POSTS = ALL_DEFAULT_BLOG_POSTS.filter((p) => !isPlaceholderBlogPost(p));
 import { DEFAULT_PRODUCTS } from '../src/data/productData.js';
 import { SHOP_CATEGORIES, productInCategory, categoryPath, categoryByName } from '../src/data/categories.js';
 import {
@@ -309,6 +311,26 @@ for (const pg of pages) {
   if (!pg.noindex && /<meta name="robots" content="[^"]*noindex/.test(html)) throw new Error('Indexable page is marked noindex: ' + pg.file);
   if (pg.noindex && /"@type":"(Product|FAQPage)"/.test(html)) throw new Error('Demo page must not carry Product/FAQ JSON-LD: ' + pg.file);
   if (/"@type":"Product"/.test(html) && !/"@type":"FAQPage"/.test(html)) throw new Error('Product page missing FAQ JSON-LD: ' + pg.file);
+  if (!html.includes('<link rel="icon" href="/favicon.ico"')) throw new Error('Missing favicon.ico link in ' + pg.file);
+  if (!html.includes('<link rel="shortcut icon" href="/favicon.ico"')) throw new Error('Missing shortcut icon link in ' + pg.file);
+  if (!html.includes('href="/favicon-48x48.png"')) throw new Error('Missing 48x48 favicon link in ' + pg.file);
+  if (!html.includes('href="/favicon-96x96.png"')) throw new Error('Missing 96x96 favicon link in ' + pg.file);
+  if (!html.includes('href="/favicon-192x192.png"')) throw new Error('Missing 192x192 favicon link in ' + pg.file);
+  if (!html.includes('<link rel="apple-touch-icon"')) throw new Error('Missing apple-touch-icon link in ' + pg.file);
+  if (!html.includes('href="/site.webmanifest"')) throw new Error('Missing web manifest link in ' + pg.file);
+  if (!html.includes('"logo":"https://www.coffeemachineshub.com/icon-512.png"') && !html.includes('"logo":{"@type":"ImageObject","url":"https://www.coffeemachineshub.com/icon-512.png"}')) {
+    throw new Error('Missing absolute Organization/Store logo URL in ' + pg.file);
+  }
+  if (html.includes('/blogs/hi') || />hi</.test(html)) throw new Error('Placeholder blog "hi" leaked into ' + pg.file);
+}
+
+const robots = readFileSync(resolve(process.cwd(), 'public/robots.txt'), 'utf8');
+for (const blocked of ['/favicon.ico', '/favicon-48x48.png', '/favicon-96x96.png', '/favicon-192x192.png', '/apple-touch-icon.png', '/icon-512.png', '/images/logo.png']) {
+  const disallow = new RegExp('Disallow:\\s*' + blocked.replace('.', '\\.') + '\\s*$', 'im');
+  if (disallow.test(robots)) throw new Error('robots.txt blocks favicon/logo file ' + blocked);
+}
+for (const asset of ['favicon.ico', 'favicon-48x48.png', 'favicon-96x96.png', 'favicon-192x192.png', 'apple-touch-icon.png', 'icon-512.png', 'site.webmanifest']) {
+  if (!existsSync(resolve(dist, asset))) throw new Error('Missing built favicon/logo asset dist/' + asset);
 }
 
 // ---------- sitemap ----------
