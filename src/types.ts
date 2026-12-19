@@ -12,7 +12,11 @@ export interface Product {
   image: string;
   images?: string[]; 
   hoverImage?: string; 
-  hoverVideo?: string; 
+  hoverVideo?: string;
+  /** Per-image alt text, aligned with `images` (or the gallery built from image + hoverImage). */
+  imageAlts?: string[];
+  /** Finish / colour options. Selecting one switches the gallery to that finish's photos. */
+  finishes?: { name: string; swatch: string; images: string[] }[]; 
   category?: string;
   tags?: string[];
   soldOut?: boolean;
@@ -34,6 +38,25 @@ export interface Product {
   faq?: { question: string; answer: string }[];
   /** Optional meta description override (max ~160 chars). */
   seoDescription?: string;
+  /** Optional document title override (keep at or under ~70 chars). */
+  seoTitle?: string;
+  /** Optional H1 when it should differ from the catalog title. */
+  pageHeading?: string;
+  /** Optional on-page headings so a listing can target buyer searches without changing the product name. */
+  overviewHeading?: string;
+  featuresHeading?: string;
+  faqHeading?: string;
+  quoteHeading?: string;
+  buyerHeading?: string;
+  buyerCopy?: string;
+  /** Optional JSON-LD description when it should differ from the visible overview. */
+  seoJsonLdDescription?: string;
+  /** Optional "What's included" list; otherwise the site-wide default is used. */
+  included?: string[];
+  /** Optional WhatsApp quote message. */
+  quoteMessage?: string;
+  /** Contact email shown on the product page. */
+  contactEmail?: string;
   /** Placeholder listing: noindex and out of the sitemap until it has a real photo. */
   isDemo?: boolean;
 }

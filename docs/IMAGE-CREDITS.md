@@ -16,6 +16,14 @@ No third-party stock photos were downloaded for these tiles. The previous Machin
 
 Photographed commercial espresso machines, super-automatics and batch brewers added for `/category/commercial-coffee-machines`. Manufacturer logos may appear on the machines themselves. These files are catalog product photos used on the storefront listings.
 
+## Product photos (`public/images/products/`)
+
+| File | Subject | Source |
+| --- | --- | --- |
+| nuova-simonelli-appia-life-black-front.jpg | Brand New Nuova Simonelli Appia Life without display, Black 2-group, front view | Official product photo supplied by Coffee Machines Hub |
+| nuova-simonelli-appia-life-black-angled.jpg | Brand New Nuova Simonelli Appia Life without display, Black 2-group, angled view | Official product photo supplied by Coffee Machines Hub |
+| nuova-simonelli-appia-life-white-angled.jpg | Brand New Nuova Simonelli Appia Life without display, White 2-group, angled view | Official product photo supplied by Coffee Machines Hub |
+
 ## Site icon
 
 The favicon and app icons are generated from the logo Salman supplied.

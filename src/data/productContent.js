@@ -7,6 +7,7 @@ export const SITE_URL = 'https://www.coffeemachineshub.com';
 export const SITE_NAME = 'Coffee Machines Hub';
 export const PHONE = '+923104811011';
 export const WHATSAPP_NUMBER = '923104811011';
+export const EMAIL = 'coffeemachineshub@gmail.com';
 export const OFFER_TEXT = 'Free Delivery & Installation in Lahore and Islamabad';
 export const BRANCHES = [
   { name: 'Lahore Branch', address: '189/F, P Block, Model Town Extension, Lahore' },
@@ -41,6 +42,7 @@ const clip = (text, max) => {
 };
 
 export const productSeoTitle = (p) => {
+  if (p.seoTitle) return p.seoTitle;
   const pre = isPreOwnedProduct(p) && !/pre-?owned/i.test(p.title) ? 'Pre-Owned ' : '';
   const candidates = [
     pre ? pre + p.title + ' | ' + SITE_NAME : p.title + ' Price in Pakistan | ' + SITE_NAME,
@@ -50,7 +52,7 @@ export const productSeoTitle = (p) => {
 };
 
 export const productSeoDescription = (p) => {
-  if (p.seoDescription) return clip(p.seoDescription, 160);
+  if (p.seoDescription) return clip(p.seoDescription, 180);
   const pre = isPreOwnedProduct(p) ? 'Pre-Owned ' : '';
   const kind = isMachine(p) ? 'commercial espresso machine' : (p.category ? p.category.toLowerCase() : 'commercial coffee equipment');
   const price = isQuoteProduct(p) ? 'Price on request. ' : '';
@@ -58,6 +60,7 @@ export const productSeoDescription = (p) => {
 };
 
 export const productImageAlt = (p, index = 0) => {
+  if (p.imageAlts && p.imageAlts[index]) return p.imageAlts[index];
   if (isDemoProduct(p)) return p.title + ' – photo coming soon (Coffee Machines Hub, Lahore)';
   const pre = isPreOwnedProduct(p) && !/pre-?owned/i.test(p.title) ? 'Pre-owned ' : '';
   const kind = isMachine(p) ? 'commercial espresso machine' : (p.category ? p.category.toLowerCase() : 'commercial coffee equipment');
@@ -65,7 +68,7 @@ export const productImageAlt = (p, index = 0) => {
 };
 
 const shortValue = (label, value) => {
-  if (norm(label) === 'condition') return 'Pre-Owned, serviced by our technicians';
+  if (norm(label) === 'condition') return /brand new/i.test(value) ? 'Brand New' : 'Pre-Owned, serviced by our technicians';
   const v = String(value || '').replace(/\s*\([^)]*\)/g, '').split(/[:;]/)[0].trim();
   return clip(v, 90);
 };
@@ -96,6 +99,7 @@ export const productIdealFor = (p) => {
 
 /** What every order includes (wording already used on the Price tab). */
 export const productIncluded = (p) => {
+  if (p.included && p.included.length) return p.included;
   const list = [
     OFFER_TEXT + ' (nationwide delivery and technician dispatch available across Pakistan)',
     'Pre-installation electrical, plumbing and water filtration consultation',
@@ -154,10 +158,10 @@ export const whatsAppIntents = (p) => {
   const name = p.title;
   const ref = (intent) => '\n\nRef: ' + p.id + ' | ' + intent;
   const intents = [
-    { key: 'price', label: 'Price', message: 'Hello Coffee Machines Hub, I am interested in the ' + name + '. Could you please share the current price and what is included?' + ref('Price') },
+    { key: 'price', label: 'Price', message: (p.quoteMessage || ('Hello Coffee Machines Hub, I am interested in the ' + name + '. Could you please share the current price and what is included?')) + ref('Price') },
     { key: 'availability', label: 'Availability', message: 'Hello Coffee Machines Hub, is the ' + name + ' available right now? Please let me know the stock status and delivery time to my city.' + ref('Availability') },
     { key: 'installation', label: 'Installation', message: 'Hello Coffee Machines Hub, I would like to know about delivery and installation for the ' + name + '. What should I prepare for power, water and counter space?' + ref('Installation') },
-    { key: 'demo', label: 'Demo', message: 'Hello Coffee Machines Hub, I would like to see a demo of the ' + name + '. Could you please suggest a time at your Lahore or Islamabad branch?' + ref('Demo') },
+    { key: 'demo', label: 'Demo', message: 'Hello Coffee Machines Hub, I would like to see a demo of the ' + name + '. Could you please suggest a time at your Lahore or Islamabad showroom?' + ref('Demo') },
   ];
   if (isPreOwnedProduct(p)) {
     intents.push({ key: 'condition', label: 'Pre-Owned condition', message: 'Hello Coffee Machines Hub, could you please share a condition report and recent photos of the pre-owned ' + name + '?' + ref('Pre-Owned condition') });
@@ -177,7 +181,7 @@ export const productJsonLd = (p) => {
     name: p.title,
     url,
     image: images,
-    description: clip(p.description || p.subtitle || p.title, 500),
+    description: clip(p.seoJsonLdDescription || p.description || p.subtitle || p.title, 500),
     sku: p.id,
     category: p.category,
     brand: { '@type': 'Brand', name: p.brand || SITE_NAME },
@@ -187,6 +191,10 @@ export const productJsonLd = (p) => {
   }
   if (!isQuoteProduct(p)) {
     data.offers = { '@type': 'Offer', url, priceCurrency: 'PKR', price: p.price, availability: p.soldOut ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock', itemCondition: isPreOwnedProduct(p) ? 'https://schema.org/UsedCondition' : 'https://schema.org/NewCondition', seller: { '@type': 'Organization', name: SITE_NAME } };
+  } else if (!isPreOwnedProduct(p)) {
+    // Quote listings have no public price, but a brand-new machine still needs NewCondition.
+    data.itemCondition = 'https://schema.org/NewCondition';
+    data.offers = { '@type': 'Offer', url, availability: p.soldOut ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', seller: { '@type': 'Organization', name: SITE_NAME } };
   }
   return data;
 };

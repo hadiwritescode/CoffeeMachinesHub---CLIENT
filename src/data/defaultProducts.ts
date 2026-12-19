@@ -28,7 +28,7 @@ const enrichSaved = (saved: Product, base: Product): Product => {
     const v = out[key] as unknown;
     if (v === undefined || v === null || v === '' || (Array.isArray(v) && v.length === 0)) (out as any)[key] = base[key];
   };
-  (['brand', 'tags', 'pairings', 'idealFor', 'faq', 'seoDescription', 'specs', 'features', 'subtitle', 'description'] as (keyof Product)[]).forEach(fill);
+  (['brand', 'tags', 'pairings', 'idealFor', 'faq', 'seoDescription', 'seoTitle', 'pageHeading', 'seoJsonLdDescription', 'overviewHeading', 'featuresHeading', 'faqHeading', 'quoteHeading', 'buyerHeading', 'buyerCopy', 'specs', 'features', 'subtitle', 'description', 'images', 'imageAlts', 'hoverImage', 'finishes', 'included', 'quoteMessage', 'contactEmail'] as (keyof Product)[]).forEach(fill);
   if (base.priceOnRequest && !(typeof out.price === 'number' && out.price > 0)) out.priceOnRequest = true;
   out.isDemo = !!base.isDemo && isPlaceholderImage(out.image);
   return out;
