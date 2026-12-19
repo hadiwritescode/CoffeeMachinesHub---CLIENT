@@ -17,6 +17,7 @@ const About = React.lazy(() => import('./pages/About'));
 const Blogs = React.lazy(() => import('./pages/Blogs'));
 const BlogPost = React.lazy(() => import('./pages/BlogPost'));
 const Contact = React.lazy(() => import('./pages/Contact'));
+const LandingPage = React.lazy(() => import('./pages/LandingPage'));
 const Cart = React.lazy(() => import('./pages/Cart'));
 const Login = React.lazy(() => import('./pages/Login'));
 const Profile = React.lazy(() => import('./pages/Profile'));
@@ -178,6 +179,12 @@ const AppContent = () => {
                   <Route path="/blogs" element={<Blogs />} />
                   <Route path="/blogs/:id" element={<BlogPost />} />
                   <Route path="/contact" element={<Contact />} />
+                  <Route path="/commercial-coffee-machine-prices-pakistan" element={<LandingPage />} />
+                  <Route path="/commercial-coffee-machines-lahore" element={<LandingPage />} />
+                  <Route path="/commercial-coffee-machines-islamabad" element={<LandingPage />} />
+                  <Route path="/commercial-coffee-grinders-pakistan" element={<LandingPage />} />
+                  <Route path="/espresso-machine-repair-lahore" element={<LandingPage />} />
+                  <Route path="/brands/:slug" element={<LandingPage />} />
                   <Route path="/cart" element={<Cart />} />
                   <Route path="/login" element={<Login />} />
                   <Route path="/profile" element={<Profile />} />

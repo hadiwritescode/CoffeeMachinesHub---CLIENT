@@ -163,7 +163,7 @@ const Services: React.FC = () => {
           ))}
         </div>
         <p className="mt-10 text-gray-600">
-          Read our guide to <Link to="/blogs/espresso-machine-water-filtration-descaling-pakistan" className="text-nomad-gold underline">descaling and water filtration for espresso machines in Pakistan</Link>, or <Link to="/contact" className="text-nomad-gold underline">contact us</Link> to book a technician.
+          Read our guide to <Link to="/blogs/espresso-machine-water-filtration-descaling-pakistan" className="text-nomad-gold underline">descaling and water filtration for espresso machines in Pakistan</Link>, book <Link to="/espresso-machine-repair-lahore" className="text-nomad-gold underline">espresso machine repair and servicing in Lahore</Link>, or <Link to="/contact" className="text-nomad-gold underline">contact us</Link> to book a technician.
         </p>
         <div className="mt-12 grid sm:grid-cols-2 gap-6">
           {BRANCH_MAPS.map(b => (
