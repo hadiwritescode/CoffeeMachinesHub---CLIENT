@@ -11,7 +11,9 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { SEO_ROUTES } from '../src/data/seoRoutes.js';
-import { DEFAULT_BLOG_POSTS } from '../src/data/defaultBlogs.js';
+import { DEFAULT_BLOG_POSTS as ALL_DEFAULT_BLOG_POSTS } from '../src/data/defaultBlogs.js';
+import { isPlaceholderBlogPost } from '../src/data/blogFilters.js';
+const DEFAULT_BLOG_POSTS = ALL_DEFAULT_BLOG_POSTS.filter((p) => !isPlaceholderBlogPost(p));
 import { DEFAULT_PRODUCTS } from '../src/data/productData.js';
 import { SHOP_CATEGORIES, productInCategory, categoryPath, categoryByName } from '../src/data/categories.js';
 import {
@@ -19,6 +21,7 @@ import {
   productFaq, whatsAppIntents, productJsonLd, faqJsonLd, breadcrumbJsonLd, productPath, isPreOwnedProduct, isQuoteProduct, isDemoProduct,
 } from '../src/data/productContent.js';
 import { BRANCH_MAPS } from '../src/data/branchMaps.js';
+import { LANDING_PAGES } from '../src/data/landingPages.js';
 import { parseBlocks, parseInline, tableOfContents, howToSteps, readTime, countWords, slugify } from '../src/data/blogMarkup.js';
 
 const SITE = 'https://www.coffeemachineshub.com';
@@ -38,6 +41,7 @@ const abs = (p) => (/^https?:/i.test(p) ? p : SITE + p);
 
 const NAV = '<nav aria-label="Main"><a href="/shop">Shop coffee machines</a> · ' +
   SHOP_CATEGORIES.map((c) => '<a href="/category/' + c.slug + '">' + escText(c.name) + '</a>').join(' · ') +
+  ' · <a href="/commercial-coffee-machine-prices-pakistan">2026 price guide</a> · <a href="/brands/la-marzocco">La Marzocco</a> · <a href="/brands/nuova-simonelli">Nuova Simonelli</a> · <a href="/brands/rancilio">Rancilio</a> · <a href="/commercial-coffee-machines-lahore">Lahore</a> · <a href="/commercial-coffee-machines-islamabad">Islamabad</a> · <a href="/commercial-coffee-grinders-pakistan">Commercial grinders</a> · <a href="/espresso-machine-repair-lahore">Lahore repair</a>' +
   ' · <a href="/services">Services</a> · <a href="/about">About</a> · <a href="/blogs">Blog</a> · <a href="/contact">Contact</a></nav>';
 const ADDRESS = '<p>Lahore Branch: 189/F, P Block, Model Town Extension, Lahore (<a href="' + esc(BRANCH_MAPS[0].mapUrl) + '" target="_blank" rel="noopener noreferrer">map</a>) · Islamabad Branch: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad (<a href="' + esc(BRANCH_MAPS[1].mapUrl) + '" target="_blank" rel="noopener noreferrer">map</a>) · Open daily 11:00 AM – 11:00 PM · WhatsApp +923104811011 · Free Delivery &amp; Installation in Lahore and Islamabad</p>';
 
@@ -162,8 +166,10 @@ for (const [key, r] of Object.entries(SEO_ROUTES)) {
   if (key === 'home') continue;
   let body = '<p>' + escText(r.intro) + '</p>';
   if (key === 'blogs') body += '<ul>' + DEFAULT_BLOG_POSTS.map((p) => '<li><a href="/blogs/' + p.id + '">' + escText(p.title) + '</a> – ' + escText(p.excerpt) + '</li>').join('') + '</ul>';
-  if (key === 'shop') body += '<h2>Shop by category</h2><ul>' + SHOP_CATEGORIES.map((c) => '<li><a href="/category/' + c.slug + '">' + escText(c.name) + '</a> – ' + escText(c.h1) + '</li>').join('') + '</ul><h2>Featured machines</h2>' + productLinks(PRODUCTS.filter((p) => !isDemoProduct(p)));
-  if (key === 'about') body += '<h2>What we do</h2><p>We supply, install, train and calibrate, and service commercial coffee equipment. Free Delivery &amp; Installation in Lahore and Islamabad, with technical support and servicing across Pakistan.</p><h2>Who we serve</h2><p>Cafés, restaurants, hotels and offices.</p><h2>Brands we supply</h2><p>La Marzocco, Nuova Simonelli, Victoria Arduino, Faema, Sanremo, Rancilio, Mahlkönig, Fiorenzato and PUQpress.</p><h2>Our branches</h2><p>Lahore Branch: 189/F, P Block, Model Town Extension, Lahore. Islamabad Branch: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Open daily 11:00 AM – 11:00 PM. WhatsApp +923104811011.</p><p><a href="/shop">Shop equipment</a></p>';
+  if (key === 'shop') body += '<h2>Shop by category</h2><ul>' + SHOP_CATEGORIES.map((c) => '<li><a href="/category/' + c.slug + '">' + escText(c.name) + '</a> – ' + escText(c.h1) + '</li>').join('') + '</ul><h2>Buying guides</h2><ul><li><a href="/commercial-coffee-machine-prices-pakistan">Commercial coffee machine prices in Pakistan 2026</a></li><li><a href="/brands/la-marzocco">La Marzocco</a></li><li><a href="/brands/nuova-simonelli">Nuova Simonelli</a></li><li><a href="/brands/rancilio">Rancilio</a></li><li><a href="/commercial-coffee-machines-lahore">Commercial coffee machines in Lahore</a></li><li><a href="/commercial-coffee-machines-islamabad">Commercial coffee machines in Islamabad</a></li><li><a href="/commercial-coffee-grinders-pakistan">Commercial coffee grinders in Pakistan</a></li></ul><h2>Featured machines</h2>' + productLinks(PRODUCTS.filter((p) => !isDemoProduct(p)));
+  if (key === 'services') body += '<p>Lahore espresso machine repair and servicing: <a href="/espresso-machine-repair-lahore">repair and servicing in Lahore</a>.</p>';
+  if (key === 'contact') body += '<p>City pages: <a href="/commercial-coffee-machines-lahore">Lahore showroom</a> · <a href="/commercial-coffee-machines-islamabad">Islamabad showroom</a>.</p>';
+  if (key === 'about') body += '<h2>What we do</h2><p>We supply, install, train and calibrate, and service commercial coffee equipment. Free Delivery &amp; Installation in Lahore and Islamabad, with technical support and servicing across Pakistan.</p><h2>Who we serve</h2><p>Cafés, restaurants, hotels and offices.</p><h2>Brands we supply</h2><p><a href="/brands/la-marzocco">La Marzocco</a>, <a href="/brands/nuova-simonelli">Nuova Simonelli</a>, Victoria Arduino, Faema, Sanremo, <a href="/brands/rancilio">Rancilio</a>, Mahlkönig, Fiorenzato and PUQpress.</p><h2>Our branches</h2><p>Lahore Branch: 189/F, P Block, Model Town Extension, Lahore. Islamabad Branch: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Open daily 11:00 AM – 11:00 PM. WhatsApp +923104811011.</p><p><a href="/shop">Shop equipment</a> · <a href="/commercial-coffee-machine-prices-pakistan">2026 price guide</a></p>';
   const [changefreq, priority] = ROUTE_META[key] || ['monthly', '0.6'];
   build({ path: r.path, title: r.title, description: r.description, h1: r.h1, bodyHtml: body, crumbs: [{ name: 'Home', path: '/' }, { name: r.h1.length > 40 ? key[0].toUpperCase() + key.slice(1) : r.h1, path: r.path }], file: r.path.slice(1) + '.html', changefreq, priority });
 }
@@ -188,6 +194,38 @@ for (const c of SHOP_CATEGORIES) {
     // Lean sitemap: only categories that currently list products. Empty ones keep
     // a useful intro and quote button but are not pushed to search engines.
     sitemap: list.length > 0, changefreq: 'weekly', priority: '0.8',
+  });
+}
+
+// ---------- SEO landing pages ----------
+for (const page of LANDING_PAGES) {
+  const filter = page.productFilter;
+  const matches = filter ? PRODUCTS.filter((p) => {
+    if (filter.brand && p.brand !== filter.brand) return false;
+    if (filter.category && p.category !== filter.category && !(filter.category === 'Machines' && p.category === 'Pre-Owned')) return false;
+    return true;
+  }) : [];
+  const real = matches.filter((p) => !isDemoProduct(p));
+  const quoted = matches.filter((p) => isDemoProduct(p));
+  let body = '<p>' + escText(page.intro) + '</p>';
+  if (page.address) body += '<p><strong>Showroom:</strong> ' + escText(page.address) + (page.mapUrl ? ' · <a href="' + esc(page.mapUrl) + '" target="_blank" rel="noopener noreferrer">Google Maps</a>' : '') + '</p>';
+  for (const section of page.sections) {
+    body += '<h2>' + escText(section.h2) + '</h2>';
+    (section.paragraphs || []).forEach((p) => { body += '<p>' + escText(p) + '</p>'; });
+    if (section.bullets) body += '<ul>' + section.bullets.map((b) => '<li>' + escText(b) + '</li>').join('') + '</ul>';
+    if (section.table) body += '<div style="overflow-x:auto"><table><thead><tr>' + section.table.head.map((h) => '<th>' + escText(h) + '</th>').join('') + '</tr></thead><tbody>' + section.table.rows.map((r) => '<tr>' + r.map((c) => '<td>' + escText(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+  }
+  if (real.length) body += '<h2>Available listings</h2>' + productLinks(real);
+  if (quoted.length) body += '<h2>Models we can quote</h2><ul>' + quoted.map((p) => '<li>' + escText(p.title) + (p.category === 'Pre-Owned' ? ' · Pre-Owned' : '') + '</li>').join('') + '</ul>';
+  body += '<h2>Questions</h2>' + page.faqs.map((f) => '<h3>' + escText(f.question) + '</h3><p>' + escText(f.answer) + '</p>').join('');
+  body += '<p>Related: ' + page.related.map((r) => '<a href="' + esc(r.path) + '">' + escText(r.label) + '</a>').join(' · ') + '</p>';
+  const quote = 'https://wa.me/923104811011?text=' + encodeURIComponent(page.whatsapp);
+  body += '<p><a href="' + esc(quote) + '" rel="noopener noreferrer">' + escText(page.ctaLabel || 'Ask for a quote on WhatsApp') + '</a></p>';
+  build({
+    path: page.path, title: page.title, description: page.description, h1: page.h1, bodyHtml: body, image: page.image,
+    jsonLd: [faqJsonLd(page.faqs)],
+    crumbs: [{ name: 'Home', path: '/' }, { name: page.h1, path: page.path }],
+    file: page.file, changefreq: 'weekly', priority: '0.8',
   });
 }
 
@@ -273,6 +311,26 @@ for (const pg of pages) {
   if (!pg.noindex && /<meta name="robots" content="[^"]*noindex/.test(html)) throw new Error('Indexable page is marked noindex: ' + pg.file);
   if (pg.noindex && /"@type":"(Product|FAQPage)"/.test(html)) throw new Error('Demo page must not carry Product/FAQ JSON-LD: ' + pg.file);
   if (/"@type":"Product"/.test(html) && !/"@type":"FAQPage"/.test(html)) throw new Error('Product page missing FAQ JSON-LD: ' + pg.file);
+  if (!html.includes('<link rel="icon" href="/favicon.ico"')) throw new Error('Missing favicon.ico link in ' + pg.file);
+  if (!html.includes('<link rel="shortcut icon" href="/favicon.ico"')) throw new Error('Missing shortcut icon link in ' + pg.file);
+  if (!html.includes('href="/favicon-48x48.png"')) throw new Error('Missing 48x48 favicon link in ' + pg.file);
+  if (!html.includes('href="/favicon-96x96.png"')) throw new Error('Missing 96x96 favicon link in ' + pg.file);
+  if (!html.includes('href="/favicon-192x192.png"')) throw new Error('Missing 192x192 favicon link in ' + pg.file);
+  if (!html.includes('<link rel="apple-touch-icon"')) throw new Error('Missing apple-touch-icon link in ' + pg.file);
+  if (!html.includes('href="/site.webmanifest"')) throw new Error('Missing web manifest link in ' + pg.file);
+  if (!html.includes('"logo":"https://www.coffeemachineshub.com/icon-512.png"') && !html.includes('"logo":{"@type":"ImageObject","url":"https://www.coffeemachineshub.com/icon-512.png"}')) {
+    throw new Error('Missing absolute Organization/Store logo URL in ' + pg.file);
+  }
+  if (html.includes('/blogs/hi') || />hi</.test(html)) throw new Error('Placeholder blog "hi" leaked into ' + pg.file);
+}
+
+const robots = readFileSync(resolve(process.cwd(), 'public/robots.txt'), 'utf8');
+for (const blocked of ['/favicon.ico', '/favicon-48x48.png', '/favicon-96x96.png', '/favicon-192x192.png', '/apple-touch-icon.png', '/icon-512.png', '/images/logo.png']) {
+  const disallow = new RegExp('Disallow:\\s*' + blocked.replace('.', '\\.') + '\\s*$', 'im');
+  if (disallow.test(robots)) throw new Error('robots.txt blocks favicon/logo file ' + blocked);
+}
+for (const asset of ['favicon.ico', 'favicon-48x48.png', 'favicon-96x96.png', 'favicon-192x192.png', 'apple-touch-icon.png', 'icon-512.png', 'site.webmanifest']) {
+  if (!existsSync(resolve(dist, asset))) throw new Error('Missing built favicon/logo asset dist/' + asset);
 }
 
 // ---------- sitemap ----------

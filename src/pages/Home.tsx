@@ -11,6 +11,7 @@ import { ArrowRight, Search, Quote } from 'lucide-react';
 import { Product } from '../types';
 import { useSeo, DEFAULT_TITLE, DEFAULT_DESCRIPTION, whatsAppUrl } from '../utils/seo';
 import { DEFAULT_BLOG_POSTS } from '../data/defaultBlogs';
+import { isPlaceholderBlogPost } from '../data/blogFilters';
 import { isQuoteProduct } from '../data/defaultProducts';
 import { productImageAlt } from '../data/productContent';
 
@@ -332,25 +333,25 @@ const Home: React.FC = () => {
                   <p className="text-gray-600 leading-relaxed mb-4">
                     Single, double and three-group commercial espresso machines from La Marzocco, Nuova Simonelli, Victoria Arduino, Faema, Sanremo and Rancilio, with Mahlkönig and Fiorenzato grinders and PUQpress tamping.
                   </p>
-                  <Link to="/blogs/commercial-coffee-machine-price-in-pakistan" className="text-xs font-bold uppercase tracking-widest text-nomad-gold border-b border-nomad-gold/40 pb-1">Commercial coffee machine price guide</Link>
+                  <Link to="/commercial-coffee-machine-prices-pakistan" className="text-xs font-bold uppercase tracking-widest text-nomad-gold border-b border-nomad-gold/40 pb-1">2026 commercial coffee machine prices</Link>
                 </div>
                 <div>
                   <h3 className="text-xl md:text-2xl font-serif font-bold text-nomad-black mb-3">Automatic coffee grinders &amp; barista equipment</h3>
                   <p className="text-gray-600 leading-relaxed mb-4">
                     Commercial automatic coffee grinders from Mahlkönig and Fiorenzato, PUQpress automatic tampers and barista tools, plus installation, descaling and repair support in Lahore and Islamabad.
                   </p>
-                  <Link to="/category/grinders" className="text-xs font-bold uppercase tracking-widest text-nomad-gold border-b border-nomad-gold/40 pb-1">Shop automatic coffee grinders</Link>
+                  <Link to="/commercial-coffee-grinders-pakistan" className="text-xs font-bold uppercase tracking-widest text-nomad-gold border-b border-nomad-gold/40 pb-1">Commercial coffee grinders in Pakistan</Link>
                 </div>
               </div>
               <div className="border-t border-nomad-black/10 pt-10">
                 <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-nomad-black/60 mb-5">Latest coffee machine guides</h3>
                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-3">
-                  {DEFAULT_BLOG_POSTS.map(p => (
+                  {DEFAULT_BLOG_POSTS.filter(p => !isPlaceholderBlogPost(p)).map(p => (
                     <li key={p.id}><Link to={'/blogs/' + p.id} className="text-nomad-black hover:text-nomad-gold transition-colors font-serif text-lg">{p.title}</Link></li>
                   ))}
                 </ul>
                 <p className="mt-8 text-gray-600">
-                  Need a coffee machine repair, installation or barista training in Lahore? See our <Link to="/services" className="text-nomad-gold underline">services</Link> or message us on <a href={contactWhatsApp} target="_blank" rel="noreferrer" className="text-nomad-gold underline">WhatsApp +923104811011</a>.
+                  Need a coffee machine repair, installation or barista training in Lahore? See our <Link to="/services" className="text-nomad-gold underline">services</Link>, <Link to="/espresso-machine-repair-lahore" className="text-nomad-gold underline">Lahore espresso machine repair</Link>, <Link to="/commercial-coffee-machines-lahore" className="text-nomad-gold underline">Lahore showroom</Link> or <Link to="/commercial-coffee-machines-islamabad" className="text-nomad-gold underline">Islamabad showroom</Link>, or message us on <a href={contactWhatsApp} target="_blank" rel="noreferrer" className="text-nomad-gold underline">WhatsApp +923104811011</a>.
                 </p>
               </div>
             </div>

@@ -26,6 +26,16 @@ const Footer: React.FC = () => {
     { label: "Journal", href: "/blogs" },
     { label: "Contact", href: "/contact" }
   ];
+  const guideLinks = [
+    { label: '2026 price guide', href: '/commercial-coffee-machine-prices-pakistan' },
+    { label: 'Lahore showroom', href: '/commercial-coffee-machines-lahore' },
+    { label: 'Islamabad showroom', href: '/commercial-coffee-machines-islamabad' },
+    { label: 'Commercial grinders', href: '/commercial-coffee-grinders-pakistan' },
+    { label: 'Lahore repair', href: '/espresso-machine-repair-lahore' },
+    { label: 'La Marzocco', href: '/brands/la-marzocco' },
+    { label: 'Nuova Simonelli', href: '/brands/nuova-simonelli' },
+    { label: 'Rancilio', href: '/brands/rancilio' },
+  ];
   const legalLinks = siteContent.footer?.legalLinks || [
       { label: "Shipping Policy", href: "/contact" },
       { label: "Returns & Exchange", href: "/contact" },
@@ -77,6 +87,11 @@ const Footer: React.FC = () => {
                <h3 className="text-xs font-bold uppercase tracking-widest text-nomad-gold mb-2">Company</h3>
                {companyLinks.map((link, idx) => (
                    <Link key={idx} to={link.href} className="text-nomad-paper/70 hover:text-white transition-colors text-sm">
+                       {link.label}
+                   </Link>
+               ))}
+               {guideLinks.map((link) => (
+                   <Link key={link.href} to={link.href} className="text-nomad-paper/70 hover:text-white transition-colors text-sm">
                        {link.label}
                    </Link>
                ))}

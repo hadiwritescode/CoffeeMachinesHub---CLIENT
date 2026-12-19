@@ -46,7 +46,7 @@ const Header: React.FC = () => {
 
   // Determine transparent routes (Home and Shop)
   const isHome = location.pathname === '/';
-  const isTransparentRoute = isHome || location.pathname === '/shop' || location.pathname.startsWith('/category/');
+  const isTransparentRoute = isHome || location.pathname === '/shop' || location.pathname.startsWith('/category/') || location.pathname.startsWith('/brands/') || location.pathname === '/commercial-coffee-machine-prices-pakistan' || location.pathname === '/commercial-coffee-machines-lahore' || location.pathname === '/commercial-coffee-machines-islamabad' || location.pathname === '/commercial-coffee-grinders-pakistan' || location.pathname === '/espresso-machine-repair-lahore';
   
   const cartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
 
