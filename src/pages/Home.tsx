@@ -11,6 +11,7 @@ import { ArrowRight, Search, Quote } from 'lucide-react';
 import { Product } from '../types';
 import { useSeo, DEFAULT_TITLE, DEFAULT_DESCRIPTION, whatsAppUrl } from '../utils/seo';
 import { DEFAULT_BLOG_POSTS } from '../data/defaultBlogs';
+import { isPlaceholderBlogPost } from '../data/blogFilters';
 import { isQuoteProduct } from '../data/defaultProducts';
 import { productImageAlt } from '../data/productContent';
 
@@ -345,7 +346,7 @@ const Home: React.FC = () => {
               <div className="border-t border-nomad-black/10 pt-10">
                 <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-nomad-black/60 mb-5">Latest coffee machine guides</h3>
                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-3">
-                  {DEFAULT_BLOG_POSTS.map(p => (
+                  {DEFAULT_BLOG_POSTS.filter(p => !isPlaceholderBlogPost(p)).map(p => (
                     <li key={p.id}><Link to={'/blogs/' + p.id} className="text-nomad-black hover:text-nomad-gold transition-colors font-serif text-lg">{p.title}</Link></li>
                   ))}
                 </ul>
