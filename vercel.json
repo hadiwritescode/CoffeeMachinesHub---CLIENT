@@ -75,6 +75,28 @@
       "source": "/category/preowned",
       "destination": "/category/pre-owned",
       "permanent": true
+    },
+    {
+      "source": "/category/drinkware",
+      "destination": "/category/accessories",
+      "permanent": true
+    },
+    {
+      "source": "/category/serveware",
+      "destination": "/category/accessories",
+      "permanent": true
+    },
+    {
+      "source": "/category/accessories",
+      "has": [{ "type": "query", "key": "subcategory", "value": "Drinkware" }],
+      "destination": "/category/accessories",
+      "permanent": true
+    },
+    {
+      "source": "/shop",
+      "has": [{ "type": "query", "key": "subcategory", "value": "Drinkware" }],
+      "destination": "/category/accessories",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -97,6 +119,38 @@
     {
       "source": "/contact",
       "destination": "/contact.html"
+    },
+    {
+      "source": "/commercial-coffee-machine-prices-pakistan",
+      "destination": "/commercial-coffee-machine-prices-pakistan.html"
+    },
+    {
+      "source": "/commercial-coffee-machines-lahore",
+      "destination": "/commercial-coffee-machines-lahore.html"
+    },
+    {
+      "source": "/commercial-coffee-machines-islamabad",
+      "destination": "/commercial-coffee-machines-islamabad.html"
+    },
+    {
+      "source": "/commercial-coffee-grinders-pakistan",
+      "destination": "/commercial-coffee-grinders-pakistan.html"
+    },
+    {
+      "source": "/espresso-machine-repair-lahore",
+      "destination": "/espresso-machine-repair-lahore.html"
+    },
+    {
+      "source": "/brands/la-marzocco",
+      "destination": "/brands/la-marzocco.html"
+    },
+    {
+      "source": "/brands/nuova-simonelli",
+      "destination": "/brands/nuova-simonelli.html"
+    },
+    {
+      "source": "/brands/rancilio",
+      "destination": "/brands/rancilio.html"
     },
     {
       "source": "/blogs/commercial-coffee-machine-price-in-pakistan",

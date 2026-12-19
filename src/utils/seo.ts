@@ -9,6 +9,7 @@ export const DEFAULT_TITLE = SEO_ROUTES.home.title;
 export const DEFAULT_DESCRIPTION = SEO_ROUTES.home.description;
 export const DEFAULT_IMAGE =
   'https://www.coffeemachineshub.com/images/hero-machines.jpg';
+export const SITE_LOGO = 'https://www.coffeemachineshub.com/icon-512.png';
 
 // Verified public business details (Google listing).
 export const BUSINESS = {
@@ -210,7 +211,7 @@ export const articleLd = (post: { id: string; title: string; excerpt?: string; i
   dateModified: post.isoDate,
   inLanguage: 'en-PK',
   author: { '@type': 'Person', name: post.author || SITE_NAME },
-  publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+  publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL, logo: { '@type': 'ImageObject', url: SITE_LOGO } },
   mainEntityOfPage: absoluteUrl('/blogs/' + encodeURIComponent(post.id)),
 });
 

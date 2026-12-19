@@ -2,6 +2,7 @@
 import React, { createContext, useContext, useState, useEffect, useMemo, useRef } from 'react';
 import { Product, BlogPost, Order, User, SiteContent, NavCategory, Testimonial, Message, CartItem } from '../types';
 import { DEFAULT_BLOG_POSTS } from '../data/defaultBlogs';
+import { isPlaceholderBlogPost } from '../data/blogFilters';
 import { DEFAULT_PRODUCTS, mergeWithDefaultProducts, PRE_OWNED_CATEGORY } from '../data/defaultProducts';
 import { fromDbRow, toModernPayload, toLegacyPayload, isMissingColumnError } from '../data/productDb';
 import { BRAND_LOGOS, INITIAL_CATEGORIES, FAQS } from '../constants';
@@ -222,9 +223,10 @@ export const StoreProvider = ({ children }: { children?: React.ReactNode }) => {
   // Built-in SEO guides + posts saved in Supabase. Saved posts win on matching id or title, so nothing is duplicated.
   const publishedBlogPosts = useMemo<BlogPost[]>(() => {
     const norm = (s: string) => (s || '').trim().toLowerCase();
-    const ids = new Set(blogPosts.map(p => p.id));
-    const titles = new Set(blogPosts.map(p => norm(p.title)));
-    return [...blogPosts, ...DEFAULT_BLOG_POSTS.filter(p => !ids.has(p.id) && !titles.has(norm(p.title)))];
+    const visibleSaved = blogPosts.filter(p => !isPlaceholderBlogPost(p));
+    const ids = new Set(visibleSaved.map(p => p.id));
+    const titles = new Set(visibleSaved.map(p => norm(p.title)));
+    return [...visibleSaved, ...DEFAULT_BLOG_POSTS.filter(p => !isPlaceholderBlogPost(p) && !ids.has(p.id) && !titles.has(norm(p.title)))];
   }, [blogPosts]);
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [messages, setMessages] = useState<Message[]>([]);

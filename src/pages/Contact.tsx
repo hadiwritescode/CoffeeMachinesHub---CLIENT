@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { LAHORE_MAP_URL, ISLAMABAD_MAP_URL } from '../data/branchMaps';
 import { MapPin, Mail, Phone, Clock, Send, ChevronDown, Map } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
@@ -63,7 +64,7 @@ const Contact: React.FC = () => {
             </h1>
             <div className="w-16 md:w-24 h-1 bg-nomad-gold mx-auto mb-6 md:mb-8 opacity-50"></div>
             <p className="text-base md:text-2xl font-serif italic text-gray-500 max-w-2xl mx-auto leading-relaxed px-4">
-                Questions about coffee machine prices, commercial coffee machines, automatic coffee grinders, repair or installation? Visit our Lahore or Islamabad branch or message us on WhatsApp +923104811011.
+                Questions about coffee machine prices, commercial coffee machines, automatic coffee grinders, repair or installation? Visit our <Link to="/commercial-coffee-machines-lahore" className="underline">Lahore</Link> or <Link to="/commercial-coffee-machines-islamabad" className="underline">Islamabad</Link> showroom or message us on WhatsApp +923104811011.
             </p>
         </div>
 

@@ -54,7 +54,7 @@ Most storefront copy (hero, home sections, services, about, contact, footer, soc
 ## Project structure
 
 ```
-public/            robots.txt, sitemap.xml, favicon.svg
+public/            robots.txt, sitemap.xml, favicon.ico and PNG icons
 scripts/           post-build route HTML generator
 src/
   components/      Header, Footer, ProductCard, CategoryCard, ...

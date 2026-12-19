@@ -28,6 +28,7 @@ const Shop: React.FC = () => {
   // /shop?category=X still works and redirects there.
   const legacyCategoryParam = searchParams.get('category');
   const subcategoryParam = searchParams.get('subcategory');
+  const retiredSubcategory = /^(drinkware|serveware|cups|mugs)$/i.test(subcategoryParam || '');
   const searchParam = searchParams.get('search');
   const knownCategory = slug ? categoryBySlug(slug) : null;
   const adminCategory = slug && !knownCategory ? categories.find(c => categorySlug(c.title) === slug) : undefined;
@@ -46,7 +47,7 @@ const Shop: React.FC = () => {
       ? 'Browse ' + activeCategory.name + ' at Coffee Machines Hub, Lahore. Ask for prices and availability on WhatsApp, with free delivery & installation in Lahore and Islamabad.'
       : SEO_ROUTES.shop.description,
     // Sub-type and search views point at the main category / shop URL to avoid duplicates.
-    path: categoryPagePath,
+    path: alias ? '/category/' + alias : categoryPagePath,
     noindex: !!searchParam || unknownCategory,
     jsonLd: breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, ...(activeCategory ? [{ name: activeCategory.name, path: categoryPagePath }] : [])]),
   });
@@ -161,6 +162,10 @@ const Shop: React.FC = () => {
   if (alias) {
     return <Navigate to={'/category/' + alias + (location.search || '')} replace />;
   }
+  // Old Drinkware / Serveware filters are retired; send crawlers and visitors to Accessories.
+  if (retiredSubcategory) {
+    return <Navigate to="/category/accessories" replace />;
+  }
   if (rawSlug && slug && rawSlug !== slug && activeCategory) {
     return <Navigate to={'/category/' + slug + (location.search || '')} replace />;
   }
@@ -173,6 +178,7 @@ const Shop: React.FC = () => {
     const known = categoryByName(legacyCategoryParam);
     const adminMatch = categories.find(c => c.title.toLowerCase() === legacyCategoryParam.toLowerCase());
     if (known || adminMatch) {
+      if (retiredSubcategory) return <Navigate to="/category/accessories" replace />;
       const qs = new URLSearchParams();
       if (subcategoryParam) qs.set('subcategory', subcategoryParam);
       return <Navigate to={categoryPath(known ? known.name : adminMatch!.title) + (qs.toString() ? '?' + qs.toString() : '')} replace />;
@@ -198,6 +204,22 @@ const Shop: React.FC = () => {
            <p className="text-gray-400 text-sm md:text-lg max-w-xl animate-slide-up font-light mx-auto md:mx-0 leading-relaxed" style={{ animationDelay: '0.2s' }}>
              {getPageSubtitle()}
            </p>
+           {!slug && !searchParam ? (
+             <p className="mt-3 text-gray-400 text-xs md:text-sm animate-slide-up" style={{ animationDelay: '0.25s' }}>
+               Buying guides:{' '}
+               <Link to="/commercial-coffee-machine-prices-pakistan" className="text-nomad-gold hover:underline">2026 price guide</Link>
+               {' · '}
+               <Link to="/brands/la-marzocco" className="text-nomad-gold hover:underline">La Marzocco</Link>
+               {' · '}
+               <Link to="/brands/nuova-simonelli" className="text-nomad-gold hover:underline">Nuova Simonelli</Link>
+               {' · '}
+               <Link to="/brands/rancilio" className="text-nomad-gold hover:underline">Rancilio</Link>
+               {' · '}
+               <Link to="/commercial-coffee-machines-lahore" className="text-nomad-gold hover:underline">Lahore</Link>
+               {' · '}
+               <Link to="/commercial-coffee-machines-islamabad" className="text-nomad-gold hover:underline">Islamabad</Link>
+             </p>
+           ) : null}
            {knownCategory?.guides?.length && !searchParam ? (
              <p className="mt-3 text-gray-400 text-xs md:text-sm animate-slide-up" style={{ animationDelay: '0.25s' }}>
                Buying guides:{' '}
