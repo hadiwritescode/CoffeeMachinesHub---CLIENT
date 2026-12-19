@@ -17,7 +17,7 @@ export const SHOP_CATEGORIES = [
     title: 'Commercial Italian Espresso Machines | Coffee Machines Hub',
     description: 'Italian commercial espresso machines in Pakistan for cafés and hotels. Lahore & Islamabad showrooms. Free delivery and installation. Ask for a quote.',
     h1: 'Commercial Espresso Machines',
-    intro: 'Commercial coffee machines and espresso machines for cafés, restaurants, hotels and offices, from Italian brands such as La Marzocco, Sanremo, Nuova Simonelli, Victoria Arduino, Faema and Rancilio. Every machine is quoted on request, with Free Delivery & Installation in Lahore and Islamabad.',
+    intro: 'Commercial coffee machines and espresso machines for cafés, restaurants, hotels and offices, from brands such as La Marzocco, Victoria Arduino, Nuova Simonelli, Faema, La San Marco, Slayer, Conti, CAYE, Tempesta, FETCO and Bunn. Every machine is quoted on request, with Free Delivery & Installation in Lahore and Islamabad.',
     match: ['machines', 'espresso machine', 'commercial espresso machines', 'commercial coffee machine', 'coffee machine', 'multi group machines'],
     chips: [
       { label: '1-Group', match: ['1 group'] },

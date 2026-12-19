@@ -12,6 +12,10 @@
 
 No third-party stock photos were downloaded for these tiles. The previous Machines tile used the Unsplash photo `photo-1517686469429-8bdb88b9f907` (hands kneading dough), which has been removed from the site.
 
+## Commercial machine product photos (`public/images/products/`)
+
+Photographed commercial espresso machines, super-automatics and batch brewers added for `/category/commercial-coffee-machines`. Manufacturer logos may appear on the machines themselves. These files are catalog product photos used on the storefront listings.
+
 ## Site icon
 
 The favicon and app icons are generated from the logo Salman supplied.

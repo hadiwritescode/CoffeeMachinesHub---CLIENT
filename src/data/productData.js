@@ -1,12 +1,15 @@
 // Built-in featured commercial machines as plain JS, so both the React app (through
 // defaultProducts.ts) and the prerender script (scripts/generate-route-html.mjs) can
 // import them. They merge with products saved in Supabase (see StoreContext): a
-// saved product with the same id or name replaces the built-in one.
+// saved product with the same id or name replaces the built-in one. Photographed
+// commercial catalog models live in commercialMachines.js and are always merged in,
+// even when the Supabase products table is empty or smaller than the local catalog.
 // Price 0 = quote-based: the site shows "Price on Request" + Get Price, never "Rs. 0".
 // Only facts already confirmed for each machine belong here: no invented warranty,
 // service history or prices.
 
 import { DEMO_PRODUCTS } from './demoProducts.js';
+import { COMMERCIAL_MACHINES } from './commercialMachines.js';
 
 export const PRE_OWNED_CATEGORY = 'Pre-Owned';
 export const PRE_OWNED_CONDITION = 'Pre-Owned – fully inspected, serviced, descaled and calibrated by Coffee Machines Hub technicians';
@@ -15,6 +18,12 @@ export const PRE_OWNED_CONDITION = 'Pre-Owned – fully inspected, serviced, des
 export const LEGACY_PRODUCT_IDS = {
   // Legacy URL alias for the renamed La Marzocco Strada listing.
   'la-marzocco-strada-mp-3-group': 'la-marzocco-strada-ee-3-group',
+  // Placeholder Machines listings replaced by photographed commercial models.
+  'la-marzocco-linea-pb-2-group': 'la-marzocco-linea-pb-av-2-group',
+  'la-marzocco-linea-pb-3-group': 'la-marzocco-linea-pb-av-3-group',
+  'victoria-arduino-eagle-one-2-group': 'victoria-arduino-eagle-one-2-group-steelux',
+  'victoria-arduino-eagle-one-3-group': 'victoria-arduino-eagle-one-3-group-black',
+  'faema-e71e-2-group': 'faema-e71e-2-group-white-and-gold',
 };
 
 export const REAL_PRODUCTS = [
@@ -156,5 +165,5 @@ export const REAL_PRODUCTS = [
   },
 ];
 
-// Real listings first, then the placeholder demo listings (isDemo: true).
-export const DEFAULT_PRODUCTS = [...REAL_PRODUCTS, ...DEMO_PRODUCTS];
+// Photographed commercial machines first, then remaining placeholder demo listings (isDemo: true).
+export const DEFAULT_PRODUCTS = [...REAL_PRODUCTS, ...COMMERCIAL_MACHINES, ...DEMO_PRODUCTS];
