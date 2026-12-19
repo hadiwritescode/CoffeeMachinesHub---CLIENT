@@ -7,6 +7,31 @@
       "permanent": true
     },
     {
+      "source": "/product/la-marzocco-linea-pb-2-group",
+      "destination": "/product/la-marzocco-linea-pb-av-2-group",
+      "permanent": true
+    },
+    {
+      "source": "/product/la-marzocco-linea-pb-3-group",
+      "destination": "/product/la-marzocco-linea-pb-av-3-group",
+      "permanent": true
+    },
+    {
+      "source": "/product/victoria-arduino-eagle-one-2-group",
+      "destination": "/product/victoria-arduino-eagle-one-2-group-steelux",
+      "permanent": true
+    },
+    {
+      "source": "/product/victoria-arduino-eagle-one-3-group",
+      "destination": "/product/victoria-arduino-eagle-one-3-group-black",
+      "permanent": true
+    },
+    {
+      "source": "/product/faema-e71e-2-group",
+      "destination": "/product/faema-e71e-2-group-white-and-gold",
+      "permanent": true
+    },
+    {
       "source": "/category/machines",
       "destination": "/category/commercial-coffee-machines",
       "permanent": true
@@ -265,14 +290,6 @@
       "destination": "/product/nuova-simonelli-appia-life.html"
     },
     {
-      "source": "/product/la-marzocco-linea-pb-2-group",
-      "destination": "/product/la-marzocco-linea-pb-2-group.html"
-    },
-    {
-      "source": "/product/la-marzocco-linea-pb-3-group",
-      "destination": "/product/la-marzocco-linea-pb-3-group.html"
-    },
-    {
       "source": "/product/la-marzocco-gb5-2-group",
       "destination": "/product/la-marzocco-gb5-2-group.html"
     },
@@ -289,20 +306,8 @@
       "destination": "/product/nuova-simonelli-aurelia-wave-t3-2-group.html"
     },
     {
-      "source": "/product/victoria-arduino-eagle-one-2-group",
-      "destination": "/product/victoria-arduino-eagle-one-2-group.html"
-    },
-    {
-      "source": "/product/victoria-arduino-eagle-one-3-group",
-      "destination": "/product/victoria-arduino-eagle-one-3-group.html"
-    },
-    {
       "source": "/product/faema-emblema-3-group",
       "destination": "/product/faema-emblema-3-group.html"
-    },
-    {
-      "source": "/product/faema-e71e-2-group",
-      "destination": "/product/faema-e71e-2-group.html"
     },
     {
       "source": "/product/sanremo-opera-2-group",
@@ -551,6 +556,310 @@
     {
       "source": "/product/nuova-simonelli-mythos-2",
       "destination": "/product/nuova-simonelli-mythos-2.html"
+    },
+    {
+      "source": "/product/la-marzocco-linea-pb-av-2-group",
+      "destination": "/product/la-marzocco-linea-pb-av-2-group.html"
+    },
+    {
+      "source": "/product/victoria-arduino-eagle-one-2-group-steelux",
+      "destination": "/product/victoria-arduino-eagle-one-2-group-steelux.html"
+    },
+    {
+      "source": "/product/nuova-simonelli-appia-life-2-group-black",
+      "destination": "/product/nuova-simonelli-appia-life-2-group-black.html"
+    },
+    {
+      "source": "/product/la-marzocco-gb5-s-2-group",
+      "destination": "/product/la-marzocco-gb5-s-2-group.html"
+    },
+    {
+      "source": "/product/la-marzocco-strada-s-av-2-group",
+      "destination": "/product/la-marzocco-strada-s-av-2-group.html"
+    },
+    {
+      "source": "/product/victoria-arduino-black-eagle-maverick-t3-2-group",
+      "destination": "/product/victoria-arduino-black-eagle-maverick-t3-2-group.html"
+    },
+    {
+      "source": "/product/victoria-arduino-eagle-one-3-group-black",
+      "destination": "/product/victoria-arduino-eagle-one-3-group-black.html"
+    },
+    {
+      "source": "/product/victoria-arduino-eagle-one-prima-1-group",
+      "destination": "/product/victoria-arduino-eagle-one-prima-1-group.html"
+    },
+    {
+      "source": "/product/victoria-arduino-black-eagle-maverick-t3-3-group",
+      "destination": "/product/victoria-arduino-black-eagle-maverick-t3-3-group.html"
+    },
+    {
+      "source": "/product/victoria-arduino-black-eagle-maverick-gravitech-3-group",
+      "destination": "/product/victoria-arduino-black-eagle-maverick-gravitech-3-group.html"
+    },
+    {
+      "source": "/product/victoria-arduino-black-eagle-maverick-gravitech-2-group",
+      "destination": "/product/victoria-arduino-black-eagle-maverick-gravitech-2-group.html"
+    },
+    {
+      "source": "/product/victoria-arduino-black-eagle-gravitech-3-group-steelux",
+      "destination": "/product/victoria-arduino-black-eagle-gravitech-3-group-steelux.html"
+    },
+    {
+      "source": "/product/victoria-arduino-black-eagle-gravitech-2-group-steelux",
+      "destination": "/product/victoria-arduino-black-eagle-gravitech-2-group-steelux.html"
+    },
+    {
+      "source": "/product/victoria-arduino-va358-white-eagle-t3-2-group",
+      "destination": "/product/victoria-arduino-va358-white-eagle-t3-2-group.html"
+    },
+    {
+      "source": "/product/victoria-arduino-va358-white-eagle-digital-3-group",
+      "destination": "/product/victoria-arduino-va358-white-eagle-digital-3-group.html"
+    },
+    {
+      "source": "/product/victoria-arduino-va358-white-eagle-digital-2-group",
+      "destination": "/product/victoria-arduino-va358-white-eagle-digital-2-group.html"
+    },
+    {
+      "source": "/product/nuova-simonelli-appia-life-compact-2-group",
+      "destination": "/product/nuova-simonelli-appia-life-compact-2-group.html"
+    },
+    {
+      "source": "/product/la-marzocco-gb5-s-3-group-av-with-scales",
+      "destination": "/product/la-marzocco-gb5-s-3-group-av-with-scales.html"
+    },
+    {
+      "source": "/product/la-marzocco-strada-s-3-group",
+      "destination": "/product/la-marzocco-strada-s-3-group.html"
+    },
+    {
+      "source": "/product/la-marzocco-linea-pb-av-3-group",
+      "destination": "/product/la-marzocco-linea-pb-av-3-group.html"
+    },
+    {
+      "source": "/product/la-marzocco-linea-classic-s-av-3-group-tall-cup",
+      "destination": "/product/la-marzocco-linea-classic-s-av-3-group-tall-cup.html"
+    },
+    {
+      "source": "/product/la-marzocco-linea-classic-s-av-2-group-tall-cup",
+      "destination": "/product/la-marzocco-linea-classic-s-av-2-group-tall-cup.html"
+    },
+    {
+      "source": "/product/conti-nl-evo-1-group",
+      "destination": "/product/conti-nl-evo-1-group.html"
+    },
+    {
+      "source": "/product/nuova-simonelli-appia-life-1-group-black",
+      "destination": "/product/nuova-simonelli-appia-life-1-group-black.html"
+    },
+    {
+      "source": "/product/nuova-simonelli-appia-life-3-group-black",
+      "destination": "/product/nuova-simonelli-appia-life-3-group-black.html"
+    },
+    {
+      "source": "/product/conti-nl-evo-2-group-dtc",
+      "destination": "/product/conti-nl-evo-2-group-dtc.html"
+    },
+    {
+      "source": "/product/slayer-steam-1-group",
+      "destination": "/product/slayer-steam-1-group.html"
+    },
+    {
+      "source": "/product/slayer-espresso-v3-2-group",
+      "destination": "/product/slayer-espresso-v3-2-group.html"
+    },
+    {
+      "source": "/product/slayer-espresso-v3-3-group",
+      "destination": "/product/slayer-espresso-v3-3-group.html"
+    },
+    {
+      "source": "/product/slayer-steam-lp-2-group",
+      "destination": "/product/slayer-steam-lp-2-group.html"
+    },
+    {
+      "source": "/product/slayer-steam-lp-3-group-bone-beige",
+      "destination": "/product/slayer-steam-lp-3-group-bone-beige.html"
+    },
+    {
+      "source": "/product/slayer-steam-lp-mirror-2-group",
+      "destination": "/product/slayer-steam-lp-mirror-2-group.html"
+    },
+    {
+      "source": "/product/slayer-steam-lp-mirror-3-group",
+      "destination": "/product/slayer-steam-lp-mirror-3-group.html"
+    },
+    {
+      "source": "/product/la-marzocco-strada-x-1-group",
+      "destination": "/product/la-marzocco-strada-x-1-group.html"
+    },
+    {
+      "source": "/product/la-marzocco-gb5-x-av-2-group",
+      "destination": "/product/la-marzocco-gb5-x-av-2-group.html"
+    },
+    {
+      "source": "/product/la-marzocco-gb5-x-av-3-group",
+      "destination": "/product/la-marzocco-gb5-x-av-3-group.html"
+    },
+    {
+      "source": "/product/la-marzocco-kb90-2-group",
+      "destination": "/product/la-marzocco-kb90-2-group.html"
+    },
+    {
+      "source": "/product/la-marzocco-kb90-3-group",
+      "destination": "/product/la-marzocco-kb90-3-group.html"
+    },
+    {
+      "source": "/product/la-marzocco-strada-s-av-abr-2-group",
+      "destination": "/product/la-marzocco-strada-s-av-abr-2-group.html"
+    },
+    {
+      "source": "/product/la-marzocco-strada-s-av-abr-3-group",
+      "destination": "/product/la-marzocco-strada-s-av-abr-3-group.html"
+    },
+    {
+      "source": "/product/la-marzocco-strada-x-2-group",
+      "destination": "/product/la-marzocco-strada-x-2-group.html"
+    },
+    {
+      "source": "/product/la-marzocco-strada-x-3-group",
+      "destination": "/product/la-marzocco-strada-x-3-group.html"
+    },
+    {
+      "source": "/product/tempesta-frc-saef-2-group-black-chrome",
+      "destination": "/product/tempesta-frc-saef-2-group-black-chrome.html"
+    },
+    {
+      "source": "/product/faema-e98-up-3-group",
+      "destination": "/product/faema-e98-up-3-group.html"
+    },
+    {
+      "source": "/product/faema-e98-up-2-group",
+      "destination": "/product/faema-e98-up-2-group.html"
+    },
+    {
+      "source": "/product/faema-e71-touch-2-group",
+      "destination": "/product/faema-e71-touch-2-group.html"
+    },
+    {
+      "source": "/product/faema-e71-touch-3-group",
+      "destination": "/product/faema-e71-touch-3-group.html"
+    },
+    {
+      "source": "/product/faema-president-gti-2-group",
+      "destination": "/product/faema-president-gti-2-group.html"
+    },
+    {
+      "source": "/product/faema-president-gti-3-group",
+      "destination": "/product/faema-president-gti-3-group.html"
+    },
+    {
+      "source": "/product/faema-e71e-2-group-white-and-gold",
+      "destination": "/product/faema-e71e-2-group-white-and-gold.html"
+    },
+    {
+      "source": "/product/faema-e61-jubile-1-group",
+      "destination": "/product/faema-e61-jubile-1-group.html"
+    },
+    {
+      "source": "/product/faema-e61-jubile-2-group",
+      "destination": "/product/faema-e61-jubile-2-group.html"
+    },
+    {
+      "source": "/product/la-san-marco-80-leva-2-group",
+      "destination": "/product/la-san-marco-80-leva-2-group.html"
+    },
+    {
+      "source": "/product/la-san-marco-100-touch-1-group",
+      "destination": "/product/la-san-marco-100-touch-1-group.html"
+    },
+    {
+      "source": "/product/la-san-marco-100-touch-2-group",
+      "destination": "/product/la-san-marco-100-touch-2-group.html"
+    },
+    {
+      "source": "/product/la-san-marco-105-electronic-2-group-white",
+      "destination": "/product/la-san-marco-105-electronic-2-group-white.html"
+    },
+    {
+      "source": "/product/la-san-marco-105-touch-2-group",
+      "destination": "/product/la-san-marco-105-touch-2-group.html"
+    },
+    {
+      "source": "/product/la-san-marco-d-mbv-2-group",
+      "destination": "/product/la-san-marco-d-mbv-2-group.html"
+    },
+    {
+      "source": "/product/la-san-marco-20-20-plug-and-play-1-group",
+      "destination": "/product/la-san-marco-20-20-plug-and-play-1-group.html"
+    },
+    {
+      "source": "/product/la-san-marco-20-20-space-2-group",
+      "destination": "/product/la-san-marco-20-20-space-2-group.html"
+    },
+    {
+      "source": "/product/la-san-marco-20-20-top-2-group",
+      "destination": "/product/la-san-marco-20-20-top-2-group.html"
+    },
+    {
+      "source": "/product/conti-mc-ultima-2-group",
+      "destination": "/product/conti-mc-ultima-2-group.html"
+    },
+    {
+      "source": "/product/nuova-simonelli-appia-life-xt-2-group",
+      "destination": "/product/nuova-simonelli-appia-life-xt-2-group.html"
+    },
+    {
+      "source": "/product/victoria-arduino-eagle-tempo-neo-2-group-black",
+      "destination": "/product/victoria-arduino-eagle-tempo-neo-2-group-black.html"
+    },
+    {
+      "source": "/product/victoria-arduino-eagle-tempo-neo-3-group-black",
+      "destination": "/product/victoria-arduino-eagle-tempo-neo-3-group-black.html"
+    },
+    {
+      "source": "/product/nuova-simonelli-appia-life-xt-3-group",
+      "destination": "/product/nuova-simonelli-appia-life-xt-3-group.html"
+    },
+    {
+      "source": "/product/nuova-simonelli-appia-life-timer-2-group-matt-black",
+      "destination": "/product/nuova-simonelli-appia-life-timer-2-group-matt-black.html"
+    },
+    {
+      "source": "/product/caye-smart-x1-msf-super-automatic",
+      "destination": "/product/caye-smart-x1-msf-super-automatic.html"
+    },
+    {
+      "source": "/product/caye-smart-x1-ms-super-automatic",
+      "destination": "/product/caye-smart-x1-ms-super-automatic.html"
+    },
+    {
+      "source": "/product/nuova-simonelli-aurelia-vol-xt-e-milk-2-group",
+      "destination": "/product/nuova-simonelli-aurelia-vol-xt-e-milk-2-group.html"
+    },
+    {
+      "source": "/product/victoria-arduino-va358-white-eagle-leva-2-group",
+      "destination": "/product/victoria-arduino-va358-white-eagle-leva-2-group.html"
+    },
+    {
+      "source": "/product/victoria-arduino-va358-white-eagle-leva-3-group",
+      "destination": "/product/victoria-arduino-va358-white-eagle-leva-3-group.html"
+    },
+    {
+      "source": "/product/fetco-cbs-2231-ng-single-brewer",
+      "destination": "/product/fetco-cbs-2231-ng-single-brewer.html"
+    },
+    {
+      "source": "/product/bunn-vp17a-2-12-cup-brewer",
+      "destination": "/product/bunn-vp17a-2-12-cup-brewer.html"
+    },
+    {
+      "source": "/product/nuova-simonelli-aurelia-vol-xt-e-milk-3-group",
+      "destination": "/product/nuova-simonelli-aurelia-vol-xt-e-milk-3-group.html"
+    },
+    {
+      "source": "/product/nuova-simonelli-appia-life-2-group-white",
+      "destination": "/product/nuova-simonelli-appia-life-2-group-white.html"
     },
     {
       "source": "/((?!assets/|images/|.*\\.(?:js|mjs|css|map|png|jpg|jpeg|gif|webp|avif|svg|ico|webmanifest|xml|txt|json|woff|woff2|ttf|otf|eot|mp4|webm|pdf)$).*)",
