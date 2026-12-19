@@ -1,7 +1,7 @@
 
 import React from 'react';
 import Logo from './Logo';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { BRANCH_MAPS } from '../data/branchMaps';
 import { categoryPath } from '../data/categories';
 import { Instagram, Facebook, Youtube, AtSign } from 'lucide-react';
@@ -9,6 +9,8 @@ import { useStore } from '../context/StoreContext';
 
 const Footer: React.FC = () => {
   const { siteContent, categories } = useStore();
+  const { pathname } = useLocation();
+  const plainShowrooms = pathname === '/product/nuova-simonelli-appia-life';
   
   // Safe fallback
   const description = siteContent.footer?.description || "Espresso machines, commercial coffee machines, grinders and barista equipment, with technical support in Lahore and across Pakistan.";
@@ -51,8 +53,8 @@ const Footer: React.FC = () => {
                    {description}
                 </p>
                 <address className="not-italic text-nomad-paper/60 text-xs leading-relaxed mt-4 max-w-xs">
-                   <strong className="text-nomad-paper/80">Lahore Branch:</strong> 189/F, P Block, Model Town Extension, Lahore<br />
-                   <strong className="text-nomad-paper/80">Islamabad Branch:</strong> Street 2, Al Jannat Garden, Lehtrar Road, Islamabad<br />
+                   <strong className="text-nomad-paper/80">{plainShowrooms ? 'Coffee Machines Hub:' : 'Lahore Branch:'}</strong> 189/F, P Block, Model Town Extension, Lahore<br />
+                   <strong className="text-nomad-paper/80">{plainShowrooms ? 'Coffee Machines Hub:' : 'Islamabad Branch:'}</strong> Street 2, Al Jannat Garden, Lehtrar Road, Islamabad<br />
                    Open daily 11 AM – 11 PM
                    <span className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
                      {BRANCH_MAPS.map(b => (

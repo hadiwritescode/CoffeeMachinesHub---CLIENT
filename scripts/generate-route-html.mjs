@@ -40,6 +40,7 @@ const NAV = '<nav aria-label="Main"><a href="/shop">Shop coffee machines</a> · 
   SHOP_CATEGORIES.map((c) => '<a href="/category/' + c.slug + '">' + escText(c.name) + '</a>').join(' · ') +
   ' · <a href="/services">Services</a> · <a href="/about">About</a> · <a href="/blogs">Blog</a> · <a href="/contact">Contact</a></nav>';
 const ADDRESS = '<p>Lahore Branch: 189/F, P Block, Model Town Extension, Lahore (<a href="' + esc(BRANCH_MAPS[0].mapUrl) + '" target="_blank" rel="noopener noreferrer">map</a>) · Islamabad Branch: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad (<a href="' + esc(BRANCH_MAPS[1].mapUrl) + '" target="_blank" rel="noopener noreferrer">map</a>) · Open daily 11:00 AM – 11:00 PM · WhatsApp +923104811011 · Free Delivery &amp; Installation in Lahore and Islamabad</p>';
+const APPIA_ADDRESS = '<p>Coffee Machines Hub: 189/F, P Block, Model Town Extension, Lahore (<a href="' + esc(BRANCH_MAPS[0].mapUrl) + '" target="_blank" rel="noopener noreferrer">map</a>) · Coffee Machines Hub: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad (<a href="' + esc(BRANCH_MAPS[1].mapUrl) + '" target="_blank" rel="noopener noreferrer">map</a>) · Open daily 11:00 AM – 11:00 PM · WhatsApp +923104811011 · <a href="mailto:coffeemachineshub@gmail.com">coffeemachineshub@gmail.com</a> · Nationwide delivery all over Pakistan · Free Delivery &amp; Installation in Lahore and Islamabad</p>';
 
 // Replace a whole tag (the old version used "$1…$2" with a function replacer, which
 // wrote those characters literally instead of the captured groups).
@@ -142,7 +143,7 @@ const build = ({ path, title, description, h1, bodyHtml, type = 'website', image
   html = setTag(
     html,
     /<!--seo-fallback:start-->[\s\S]*?<!--seo-fallback:end-->/,
-    '<!--seo-fallback:start-->' + MAIN_OPEN + (crumbs ? crumbsHtml(crumbs) : '') + '<h1>' + escText(h1) + '</h1>' + bodyHtml + NAV + ADDRESS + '</main><!--seo-fallback:end-->',
+    '<!--seo-fallback:start-->' + MAIN_OPEN + (crumbs ? crumbsHtml(crumbs) : '') + '<h1>' + escText(h1) + '</h1>' + bodyHtml + NAV + (path === '/product/nuova-simonelli-appia-life' ? APPIA_ADDRESS : ADDRESS) + '</main><!--seo-fallback:end-->',
     'seo fallback block'
   );
   const target = resolve(dist, file);
@@ -178,6 +179,7 @@ for (const c of SHOP_CATEGORIES) {
     body += '<ul>' + list.map((p) => '<li><a href="' + productPath(p) + '"><img src="' + esc(p.image) + '" alt="' + esc(productImageAlt(p)) + '" width="240" loading="lazy" style="max-width:100%;height:auto"> ' + escText(p.title) + '</a> – ' + escText(p.subtitle || '') + ' Price on Request.</li>').join('') + '</ul>';
   }
   body += '<p><a href="' + esc(quote) + '" rel="noopener noreferrer">Ask for a quote on WhatsApp</a></p>';
+  if (c.slug === 'commercial-coffee-machines') body += '<p>Brand new listing: <a href="/product/nuova-simonelli-appia-life">Brand New Nuova Simonelli Appia Life</a> commercial espresso machine in Black and White. Price on Request.</p>';
   body += '<p>Other categories: ' + SHOP_CATEGORIES.filter((o) => o.slug !== c.slug).map((o) => '<a href="/category/' + o.slug + '">' + escText(o.name) + '</a>').join(' · ') + '</p>';
   const jsonLd = list.length ? [{ '@context': 'https://schema.org', '@type': 'ItemList', name: c.h1, itemListElement: list.filter((p) => !isDemoProduct(p)).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + productPath(p), name: p.title })) }] : [];
   build({
@@ -199,27 +201,51 @@ for (const p of PRODUCTS) {
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, ...(p.category ? [{ name: catDef ? catDef.name : p.category, path: categoryPath(p.category) }] : []), { name: p.title, path }];
   const faqs = productFaq(p);
   const images = (p.images && p.images.length ? p.images : [p.image]).filter(Boolean);
+  const plainShowrooms = p.id === 'nuova-simonelli-appia-life';
   const related = [...PRODUCTS.filter((o) => o.id !== p.id && o.category === p.category), ...PRODUCTS.filter((o) => o.id !== p.id && o.category !== p.category)].slice(0, 3);
   let body = images.map((src, i) => '<img src="' + esc(src) + '" alt="' + esc(productImageAlt(p, i)) + '" width="640" style="max-width:100%;height:auto;border-radius:16px">').join('');
+  if (p.finishes && p.finishes.length) body += '<p><strong>Finishes:</strong> ' + p.finishes.map((f) => escText(f.name)).join(' · ') + '</p>';
   body += '<p><strong>' + (isQuoteProduct(p) ? 'Price on Request' : 'Ask for the price on WhatsApp') + '</strong>' + (isPreOwnedProduct(p) ? ' · Condition: Pre-Owned' : '') + '</p>';
+  if (plainShowrooms) {
+    const quote = 'https://wa.me/923104811011?text=' + encodeURIComponent((p.quoteMessage || '') + '\n\nRef: ' + p.id + ' | Quote');
+    body += '<p>Nationwide delivery all over Pakistan. Free Delivery &amp; Installation in Lahore and Islamabad.</p>';
+    body += '<p><a href="' + esc(quote) + '" rel="noopener noreferrer">Get a WhatsApp quote for the Brand New Nuova Simonelli Appia Life in Black or White</a> · WhatsApp +92 310 4811011 · <a href="mailto:coffeemachineshub@gmail.com">coffeemachineshub@gmail.com</a></p>';
+    body += '<p>Showroom viewing at Coffee Machines Hub, Lahore (189/F, P Block, Model Town Extension) and Islamabad (Street 2, Al Jannat Garden, Lehtrar Road).</p>';
+  }
   if (p.subtitle) body += '<p>' + escText(p.subtitle) + '</p>';
   if (demo) body += '<p>Photos and full details for this listing are being added. Message us on WhatsApp for the price, availability or a demo.</p>';
   body += '<h2>Specs at a glance</h2><dl>' + productGlance(p).map((r) => '<dt>' + escText(r.label) + '</dt><dd>' + escText(r.value) + '</dd>').join('') + '</dl>';
   body += '<h2>Ask us on WhatsApp</h2><ul>' + whatsAppIntents(p).map((i) => '<li><a href="' + esc(i.url) + '" rel="noopener noreferrer" data-intent="' + i.key + '">' + escText(i.label) + '</a></li>').join('') + '</ul>';
-  if (p.description) body += '<h2>Overview</h2><p>' + escText(p.description) + '</p>';
+  if (p.description) body += '<h2>' + escText(p.overviewHeading || 'Overview') + '</h2><p>' + escText(p.description) + '</p>';
+  if (p.buyerHeading && p.buyerCopy) body += '<h2>' + escText(p.buyerHeading) + '</h2><p>' + escText(p.buyerCopy) + '</p>';
   if (p.specs && p.specs.length) body += '<h2>Full specifications</h2><table><tbody>' + p.specs.map((r) => '<tr><th scope="row">' + escText(r.label) + '</th><td>' + escText(r.value) + '</td></tr>').join('') + '</tbody></table>';
-  if (p.features && p.features.length) body += '<h2>Key features</h2><ul>' + p.features.map((f) => '<li><strong>' + escText(f.title) + ':</strong> ' + escText(f.content) + '</li>').join('') + '</ul>';
+  if (plainShowrooms) body += '<p><a href="https://wa.me/923104811011?text=' + encodeURIComponent((p.quoteMessage || '') + '\n\nRef: ' + p.id + ' | Price') + '" rel="noopener noreferrer">Get Price on WhatsApp</a></p>';
+  if (p.features && p.features.length) body += '<h2>' + escText(p.featuresHeading || 'Key features') + '</h2><ul>' + p.features.map((f) => '<li><strong>' + escText(f.title) + ':</strong> ' + escText(f.content) + '</li>').join('') + '</ul>';
   body += '<h2>Ideal for</h2><ul>' + productIdealFor(p).map((x) => '<li>' + escText(x) + '</li>').join('') + '</ul>';
   if (p.pairings && p.pairings.length) body += '<h2>Recommended grinder pairing</h2><ul>' + p.pairings.map((x) => '<li>' + escText(x) + '</li>').join('') + '</ul><p><a href="/category/grinders">Browse automatic coffee grinders</a></p>';
   body += "<h2>What's included</h2><ul>" + productIncluded(p).map((x) => '<li>' + escText(x) + '</li>').join('') + '</ul>';
-  body += '<h2>Questions before you buy</h2>' + faqs.map((f) => '<h3>' + escText(f.question) + '</h3><p>' + escText(f.answer) + '</p>').join('');
+  body += '<h2>' + escText(p.faqHeading || 'Questions before you buy') + '</h2>' + faqs.map((f) => '<h3>' + escText(f.question) + '</h3><p>' + escText(f.answer) + '</p>').join('');
+  if (plainShowrooms) body += '<p><a href="https://wa.me/923104811011?text=' + encodeURIComponent((p.quoteMessage || '') + '\n\nRef: ' + p.id + ' | Price') + '" rel="noopener noreferrer">Get Price on WhatsApp</a></p>';
   if (related.length) body += '<h2>Related machines</h2>' + productLinks(related);
   build({
-    path, title: productSeoTitle(p), description: productSeoDescription(p), h1: p.title, type: 'product', image: p.image,
+    path, title: productSeoTitle(p), description: productSeoDescription(p), type: 'product', image: p.image,
     // Demo (placeholder) pages: noindex, no Product/FAQ schema, not in the sitemap.
     jsonLd: demo ? [] : [productJsonLd(p), faqJsonLd(faqs)], crumbs, bodyHtml: body, noindex: demo,
+    h1: p.pageHeading || p.title,
     file: 'product/' + p.id + '.html', changefreq: 'weekly', priority: '0.8',
   });
+  if (p.id === 'nuova-simonelli-appia-ii-2-group' || p.id === 'nuova-simonelli-appia-ii-3-group') {
+    const file = resolve(dist, 'product/' + p.id + '.html');
+    const html = readFileSync(file, 'utf8').replace('</h1>', '</h1><p>Looking for a brand new machine? See the <a href="/product/nuova-simonelli-appia-life">Brand New Nuova Simonelli Appia Life</a>.</p>');
+    writeFileSync(file, html);
+  }
+  if (p.id === 'nuova-simonelli-appia-life') {
+    const file = resolve(dist, 'product/nuova-simonelli-appia-life.html');
+    let html = readFileSync(file, 'utf8');
+    html = html.replace(/Lahore Branch/g, 'Coffee Machines Hub Lahore').replace(/Islamabad Branch/g, 'Coffee Machines Hub Islamabad');
+    if (/water filtration/i.test(html)) throw new Error('Appia Life page must not mention water filtration');
+    writeFileSync(file, html);
+  }
 }
 
 // ---------- blogs ----------

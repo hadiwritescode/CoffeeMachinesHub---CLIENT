@@ -98,7 +98,7 @@ export const absoluteUrl = (pathOrUrl: string): string =>
 export const applySeo = (opts: SeoOptions) => {
   if (typeof document === 'undefined') return;
   const title = opts.title ? (opts.title.includes(SITE_NAME) ? opts.title : opts.title + ' | ' + SITE_NAME) : DEFAULT_TITLE;
-  const description = truncate(opts.description || DEFAULT_DESCRIPTION);
+  const description = truncate(opts.description || DEFAULT_DESCRIPTION, 180);
   const path = (opts.path || window.location.pathname).split('?')[0].split('#')[0];
   const url = absoluteUrl(path === '' ? '/' : path);
   const image = opts.image || DEFAULT_IMAGE;

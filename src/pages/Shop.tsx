@@ -209,6 +209,11 @@ const Shop: React.FC = () => {
            {activeCategory && !dataLoading && (
              <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-nomad-gold">{filteredProducts.length} {filteredProducts.length === 1 ? 'product' : 'products'}</p>
            )}
+           {slug === 'commercial-coffee-machines' && !searchParam && (
+             <p className="mt-3 text-sm text-gray-300">
+               Brand new listing: <Link to="/product/nuova-simonelli-appia-life" className="text-nomad-gold hover:underline">Brand New Nuova Simonelli Appia Life</Link> in Black and White. Price on Request.
+             </p>
+           )}
            {/* Search with live suggestions (scoped to this category) */}
            <div className="mt-8 max-w-2xl mx-auto md:mx-0 relative z-30">
              <SearchSuggest variant="page" category={activeCategory ? { name: activeCategory.name, match: activeCategory.match } : null} />

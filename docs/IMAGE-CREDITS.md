@@ -12,6 +12,14 @@
 
 No third-party stock photos were downloaded for these tiles. The previous Machines tile used the Unsplash photo `photo-1517686469429-8bdb88b9f907` (hands kneading dough), which has been removed from the site.
 
+## Product photos (`public/images/products/`)
+
+| File | Subject | Source |
+| --- | --- | --- |
+| nuova-simonelli-appia-life-black-front.jpg | Brand New Nuova Simonelli Appia Life without display, Black 2-group, front view | Official product photo supplied by Coffee Machines Hub |
+| nuova-simonelli-appia-life-black-angled.jpg | Brand New Nuova Simonelli Appia Life without display, Black 2-group, angled view | Official product photo supplied by Coffee Machines Hub |
+| nuova-simonelli-appia-life-white-angled.jpg | Brand New Nuova Simonelli Appia Life without display, White 2-group, angled view | Official product photo supplied by Coffee Machines Hub |
+
 ## Site icon
 
 The favicon and app icons are generated from the logo Salman supplied.
