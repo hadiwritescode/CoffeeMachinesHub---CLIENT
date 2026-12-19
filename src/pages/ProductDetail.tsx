@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 import WhatsAppIntents from '../components/WhatsAppIntents';
+import ProductQuotePanel from '../components/ProductQuotePanel';
 import { Feature } from '../types';
 import { useSeo, whatsAppUrl } from '../utils/seo';
 import { LEGACY_PRODUCT_IDS } from '../data/defaultProducts';
@@ -32,6 +33,7 @@ const ProductDetail = () => {
   const [showToast, setShowToast] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
   const [activeImage, setActiveImage] = useState('');
+  const [activeFinish, setActiveFinish] = useState('');
   const [searchParams] = useSearchParams();
   const tabParam = searchParams.get('tab');
   const [activeTab, setActiveTab] = useState<DetailTab>(tabParam === 'price' ? 'price' : 'overview');
@@ -67,6 +69,15 @@ const ProductDetail = () => {
     ? [{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, ...(cat ? [cat] : []), { name: product.title, path: productPath(product) }]
     : [];
   const faqs = product ? productFaq(product) : [];
+
+  useEffect(() => {
+    if (product?.id !== 'nuova-simonelli-appia-life') return;
+    const el = document.getElementById('site-jsonld');
+    if (!el || !el.textContent) return;
+    const original = el.textContent;
+    el.textContent = original.replace(/Lahore Branch/g, 'Coffee Machines Hub Lahore').replace(/Islamabad Branch/g, 'Coffee Machines Hub Islamabad');
+    return () => { el.textContent = original; };
+  }, [product?.id]);
 
   useSeo(product ? {
     title: productSeoTitle(product),
@@ -111,8 +122,17 @@ const ProductDetail = () => {
     );
   }
 
-  const images = product.images && product.images.length > 0 ? product.images : [product.image, product.hoverImage].filter(Boolean) as string[];
-  const currentImage = activeImage || images[0];
+  const finishes = product.finishes && product.finishes.length > 0 ? product.finishes : [];
+  const selectedFinish = finishes.find(f => f.name === activeFinish) || finishes[0];
+  const images = selectedFinish
+    ? selectedFinish.images
+    : (product.images && product.images.length > 0 ? product.images : [product.image, product.hoverImage].filter(Boolean) as string[]);
+  const currentImage = images.includes(activeImage) ? activeImage : images[0];
+  const galleryIndex = (src: string) => {
+    const all = product.images && product.images.length > 0 ? product.images : images;
+    const idx = all.indexOf(src);
+    return idx >= 0 ? idx : 0;
+  };
   const isInWishlist = currentUser?.wishlist.includes(product.id);
 
   const handleWishlistClick = () => {
@@ -139,7 +159,10 @@ const ProductDetail = () => {
   const glance = productGlance(product);
   const idealFor = productIdealFor(product);
   const included = productIncluded(product);
-  const quoteUrl = whatsAppUrl(PHONE, 'Hello Coffee Machines Hub, please share the current price and availability for the ' + product.title + '.\n\nRef: ' + product.id + ' | Price');
+  const quoteUrl = whatsAppUrl(PHONE, (product.quoteMessage || ('Hello Coffee Machines Hub, please share the current price and availability for the ' + product.title + '.')) + '\n\nRef: ' + product.id + ' | Price');
+  const showroomUrl = whatsAppUrl(PHONE, 'Hello Coffee Machines Hub, I would like to view the ' + product.title + (selectedFinish ? ' in ' + selectedFinish.name : '') + ' at your Lahore or Islamabad showroom.\n\nRef: ' + product.id + ' | Showroom');
+  const contactEmail = product.contactEmail || '';
+  const plainShowrooms = product.id === 'nuova-simonelli-appia-life';
   const phoneHref = 'tel:' + PHONE;
 
   return (
@@ -175,7 +198,7 @@ const ProductDetail = () => {
           {/* Gallery */}
           <div className="w-full lg:w-[55%] flex flex-col gap-4 md:gap-6">
             <div className="bg-[#F9F9F9] rounded-[2rem] overflow-hidden w-full aspect-square md:aspect-[4/5] relative shadow-sm">
-              <img src={currentImage} alt={productImageAlt(product, Math.max(0, images.indexOf(currentImage)))} className="w-full h-full object-cover" />
+              <img src={currentImage} alt={productImageAlt(product, galleryIndex(currentImage))} className={'w-full h-full ' + (finishes.length ? 'object-contain' : 'object-cover')} />
               {product.soldOut && (
                 <div className="absolute top-6 left-6 bg-white/90 backdrop-blur px-4 py-2 text-[10px] font-bold uppercase tracking-widest border border-gray-100">Sold Out</div>
               )}
@@ -183,12 +206,35 @@ const ProductDetail = () => {
                 <div className={(product.soldOut ? 'top-16' : 'top-6') + ' absolute left-6 bg-nomad-black/85 backdrop-blur text-nomad-gold px-4 py-2 text-[10px] font-bold uppercase tracking-widest rounded-sm'}>Pre-Owned</div>
               )}
             </div>
+            {finishes.length > 0 && (
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 mb-3">Finish</p>
+                <div className="flex flex-wrap gap-3" role="radiogroup" aria-label="Choose finish">
+                  {finishes.map(finish => {
+                    const selected = (selectedFinish?.name || '') === finish.name;
+                    return (
+                      <button
+                        key={finish.name}
+                        type="button"
+                        role="radio"
+                        aria-checked={selected}
+                        onClick={() => { setActiveFinish(finish.name); setActiveImage(finish.images[0]); }}
+                        className={'inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors ' + (selected ? 'border-nomad-gold bg-white text-nomad-black' : 'border-gray-200 bg-white text-gray-500 hover:border-nomad-gold')}
+                      >
+                        <span className="w-4 h-4 rounded-full border border-gray-300" style={{ backgroundColor: finish.swatch }} aria-hidden="true" />
+                        {finish.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
             {images.length > 1 && (
               <div className="grid grid-cols-4 gap-2 md:gap-4">
                 {images.map((img, idx) => (
-                  <button key={idx} onClick={() => setActiveImage(img)} aria-label={'Show photo ' + (idx + 1)}
+                  <button key={img} onClick={() => setActiveImage(img)} aria-label={'Show photo ' + (idx + 1)}
                     className={'bg-[#F9F9F9] rounded-xl overflow-hidden aspect-square border-2 transition-all ' + (currentImage === img ? 'border-nomad-gold' : 'border-transparent hover:border-gray-200')}>
-                    <img src={img} alt={productImageAlt(product, idx)} className="w-full h-full object-cover" />
+                    <img src={img} alt={productImageAlt(product, galleryIndex(img))} className={'w-full h-full ' + (finishes.length ? 'object-contain' : 'object-cover')} />
                   </button>
                 ))}
               </div>
@@ -201,7 +247,7 @@ const ProductDetail = () => {
               <div className="text-nomad-gold text-xs font-bold tracking-[0.2em] uppercase">
                 {cat ? <Link to={cat.path} className="hover:underline">{cat.name}</Link> : 'Commercial equipment'}{product.brand ? ' · ' + product.brand : ''}
               </div>
-              <h1 className="text-3xl md:text-5xl font-serif font-medium text-nomad-black leading-tight">{product.title}</h1>
+              <h1 className="text-3xl md:text-5xl font-serif font-medium text-nomad-black leading-tight">{product.pageHeading || product.title}</h1>
 
               <div className="flex flex-wrap items-center gap-4 border-b border-gray-100 pb-6">
                 {isQuote ? (
@@ -215,6 +261,12 @@ const ProductDetail = () => {
               </div>
 
               {product.subtitle && <p className="text-gray-600 font-medium leading-relaxed text-base md:text-lg">{product.subtitle}</p>}
+              {product.id === 'nuova-simonelli-appia-life' && (
+                <div className="rounded-2xl border border-nomad-gold/30 bg-nomad-gold/5 p-5 text-sm text-gray-600 leading-relaxed">
+                  <strong className="block text-nomad-black uppercase tracking-widest text-xs mb-1">Delivery and installation</strong>
+                  Nationwide delivery all over Pakistan. <strong className="text-nomad-black">{OFFER_TEXT}</strong>.
+                </div>
+              )}
               {isDemoProduct(product) && (
                 <p className="text-xs text-gray-500 bg-white border border-dashed border-gray-300 rounded-xl px-4 py-3">Photos and full details for this listing are being added. Message us on WhatsApp for the price, availability or a demo.</p>
               )}
@@ -261,7 +313,17 @@ const ProductDetail = () => {
                 </div>
               )}
 
+              {product.id === 'nuova-simonelli-appia-life' && (
+                <a href={quoteUrl} target="_blank" rel="noopener noreferrer" className="w-full bg-green-600 hover:bg-green-500 text-white py-4 rounded-full text-xs font-bold tracking-[0.15em] uppercase flex items-center justify-center gap-3">
+                  <MessageCircle size={18} /> WhatsApp quote for Black or White
+                </a>
+              )}
               <WhatsAppIntents product={product} />
+              {product.id === 'nuova-simonelli-appia-life' && (
+                <a href={showroomUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-nomad-black border-b border-nomad-gold pb-1">
+                  View in Lahore or Islamabad showroom
+                </a>
+              )}
             </div>
           </div>
         </div>
@@ -279,8 +341,14 @@ const ProductDetail = () => {
 
           {activeTab === 'overview' && (
             <div role="tabpanel" className="space-y-6 max-w-4xl">
-              <h2 className="text-2xl md:text-3xl font-serif font-bold">{product.title}: overview and full specifications</h2>
+              <h2 className="text-2xl md:text-3xl font-serif font-bold">{product.overviewHeading || product.title + ': overview and full specifications'}</h2>
               {product.description && <p className="text-gray-600 leading-relaxed">{product.description}</p>}
+              {product.buyerHeading && product.buyerCopy && (
+                <div className="space-y-3">
+                  <h2 className="text-2xl md:text-3xl font-serif font-bold">{product.buyerHeading}</h2>
+                  <p className="text-gray-600 leading-relaxed">{product.buyerCopy}</p>
+                </div>
+              )}
               {product.specs && product.specs.length > 0 && (
                 <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden">
                   <table className="w-full text-sm">
@@ -297,9 +365,16 @@ const ProductDetail = () => {
                 </div>
               )}
               {isQuote && (
-                <button onClick={handleGetPrice} className="bg-nomad-black text-white px-8 py-4 rounded-full text-xs font-bold tracking-[0.2em] uppercase hover:bg-nomad-gold transition-colors inline-flex items-center gap-3">
-                  <Tag size={18} /> Get Price
-                </button>
+                <div className="flex flex-wrap gap-3">
+                  <button onClick={handleGetPrice} className="bg-nomad-black text-white px-8 py-4 rounded-full text-xs font-bold tracking-[0.2em] uppercase hover:bg-nomad-gold transition-colors inline-flex items-center gap-3">
+                    <Tag size={18} /> Get Price
+                  </button>
+                  {product.id === 'nuova-simonelli-appia-life' && (
+                    <a href={quoteUrl} target="_blank" rel="noopener noreferrer" className="bg-green-600 hover:bg-green-500 text-white px-8 py-4 rounded-full text-xs font-bold tracking-[0.15em] uppercase inline-flex items-center gap-3">
+                      <MessageCircle size={18} /> Get Price on WhatsApp
+                    </a>
+                  )}
+                </div>
               )}
             </div>
           )}
@@ -332,7 +407,13 @@ const ProductDetail = () => {
                     <Phone size={18} /> Call {PHONE}
                   </a>
                   <div className="mt-6 pt-6 border-t border-white/10 space-y-1 text-sm text-gray-300">
-                    {BRANCHES.map(b => {
+                    {plainShowrooms ? (
+                      <>
+                        <p><strong className="text-white">Coffee Machines Hub:</strong> 189/F, P Block, Model Town Extension, Lahore · <a href={BRANCH_MAPS[0].mapUrl} target="_blank" rel="noopener noreferrer" className="text-nomad-gold hover:text-white underline underline-offset-2">View on map</a></p>
+                        <p><strong className="text-white">Coffee Machines Hub:</strong> Street 2, Al Jannat Garden, Lehtrar Road, Islamabad · <a href={BRANCH_MAPS[1].mapUrl} target="_blank" rel="noopener noreferrer" className="text-nomad-gold hover:text-white underline underline-offset-2">View on map</a></p>
+                        {contactEmail && <p><a href={'mailto:' + contactEmail} className="text-nomad-gold hover:text-white">{contactEmail}</a></p>}
+                      </>
+                    ) : BRANCHES.map(b => {
                       const map = BRANCH_MAPS.find(m => m.name === b.name);
                       return <p key={b.name}><strong className="text-white">{b.name}:</strong> {b.address}{map && <> · <a href={map.mapUrl} target="_blank" rel="noopener noreferrer" className="text-nomad-gold hover:text-white underline underline-offset-2">View on map</a></>}</p>;
                     })}
@@ -344,10 +425,12 @@ const ProductDetail = () => {
           )}
         </div>
 
+        {product.id === 'nuova-simonelli-appia-life' && <ProductQuotePanel product={product} finish={selectedFinish?.name} />}
+
         {/* Key features */}
         {features.length > 0 && (
           <section aria-labelledby="features-heading" className="mb-16 md:mb-20">
-            <h2 id="features-heading" className="text-2xl md:text-3xl font-serif font-bold mb-8">Key features</h2>
+            <h2 id="features-heading" className="text-2xl md:text-3xl font-serif font-bold mb-8">{product.featuresHeading || 'Key features'}</h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {features.map((f, i) => {
                 const Icon = IconMap[f.icon as keyof typeof IconMap] || Settings;
@@ -394,7 +477,7 @@ const ProductDetail = () => {
 
         {/* FAQ */}
         <section aria-labelledby="faq-heading" className="mb-16 md:mb-20 max-w-4xl">
-          <h2 id="faq-heading" className="text-2xl md:text-3xl font-serif font-bold mb-6">Questions before you buy</h2>
+          <h2 id="faq-heading" className="text-2xl md:text-3xl font-serif font-bold mb-6">{product.faqHeading || 'Questions before you buy'}</h2>
           <div className="border border-gray-200 rounded-3xl overflow-hidden bg-white">
             {faqs.map((f, i) => {
               const open = openFaq === i;
@@ -414,7 +497,16 @@ const ProductDetail = () => {
               );
             })}
           </div>
+          {product.id === 'nuova-simonelli-appia-life' && (
+            <a href={quoteUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-3 bg-green-600 hover:bg-green-500 text-white px-8 py-4 rounded-full text-xs font-bold tracking-[0.15em] uppercase">
+              <MessageCircle size={18} /> Get Price on WhatsApp
+            </a>
+          )}
         </section>
+
+        {(product.id === 'nuova-simonelli-appia-ii-2-group' || product.id === 'nuova-simonelli-appia-ii-3-group') && (
+          <p className="mb-12 text-sm text-gray-600">Looking for a brand new machine? See the <Link to="/product/nuova-simonelli-appia-life" className="text-nomad-gold underline">Brand New Nuova Simonelli Appia Life</Link>.</p>
+        )}
 
         {/* Related products */}
         {relatedProducts.length > 0 && (

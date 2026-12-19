@@ -1,7 +1,7 @@
 import type { Product } from '../types';
 type P = Product;
 export interface Intent { key: string; label: string; message: string; url: string; }
-export const SITE_URL: string; export const SITE_NAME: string; export const PHONE: string; export const WHATSAPP_NUMBER: string; export const OFFER_TEXT: string; export const HOURS_TEXT: string;
+export const SITE_URL: string; export const SITE_NAME: string; export const PHONE: string; export const WHATSAPP_NUMBER: string; export const EMAIL: string; export const OFFER_TEXT: string; export const HOURS_TEXT: string;
 export const BRANCHES: { name: string; address: string }[];
 export function isPreOwnedProduct(p: Pick<P, 'category' | 'tags'>): boolean;
 export function isQuoteProduct(p: Pick<P, 'price' | 'priceOnRequest'>): boolean;
