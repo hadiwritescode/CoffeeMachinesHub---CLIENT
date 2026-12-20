@@ -58,7 +58,7 @@ export const SHOP_CATEGORIES = [
   {
     name: 'Accessories',
     slug: 'accessories',
-    guides: [{ label: 'Daily cleaning & backflushing', path: '/blogs/espresso-machine-daily-cleaning-backflushing-tutorial' }, { label: 'Water filtration & descaling', path: '/blogs/espresso-machine-water-filtration-descaling-pakistan' }], // buying guides linked under the category intro
+    guides: [{ label: 'Barista tools & espresso accessories checklist', path: '/blogs/barista-tools-commercial-espresso-accessories-checklist-pakistan' }, { label: 'Daily cleaning & backflushing', path: '/blogs/espresso-machine-daily-cleaning-backflushing-tutorial' }, { label: 'Water filtration & descaling', path: '/blogs/espresso-machine-water-filtration-descaling-pakistan' }], // buying guides linked under the category intro
     title: 'Barista Equipment & Accessories Pakistan | Coffee Machines Hub',
     description: 'Barista tools, cleaning supplies, parts and spares for commercial espresso machines in Pakistan, from Coffee Machines Hub in Lahore and Islamabad.',
     h1: 'Barista Equipment & Accessories',
@@ -75,7 +75,7 @@ export const SHOP_CATEGORIES = [
     slug: 'pre-owned',
     guides: [{ label: 'Used commercial coffee machine buying checklist', path: '/blogs/used-commercial-coffee-machine-pakistan-buying-checklist' }, { label: 'Commercial coffee machine price in Pakistan', path: '/blogs/commercial-coffee-machine-price-in-pakistan' }], // buying guides linked under the category intro
     title: 'Pre-Owned Commercial Espresso Machines | Coffee Machines Hub',
-    description: 'Pre-owned Italian commercial espresso machines, serviced and calibrated by Coffee Machines Hub technicians. Free delivery & installation in Lahore, Islamabad.',
+    description: 'Pre-owned Italian commercial espresso machines serviced by Coffee Machines Hub technicians. Free delivery and installation in Lahore and Islamabad.',
     h1: 'Pre-Owned Commercial Espresso Machines',
     intro: 'Pre-owned Italian commercial espresso machines, inspected, serviced, descaled and calibrated by Coffee Machines Hub technicians before handover. Ask on WhatsApp for a condition report and photos of any machine. Free Delivery & Installation in Lahore and Islamabad.',
     match: ['pre owned', 'pre owned commercial espresso machines'],

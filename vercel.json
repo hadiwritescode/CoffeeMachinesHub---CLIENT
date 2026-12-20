@@ -113,13 +113,25 @@
     },
     {
       "source": "/category/accessories",
-      "has": [{ "type": "query", "key": "subcategory", "value": "Drinkware" }],
+      "has": [
+        {
+          "type": "query",
+          "key": "subcategory",
+          "value": "Drinkware"
+        }
+      ],
       "destination": "/category/accessories",
       "permanent": true
     },
     {
       "source": "/shop",
-      "has": [{ "type": "query", "key": "subcategory", "value": "Drinkware" }],
+      "has": [
+        {
+          "type": "query",
+          "key": "subcategory",
+          "value": "Drinkware"
+        }
+      ],
       "destination": "/category/accessories",
       "permanent": true
     }
@@ -252,6 +264,14 @@
     {
       "source": "/blogs/super-automatic-vs-semi-automatic-commercial-espresso-machine",
       "destination": "/blogs/super-automatic-vs-semi-automatic-commercial-espresso-machine.html"
+    },
+    {
+      "source": "/blogs/barista-tools-commercial-espresso-accessories-checklist-pakistan",
+      "destination": "/blogs/barista-tools-commercial-espresso-accessories-checklist-pakistan.html"
+    },
+    {
+      "source": "/blogs/commercial-coffee-machine-maintenance-schedule-pakistan",
+      "destination": "/blogs/commercial-coffee-machine-maintenance-schedule-pakistan.html"
     },
     {
       "source": "/category/commercial-coffee-machines",
