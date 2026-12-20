@@ -175,30 +175,54 @@ interface ProductLike {
 export const productLd = (p: ProductLike) => {
   const url = absoluteUrl('/product/' + encodeURIComponent(p.id));
   const images = (p.images && p.images.length ? p.images : [p.image]).filter(Boolean);
-  const data: Record<string, unknown> = {
+  const description = truncate(p.description || p.subtitle || p.title + ' available at Coffee Machines Hub, Lahore, Pakistan.', 500);
+  const brand = { '@type': 'Brand', name: p.brand || SITE_NAME };
+  const priced = !p.priceOnRequest && typeof p.price === 'number' && p.price > 0;
+
+  // Price-on-Request pages must not emit @type Product without a real offer,
+  // review or rating. ItemPage keeps the listing metadata without triggering
+  // Google Product snippets errors.
+  if (!priced) {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'ItemPage',
+      name: p.title,
+      url,
+      description,
+      image: images,
+      inLanguage: 'en-PK',
+      about: {
+        '@type': 'Thing',
+        name: p.title,
+        url,
+        image: images,
+        description,
+        identifier: p.id,
+        brand,
+        ...(p.category ? { category: p.category } : {}),
+      },
+    };
+  }
+
+  return {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: p.title,
     url,
     image: images,
-    description: truncate(p.description || p.subtitle || p.title + ' available at Coffee Machines Hub, Lahore, Pakistan.', 500),
+    description,
     sku: p.id,
     category: p.category,
-    brand: { '@type': 'Brand', name: p.brand || SITE_NAME },
-  };
-  // Only publish an Offer when a real price is stored, so we never publish a
-  // fake or zero price.
-  if (!p.priceOnRequest && typeof p.price === 'number' && p.price > 0) {
-    data.offers = {
+    brand,
+    offers: {
       '@type': 'Offer',
       url,
       priceCurrency: 'PKR',
       price: p.price,
       availability: p.soldOut ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
       seller: { '@type': 'Organization', name: SITE_NAME },
-    };
-  }
-  return data;
+    },
+  };
 };
 
 export const articleLd = (post: { id: string; title: string; excerpt?: string; image?: string; author?: string; date?: string; isoDate?: string }) => ({
