@@ -2,8 +2,9 @@
 // defaultProducts.ts) and the prerender script (scripts/generate-route-html.mjs) can
 // import them. They merge with products saved in Supabase (see StoreContext): a
 // saved product with the same id or name replaces the built-in one. Photographed
-// commercial catalog models live in commercialMachines.js and are always merged in,
-// even when the Supabase products table is empty or smaller than the local catalog.
+// commercial catalog models live in commercialMachines.js, baristaTools.js,
+// preOwnedCatalog.js and commercialGrinders.js and are always merged in, even when the Supabase products
+// table is empty or smaller than the local catalog.
 // Price 0 = quote-based: the site shows "Price on Request" + Get Price, never "Rs. 0".
 // Only facts already confirmed for each machine belong here: no invented warranty,
 // service history or prices.
@@ -11,6 +12,8 @@
 import { DEMO_PRODUCTS } from './demoProducts.js';
 import { COMMERCIAL_MACHINES } from './commercialMachines.js';
 import { BARISTA_TOOLS } from './baristaTools.js';
+import { PRE_OWNED_CATALOG } from './preOwnedCatalog.js';
+import { COMMERCIAL_GRINDERS } from './commercialGrinders.js';
 
 export const PRE_OWNED_CATEGORY = 'Pre-Owned';
 export const PRE_OWNED_CONDITION = 'Pre-Owned – fully inspected, serviced, descaled and calibrated by Coffee Machines Hub technicians';
@@ -30,7 +33,7 @@ export const LEGACY_PRODUCT_IDS = {
 export const REAL_PRODUCTS = [
   {
     id: 'nuova-simonelli-appia-life',
-    title: 'Brand New Nuova Simonelli Appia Life',
+    title: 'Nuova Simonelli Appia Life',
     brand: 'Nuova Simonelli',
     price: 0,
     priceOnRequest: true,
@@ -65,9 +68,9 @@ export const REAL_PRODUCTS = [
     tags: ['Brand New', 'Commercial', 'Espresso Machine', '2 Group', 'Nuova Simonelli', 'Appia Life', 'Without Display', 'Black', 'White', 'Commercial Espresso Machines'],
     isFeatured: true,
     isRecommended: true,
-    seoTitle: 'Brand New Nuova Simonelli Appia Life Price in Pakistan | Coffee Machines Hub',
+    seoTitle: 'Nuova Simonelli Appia Life Price in Pakistan | Coffee Machines Hub',
     seoDescription: 'Brand new Nuova Simonelli Appia Life commercial espresso machine in Black & White. Price on request. Nationwide delivery; free delivery & installation in Lahore & Islamabad.',
-    pageHeading: 'Brand New Nuova Simonelli Appia Life – Commercial Espresso Machine (Black & White)',
+    pageHeading: 'Nuova Simonelli Appia Life – Commercial Espresso Machine (Black & White)',
     seoJsonLdDescription: 'Brand new Nuova Simonelli Appia Life, an Italian commercial coffee machine for cafés in Pakistan. Standard 2-group model without display, available in Black or White. Price on request from Coffee Machines Hub, with free delivery and installation in Lahore and Islamabad.',
     overviewHeading: 'Appia Life price in Pakistan: Price on Request via WhatsApp',
     featuresHeading: 'Black and White finishes, without display',
@@ -76,10 +79,10 @@ export const REAL_PRODUCTS = [
     buyerHeading: 'Suitable for cafés and restaurants, with showroom viewing in Lahore and Islamabad',
     buyerCopy: 'This brand new commercial espresso machine suits cafés and restaurants that need a dependable 2-group bar. The Appia Life price in Pakistan is Price on Request: message Coffee Machines Hub on WhatsApp and we will confirm the Black or White finish. Nationwide delivery is available all over Pakistan, with free delivery and installation in Lahore and Islamabad. You can also book a showroom viewing in Lahore or Islamabad before you order.',
     contactEmail: 'coffeemachineshub@gmail.com',
-    quoteMessage: 'Hello Coffee Machines Hub, I am inquiring about the Brand New Nuova Simonelli Appia Life (Without Display) in Black or White. Please share the current price, availability and delivery details.',
+    quoteMessage: 'Hello Coffee Machines Hub, I am inquiring about the Nuova Simonelli Appia Life (Without Display) in Black or White. Please share the current price, availability and delivery details.',
     subtitle: 'Brand new Italian commercial coffee machine for cafés in Pakistan, available in Black and White without a display.',
     description:
-      'Coffee Machines Hub supplies the Brand New Nuova Simonelli Appia Life for cafés that want a reliable Italian commercial coffee machine in Pakistan. This is the standard 2-group Appia Life without display, available in Black and White. It suits a new coffee machine setup in Lahore or Islamabad, and we also arrange delivery to other cities. Ask us on WhatsApp for the Appia Life price in Pakistan; we confirm the finish, dosing layout and power setup on the quote instead of publishing a fixed list price. The machine uses an 11 litre insulated boiler, Soft Infusion System extraction, two steam wands and a hot-water wand, in a stainless steel body with ABS panels. Official size is 784 × 544 × 500 mm, with a net weight of 54 kg. Nationwide delivery all over Pakistan, with Free Delivery & Installation in Lahore and Islamabad.',
+      'Coffee Machines Hub supplies the Nuova Simonelli Appia Life for cafés that want a reliable Italian commercial coffee machine in Pakistan. This is the standard 2-group Appia Life without display, available in Black and White. It suits a new coffee machine setup in Lahore or Islamabad, and we also arrange delivery to other cities. Ask us on WhatsApp for the Appia Life price in Pakistan; we confirm the finish, dosing layout and power setup on the quote instead of publishing a fixed list price. The machine uses an 11 litre insulated boiler, Soft Infusion System extraction, two steam wands and a hot-water wand, in a stainless steel body with ABS panels. Official size is 784 × 544 × 500 mm, with a net weight of 54 kg. Nationwide delivery all over Pakistan, with Free Delivery & Installation in Lahore and Islamabad.',
     specs: [
       { label: 'Brand / Model', value: 'Nuova Simonelli Appia Life' },
       { label: 'Version', value: 'Standard Appia Life without display' },
@@ -116,7 +119,7 @@ export const REAL_PRODUCTS = [
     faq: [
       {
         question: 'What is the Appia Life price in Pakistan?',
-        answer: 'The Brand New Nuova Simonelli Appia Life is Price on Request. Message Coffee Machines Hub on WhatsApp +92 310 4811011 and we will send the current price for the Black or White finish. We do not publish a fixed list price.',
+        answer: 'The Nuova Simonelli Appia Life is Price on Request. Message Coffee Machines Hub on WhatsApp +92 310 4811011 and we will send the current price for the Black or White finish. We do not publish a fixed list price.',
       },
       {
         question: 'Is the Appia Life available in Black and White, and does it have a display?',
@@ -239,18 +242,21 @@ export const REAL_PRODUCTS = [
     price: 0,
     priceOnRequest: true,
     image: '/images/products/promac-green-plus-2-group.jpg',
+    imageAlts: [
+      'Pre-owned Promac Green Plus 2-Group commercial espresso machine, studio photo at Coffee Machines Hub Pakistan',
+    ],
     category: 'Pre-Owned',
     tags: ['Pre-Owned', 'Commercial', 'Espresso Machine', '2 Group', 'Promac', 'Automatic Volumetric'],
     isFeatured: true,
     isRecommended: true,
-    subtitle: 'Italian professional automatic (ME volumetric) 2-group commercial espresso machine in black finish. Pre-Owned.',
+    subtitle: 'Italian professional automatic (ME volumetric) 2-group commercial espresso machine in stainless finish. Pre-Owned.',
     description:
-      'The Promac Green Plus 2-Group (ME) is an Italian professional automatic volumetric 2-group espresso machine in a black finish, a good fit for busy cafés, restaurants and hotels. Its LCD display lets you control the boiler temperature and program on/off/day-off scheduling, and it shows the drink counter, water consumption and technical and scheduled maintenance alerts. Each group has a 6-button programmable volumetric keypad for single and double short and long doses plus continuous/stop. Standard features include a cup warmer, a hot-water mixer for tea, automatic boiler level and a dual-scale gauge showing boiler and pump pressure. Condition: Pre-Owned, fully inspected, serviced, descaled and calibrated by Coffee Machines Hub technicians, with free delivery and installation in Lahore and Islamabad.',
+      'The Promac Green Plus 2-Group (ME) is an Italian professional automatic volumetric 2-group espresso machine in a stainless finish, a good fit for busy cafés, restaurants and hotels. Its LCD display lets you control the boiler temperature and program on/off/day-off scheduling, and it shows the drink counter, water consumption and technical and scheduled maintenance alerts. Each group has a 6-button programmable volumetric keypad for single and double short and long doses plus continuous/stop. Standard features include a cup warmer, a hot-water mixer for tea, automatic boiler level and a dual-scale gauge showing boiler and pump pressure. Condition: Pre-Owned, fully inspected, serviced, descaled and calibrated by Coffee Machines Hub technicians, with free delivery and installation in Lahore and Islamabad.',
     specs: [
       { label: 'Brand / Model', value: 'Promac Green Plus (ME)' },
       { label: 'Configuration', value: '2-Group' },
       { label: 'Type', value: 'Italian professional automatic (ME volumetric) commercial espresso machine' },
-      { label: 'Finish', value: 'Black' },
+      { label: 'Finish', value: 'Stainless' },
       { label: 'Display', value: 'LCD display: boiler temperature control, on/off/day-off scheduling, drink counter, water consumption, technical and scheduled maintenance alerts' },
       { label: 'Dosing', value: '6-button programmable volumetric keypad per group (single/double short and long doses plus continuous/stop)' },
       { label: 'Boiler capacity', value: '11 L' },
@@ -281,5 +287,5 @@ export const REAL_PRODUCTS = [
   },
 ];
 
-// Photographed commercial machines and barista tools first, then remaining placeholder demo listings (isDemo: true).
-export const DEFAULT_PRODUCTS = [...REAL_PRODUCTS, ...COMMERCIAL_MACHINES, ...BARISTA_TOOLS, ...DEMO_PRODUCTS];
+// Photographed commercial machines, barista tools, pre-owned catalog and grinders first, then remaining placeholder demo listings (isDemo: true).
+export const DEFAULT_PRODUCTS = [...REAL_PRODUCTS, ...COMMERCIAL_MACHINES, ...BARISTA_TOOLS, ...PRE_OWNED_CATALOG, ...COMMERCIAL_GRINDERS, ...DEMO_PRODUCTS];

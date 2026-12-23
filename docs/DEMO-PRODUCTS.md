@@ -2,11 +2,12 @@
 
 The shop has photographed commercial machines in `src/data/commercialMachines.js`
 (76 models with real photos, Price on Request and WhatsApp buttons), photographed
-barista tools and accessories in `src/data/baristaTools.js`, plus the three
-real Pre-Owned machines in `src/data/productData.js`. Remaining **demo** listings
-(Grinders, Blenders, Pre-Owned, and Machines models that do not yet
-have a catalog photo) live in `src/data/demoProducts.js` with a neutral
-"Photo coming soon" picture.
+barista tools and accessories in `src/data/baristaTools.js`, photographed
+Pre-Owned machines in `src/data/productData.js` and `src/data/preOwnedCatalog.js`,
+and photographed commercial grinders in `src/data/commercialGrinders.js`. Remaining
+**demo** listings (Blenders, leftover Grinders / Pre-Owned / Machines
+models that do not yet have a catalog photo) live in `src/data/demoProducts.js`
+with a neutral "Photo coming soon" picture.
 
 ## How Google treats them
 
@@ -14,7 +15,7 @@ have a catalog photo) live in `src/data/demoProducts.js` with a neutral
 | --- | --- | --- |
 | `<meta name="robots">` | `noindex, follow` | `index, follow, max-image-preview:large` |
 | In `sitemap.xml` | no | yes |
-| Product / FAQ JSON-LD | no | yes |
+| Product, ItemPage or FAQ JSON-LD | no | yes |
 | Breadcrumb JSON-LD | yes | yes |
 
 A product is a demo while it has `isDemo: true` **and** its main image is still a

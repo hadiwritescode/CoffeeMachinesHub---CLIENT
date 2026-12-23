@@ -185,7 +185,7 @@ for (const c of SHOP_CATEGORIES) {
     body += '<ul>' + list.map((p) => '<li><a href="' + productPath(p) + '"><img src="' + esc(p.image) + '" alt="' + esc(productImageAlt(p)) + '" width="240" loading="lazy" style="max-width:100%;height:auto"> ' + escText(p.title) + '</a> – ' + escText(p.subtitle || '') + ' Price on Request.</li>').join('') + '</ul>';
   }
   body += '<p><a href="' + esc(quote) + '" rel="noopener noreferrer">Ask for a quote on WhatsApp</a></p>';
-  if (c.slug === 'commercial-coffee-machines') body += '<p>Brand new listing: <a href="/product/nuova-simonelli-appia-life">Brand New Nuova Simonelli Appia Life</a> commercial espresso machine in Black and White. Price on Request.</p>';
+  if (c.slug === 'commercial-coffee-machines') body += '<p>Brand new listing: <a href="/product/nuova-simonelli-appia-life">Nuova Simonelli Appia Life</a> commercial espresso machine in Black and White. Price on Request.</p>';
   body += '<p>Other categories: ' + SHOP_CATEGORIES.filter((o) => o.slug !== c.slug).map((o) => '<a href="/category/' + o.slug + '">' + escText(o.name) + '</a>').join(' · ') + '</p>';
   const jsonLd = list.length ? [{ '@context': 'https://schema.org', '@type': 'ItemList', name: c.h1, itemListElement: list.filter((p) => !isDemoProduct(p)).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + productPath(p), name: p.title })) }] : [];
   build({
@@ -247,7 +247,7 @@ for (const p of PRODUCTS) {
   if (plainShowrooms) {
     const quote = 'https://wa.me/923104811011?text=' + encodeURIComponent((p.quoteMessage || '') + '\n\nRef: ' + p.id + ' | Quote');
     body += '<p>Nationwide delivery all over Pakistan. Free Delivery &amp; Installation in Lahore and Islamabad.</p>';
-    body += '<p><a href="' + esc(quote) + '" rel="noopener noreferrer">Get a WhatsApp quote for the Brand New Nuova Simonelli Appia Life in Black or White</a> · WhatsApp +92 310 4811011 · <a href="mailto:coffeemachineshub@gmail.com">coffeemachineshub@gmail.com</a></p>';
+    body += '<p><a href="' + esc(quote) + '" rel="noopener noreferrer">Get a WhatsApp quote for the Nuova Simonelli Appia Life in Black or White</a> · WhatsApp +92 310 4811011 · <a href="mailto:coffeemachineshub@gmail.com">coffeemachineshub@gmail.com</a></p>';
     body += '<p>Showroom viewing at Coffee Machines Hub, Lahore (189/F, P Block, Model Town Extension) and Islamabad (Street 2, Al Jannat Garden, Lehtrar Road).</p>';
   }
   if (p.subtitle) body += '<p>' + escText(p.subtitle) + '</p>';
@@ -274,7 +274,7 @@ for (const p of PRODUCTS) {
   });
   if (p.id === 'nuova-simonelli-appia-ii-2-group' || p.id === 'nuova-simonelli-appia-ii-3-group') {
     const file = resolve(dist, 'product/' + p.id + '.html');
-    const html = readFileSync(file, 'utf8').replace('</h1>', '</h1><p>Looking for a brand new machine? See the <a href="/product/nuova-simonelli-appia-life">Brand New Nuova Simonelli Appia Life</a>.</p>');
+    const html = readFileSync(file, 'utf8').replace('</h1>', '</h1><p>Looking for a brand new machine? See the <a href="/product/nuova-simonelli-appia-life">Nuova Simonelli Appia Life</a>.</p>');
     writeFileSync(file, html);
   }
   if (p.id === 'nuova-simonelli-appia-life') {
@@ -337,6 +337,37 @@ for (const pg of pages) {
   if (!pg.noindex && /<meta name="robots" content="[^"]*noindex/.test(html)) throw new Error('Indexable page is marked noindex: ' + pg.file);
   if (pg.noindex && /"@type":"(Product|FAQPage)"/.test(html)) throw new Error('Demo page must not carry Product/FAQ JSON-LD: ' + pg.file);
   if (/"@type":"Product"/.test(html) && !/"@type":"FAQPage"/.test(html)) throw new Error('Product page missing FAQ JSON-LD: ' + pg.file);
+  const ldBlocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
+  const walkLd = (node, visit) => {
+    if (Array.isArray(node)) { node.forEach((item) => walkLd(item, visit)); return; }
+    if (!node || typeof node !== 'object') return;
+    visit(node);
+    Object.values(node).forEach((value) => walkLd(value, visit));
+  };
+  const offerHasPrice = (offer) => {
+    if (!offer || typeof offer !== 'object') return false;
+    const spec = offer.priceSpecification;
+    const specPrice = spec && typeof spec === 'object' ? (Array.isArray(spec) ? spec[0] && spec[0].price : spec.price) : undefined;
+    return [offer.price, offer.lowPrice, specPrice].some((value) => value !== undefined && value !== null && value !== '' && Number(value) > 0);
+  };
+  for (const match of ldBlocks) {
+    let parsed;
+    try { parsed = JSON.parse(match[1]); } catch (err) { throw new Error('Invalid JSON-LD in ' + pg.file + ': ' + err.message); }
+    walkLd(parsed, (node) => {
+      const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
+      if (!types.includes('Product')) return;
+      const offers = node.offers == null ? [] : (Array.isArray(node.offers) ? node.offers : [node.offers]);
+      if (!offers.length && node.review == null && node.aggregateRating == null) {
+        throw new Error('Product JSON-LD missing offers/review/aggregateRating: ' + pg.file);
+      }
+      if (offers.some((offer) => !offerHasPrice(offer))) {
+        throw new Error('Product Offer JSON-LD missing price: ' + pg.file);
+      }
+    });
+  }
+  if (pg.path.startsWith('/product/') && !pg.noindex && !/"@type":"(Product|ItemPage)"/.test(html)) {
+    throw new Error('Indexable product page missing Product or ItemPage JSON-LD: ' + pg.file);
+  }
   if (!html.includes('<link rel="icon" href="/favicon.ico"')) throw new Error('Missing favicon.ico link in ' + pg.file);
   if (!html.includes('<link rel="shortcut icon" href="/favicon.ico"')) throw new Error('Missing shortcut icon link in ' + pg.file);
   if (!html.includes('href="/favicon-48x48.png"')) throw new Error('Missing 48x48 favicon link in ' + pg.file);

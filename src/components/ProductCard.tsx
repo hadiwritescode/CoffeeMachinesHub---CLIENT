@@ -76,7 +76,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, variant = 'simple' }
               alt={productImageAlt(product)}
               onError={() => setImgSrc(DEFAULT_PRODUCT_IMAGE)}
               loading="lazy"
-              className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] ${isHovered && (product.hoverImage || hasVideo) ? 'opacity-0' : 'scale-100 group-hover:scale-110'}`}
+              className={`absolute inset-0 w-full h-full object-contain transition-all duration-700 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] ${isHovered && (product.hoverImage || hasVideo) ? 'opacity-0' : 'scale-100 group-hover:scale-105'}`}
             />
             
             {/* Hover Video */}
@@ -87,7 +87,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, variant = 'simple' }
                  muted
                  loop
                  playsInline
-                 className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${isHovered ? 'opacity-100' : 'opacity-0'}`}
+                 className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-500 ${isHovered ? 'opacity-100' : 'opacity-0'}`}
                />
             )}
 
@@ -98,7 +98,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, variant = 'simple' }
                   alt={productImageAlt(product, 1)}
                   onError={() => setHoverImgSrc(DEFAULT_PRODUCT_IMAGE)}
                   loading="lazy"
-                  className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] ${isHovered ? 'opacity-100' : 'opacity-0'}`}
+                  className={`absolute inset-0 w-full h-full object-contain transition-all duration-700 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] ${isHovered ? 'opacity-100' : 'opacity-0'}`}
               />
             )}
         </div>

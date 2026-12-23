@@ -233,7 +233,7 @@ const Shop: React.FC = () => {
            )}
            {slug === 'commercial-coffee-machines' && !searchParam && (
              <p className="mt-3 text-sm text-gray-300">
-               Brand new listing: <Link to="/product/nuova-simonelli-appia-life" className="text-nomad-gold hover:underline">Brand New Nuova Simonelli Appia Life</Link> in Black and White. Price on Request.
+               Brand new listing: <Link to="/product/nuova-simonelli-appia-life" className="text-nomad-gold hover:underline">Nuova Simonelli Appia Life</Link> in Black and White. Price on Request.
              </p>
            )}
            {/* Search with live suggestions (scoped to this category) */}

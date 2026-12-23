@@ -33,7 +33,7 @@ export const SHOP_CATEGORIES = [
     title: 'Shop Automatic Coffee Grinders | Coffee Machines Hub',
     description: 'Shop commercial coffee grinders in Pakistan. Manual from PKR 80,000, automatic from PKR 180,000. Free delivery and installation in Lahore and Islamabad.',
     h1: 'Automatic Coffee Grinders',
-    intro: 'On-demand commercial grinders from Mahlkönig and Fiorenzato and PUQpress automatic tampers, matched to your espresso machine and daily volume. Tell us your machine and cups per day and we will recommend the right grinder and share a written quote.',
+    intro: 'On-demand commercial grinders from Mazzer, Ceado, Ditting, Anfim, Compak, Fiorenzato, Sanremo, Eureka, La Cimbali, Obel, Cunill and other café grinders, plus PUQpress automatic tampers, matched to your espresso machine and daily volume. Tell us your machine and cups per day and we will recommend the right grinder and share a written quote.',
     match: ['grinders', 'grinder', 'automatic coffee grinders', 'commercial grinders', 'tampers & dosing'],
     chips: [
       { label: 'Automatic Coffee Grinders', match: ['automatic coffee grinders', 'automatic grinder'] },
@@ -77,7 +77,7 @@ export const SHOP_CATEGORIES = [
     title: 'Pre-Owned Commercial Espresso Machines | Coffee Machines Hub',
     description: 'Pre-owned Italian commercial espresso machines serviced by Coffee Machines Hub technicians. Free delivery and installation in Lahore and Islamabad.',
     h1: 'Pre-Owned Commercial Espresso Machines',
-    intro: 'Pre-owned Italian commercial espresso machines, inspected, serviced, descaled and calibrated by Coffee Machines Hub technicians before handover. Ask on WhatsApp for a condition report and photos of any machine. Free Delivery & Installation in Lahore and Islamabad.',
+    intro: 'Pre-owned commercial espresso machines from La Cimbali, Nuova Simonelli, Rancilio, Promac, Conti, Rocket, Casadio and other café brands, inspected, serviced, descaled and calibrated by Coffee Machines Hub technicians before handover. Ask on WhatsApp for a condition report and photos of any machine. Free Delivery & Installation in Lahore and Islamabad.',
     match: ['pre owned', 'pre owned commercial espresso machines'],
     chips: [
       { label: '2-Group', match: ['2 group'] },

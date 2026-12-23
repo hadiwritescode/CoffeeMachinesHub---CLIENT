@@ -1,6 +1,7 @@
-// Demo (placeholder) listings for Machines, Grinders, Blenders and Pre-Owned.
-// Photographed barista tools and accessories live in baristaTools.js.
-// Real commercial models from brands Coffee Machines Hub supplies. Specs are
+// Demo (placeholder) listings. Photographed barista tools live in baristaTools.js;
+// photographed Pre-Owned machines live in productData.js and preOwnedCatalog.js;
+// photographed grinders live in commercialGrinders.js. Remaining demos are real
+// commercial models from brands Coffee Machines Hub supplies. Specs are
 // deliberately minimal: only the group count, product type or burr size, which
 // are stated in the manufacturer's own model naming/data. Everything is Price
 // on Request. Each demo has isDemo: true and a neutral "Photo coming soon"
@@ -107,10 +108,9 @@ export const DEMO_PRODUCTS = [
   B('Waring MX1200XTX Xtreme Blender', 'Waring'),
   B('Hamilton Beach HBH650 Tempest Bar Blender', 'Hamilton Beach'),
 
-  // ----- Pre-Owned demos (12; the 3 real machines live in productData.js) -----
+  // ----- Pre-Owned demos (photographed catalog models live in productData.js / preOwnedCatalog.js) -----
   P('La Marzocco Linea Classic 2-Group', 'La Marzocco', 'espresso', 2),
   P('La Marzocco GB5 3-Group', 'La Marzocco', 'multi', 3),
-  P('Nuova Simonelli Appia II 2-Group', 'Nuova Simonelli', 'espresso', 2),
   P('Nuova Simonelli Aurelia II 3-Group', 'Nuova Simonelli', 'multi', 3),
   P('Faema E71E 3-Group', 'Faema', 'multi', 3),
   P('Rancilio Classe 8 USB 2-Group', 'Rancilio', 'espresso', 2),

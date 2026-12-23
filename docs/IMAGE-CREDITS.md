@@ -47,13 +47,17 @@ Studio-style catalog photos for `/category/accessories`, stored locally as 1200Ã
 | latte-art-etching-pen.jpg | Latte Art Etching Pen |
 | 58mm-commercial-double-filter-basket.jpg | 58mm Commercial Double Filter Basket |
 
+## Pre-Owned and grinder catalog photos (`public/images/products/`)
+
+Studio-clean Pre-Owned espresso machine photos and commercial grinder photos supplied by Coffee Machines Hub for `/category/pre-owned` and `/category/grinders`. Files are compressed JPEGs for the storefront listings. Manufacturer logos may appear on the equipment itself.
+
 ## Product photos (`public/images/products/`)
 
 | File | Subject | Source |
 | --- | --- | --- |
-| nuova-simonelli-appia-life-black-front.jpg | Brand New Nuova Simonelli Appia Life without display, Black 2-group, front view | Official product photo supplied by Coffee Machines Hub |
-| nuova-simonelli-appia-life-black-angled.jpg | Brand New Nuova Simonelli Appia Life without display, Black 2-group, angled view | Official product photo supplied by Coffee Machines Hub |
-| nuova-simonelli-appia-life-white-angled.jpg | Brand New Nuova Simonelli Appia Life without display, White 2-group, angled view | Official product photo supplied by Coffee Machines Hub |
+| nuova-simonelli-appia-life-black-front.jpg | Nuova Simonelli Appia Life without display, Black 2-group, front view | Official product photo supplied by Coffee Machines Hub |
+| nuova-simonelli-appia-life-black-angled.jpg | Nuova Simonelli Appia Life without display, Black 2-group, angled view | Official product photo supplied by Coffee Machines Hub |
+| nuova-simonelli-appia-life-white-angled.jpg | Nuova Simonelli Appia Life without display, White 2-group, angled view | Official product photo supplied by Coffee Machines Hub |
 
 ## Site icon
 

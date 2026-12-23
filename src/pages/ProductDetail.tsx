@@ -85,12 +85,12 @@ const ProductDetail = () => {
     path: productPath(product),
     image: product.image,
     type: 'product',
-    // Placeholder (demo) listings are noindex and carry no Product/FAQ schema. They
-    // become normal indexable products as soon as they have a real photo.
+    // Placeholder (demo) listings are noindex and carry no Product/ItemPage/FAQ schema.
+    // They become normal indexable products as soon as they have a real photo.
     noindex: isDemoProduct(product),
     jsonLd: isDemoProduct(product)
       ? [breadcrumbJsonLd(crumbs)]
-      : [productJsonLd(product), breadcrumbJsonLd(crumbs), faqJsonLd(faqs)],
+      : [breadcrumbJsonLd(crumbs), productJsonLd(product), faqJsonLd(faqs)],
   } : { title: 'Coffee Machine', path: '/product/' + id, noindex: !dataLoading });
 
   if (legacyTarget) {
@@ -198,7 +198,7 @@ const ProductDetail = () => {
           {/* Gallery */}
           <div className="w-full lg:w-[55%] flex flex-col gap-4 md:gap-6">
             <div className="bg-[#F9F9F9] rounded-[2rem] overflow-hidden w-full aspect-square md:aspect-[4/5] relative shadow-sm">
-              <img src={currentImage} alt={productImageAlt(product, galleryIndex(currentImage))} className={'w-full h-full ' + (finishes.length ? 'object-contain' : 'object-cover')} />
+              <img src={currentImage} alt={productImageAlt(product, galleryIndex(currentImage))} className="w-full h-full object-contain" />
               {product.soldOut && (
                 <div className="absolute top-6 left-6 bg-white/90 backdrop-blur px-4 py-2 text-[10px] font-bold uppercase tracking-widest border border-gray-100">Sold Out</div>
               )}
@@ -234,7 +234,7 @@ const ProductDetail = () => {
                 {images.map((img, idx) => (
                   <button key={img} onClick={() => setActiveImage(img)} aria-label={'Show photo ' + (idx + 1)}
                     className={'bg-[#F9F9F9] rounded-xl overflow-hidden aspect-square border-2 transition-all ' + (currentImage === img ? 'border-nomad-gold' : 'border-transparent hover:border-gray-200')}>
-                    <img src={img} alt={productImageAlt(product, galleryIndex(img))} className={'w-full h-full ' + (finishes.length ? 'object-contain' : 'object-cover')} />
+                    <img src={img} alt={productImageAlt(product, galleryIndex(img))} className="w-full h-full object-contain" />
                   </button>
                 ))}
               </div>
@@ -505,7 +505,7 @@ const ProductDetail = () => {
         </section>
 
         {(product.id === 'nuova-simonelli-appia-ii-2-group' || product.id === 'nuova-simonelli-appia-ii-3-group') && (
-          <p className="mb-12 text-sm text-gray-600">Looking for a brand new machine? See the <Link to="/product/nuova-simonelli-appia-life" className="text-nomad-gold underline">Brand New Nuova Simonelli Appia Life</Link>.</p>
+          <p className="mb-12 text-sm text-gray-600">Looking for a brand new machine? See the <Link to="/product/nuova-simonelli-appia-life" className="text-nomad-gold underline">Nuova Simonelli Appia Life</Link>.</p>
         )}
 
         {/* Related products */}
