@@ -25,6 +25,33 @@ export const isQuoteProduct = (p) => !!p.priceOnRequest || !(typeof p.price === 
 /** Placeholder listing: flagged isDemo AND still on the "photo coming soon" image (or none). A real photo makes it a normal, indexable product. */
 export const isDemoProduct = (p) => !!(p && p.isDemo) && (!p.image || String(p.image).startsWith('/images/placeholders/'));
 
+// Dark-studio 4:3 catalog photos for the 20 photographed Pre-Owned machines.
+// Used so cards and galleries can match the photo edges instead of showing a light frame.
+const STUDIO_CATALOG_IMAGES = new Set([
+  '/images/products/la-cimbali-m100-2-group.jpg',
+  '/images/products/2-group-commercial-espresso-machine-chrome-dual-display.jpg',
+  '/images/products/la-cimbali-m34-2-group.jpg',
+  '/images/products/promac-green-plus-2-group.jpg',
+  '/images/products/rancilio-classe-6-2-group.jpg',
+  '/images/products/conti-cc100-2-group.jpg',
+  '/images/products/carimali-2-group.jpg',
+  '/images/products/cime-co-05-2-group.jpg',
+  '/images/products/unic-2-group.jpg',
+  '/images/products/la-cimbali-m27-re-2-group.jpg',
+  '/images/products/rocket-milano-3-group.jpg',
+  '/images/products/casadio-undici-wd-2-group.jpg',
+  '/images/products/la-cimbali-m39-dosatron-2-group.jpg',
+  '/images/products/nuova-simonelli-appia-2-group.jpg',
+  '/images/products/la-spaziale-s5-2-group.jpg',
+  '/images/products/iberital-ib7-2-group.jpg',
+  '/images/products/cime-co-03-2-group.jpg',
+  '/images/products/nuova-simonelli-appia-ii-2-group.jpg',
+  '/images/products/elektra-2-group.jpg',
+  '/images/products/futurmat-ottima-2-group.jpg',
+]);
+
+export const isStudioCatalogImage = (src) => STUDIO_CATALOG_IMAGES.has(String(src || ''));
+
 export const productPath = (p) => '/product/' + encodeURIComponent(p.id);
 
 const isMachine = (p) => (p.tags || []).some((t) => /espresso machine|coffee machine/i.test(t)) || norm(p.category) === 'machines';

@@ -6,7 +6,7 @@ import { useStore } from '../context/StoreContext';
 import { DEFAULT_PRODUCT_IMAGE } from '../constants';
 import { isPlayableVideo, whatsAppUrl } from '../utils/seo';
 import { isQuoteProduct, isPreOwnedProduct } from '../data/defaultProducts';
-import { productImageAlt } from '../data/productContent';
+import { isStudioCatalogImage, productImageAlt } from '../data/productContent';
 
 interface ProductCardProps {
   product: Product;
@@ -23,6 +23,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, variant = 'simple' }
   const hasVideo = isPlayableVideo(product.hoverVideo);
   const isQuote = isQuoteProduct(product);
   const isPreOwned = isPreOwnedProduct(product);
+  const isStudioCatalog = isStudioCatalogImage(product.image);
 
   const handleMouseEnter = () => {
     setIsHovered(true);
@@ -54,7 +55,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, variant = 'simple' }
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      <Link to={`/product/${product.id}`} className="block relative overflow-hidden rounded-2xl bg-gray-100 aspect-[4/5] mb-5">
+      <Link to={`/product/${product.id}`} className={`block relative overflow-hidden rounded-2xl aspect-[4/5] mb-5 ${isStudioCatalog ? 'bg-[#2c2f34]' : 'bg-gray-100'}`}>
         {/* Sold Out Badge */}
         {product.soldOut && (
           <div className="absolute top-4 left-4 bg-white/90 backdrop-blur text-black text-[10px] font-bold px-3 py-1.5 z-20 uppercase tracking-widest rounded-sm">
