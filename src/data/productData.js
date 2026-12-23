@@ -2,14 +2,17 @@
 // defaultProducts.ts) and the prerender script (scripts/generate-route-html.mjs) can
 // import them. They merge with products saved in Supabase (see StoreContext): a
 // saved product with the same id or name replaces the built-in one. Photographed
-// commercial catalog models live in commercialMachines.js and are always merged in,
-// even when the Supabase products table is empty or smaller than the local catalog.
+// commercial catalog models live in commercialMachines.js, preOwnedCatalog.js and
+// commercialGrinders.js and are always merged in, even when the Supabase products
+// table is empty or smaller than the local catalog.
 // Price 0 = quote-based: the site shows "Price on Request" + Get Price, never "Rs. 0".
 // Only facts already confirmed for each machine belong here: no invented warranty,
 // service history or prices.
 
 import { DEMO_PRODUCTS } from './demoProducts.js';
 import { COMMERCIAL_MACHINES } from './commercialMachines.js';
+import { PRE_OWNED_CATALOG } from './preOwnedCatalog.js';
+import { COMMERCIAL_GRINDERS } from './commercialGrinders.js';
 
 export const PRE_OWNED_CATEGORY = 'Pre-Owned';
 export const PRE_OWNED_CONDITION = 'Pre-Owned – fully inspected, serviced, descaled and calibrated by Coffee Machines Hub technicians';
@@ -238,18 +241,21 @@ export const REAL_PRODUCTS = [
     price: 0,
     priceOnRequest: true,
     image: '/images/products/promac-green-plus-2-group.jpg',
+    imageAlts: [
+      'Pre-owned Promac Green Plus 2-Group commercial espresso machine, studio photo at Coffee Machines Hub Pakistan',
+    ],
     category: 'Pre-Owned',
     tags: ['Pre-Owned', 'Commercial', 'Espresso Machine', '2 Group', 'Promac', 'Automatic Volumetric'],
     isFeatured: true,
     isRecommended: true,
-    subtitle: 'Italian professional automatic (ME volumetric) 2-group commercial espresso machine in black finish. Pre-Owned.',
+    subtitle: 'Italian professional automatic (ME volumetric) 2-group commercial espresso machine in stainless finish. Pre-Owned.',
     description:
-      'The Promac Green Plus 2-Group (ME) is an Italian professional automatic volumetric 2-group espresso machine in a black finish, a good fit for busy cafés, restaurants and hotels. Its LCD display lets you control the boiler temperature and program on/off/day-off scheduling, and it shows the drink counter, water consumption and technical and scheduled maintenance alerts. Each group has a 6-button programmable volumetric keypad for single and double short and long doses plus continuous/stop. Standard features include a cup warmer, a hot-water mixer for tea, automatic boiler level and a dual-scale gauge showing boiler and pump pressure. Condition: Pre-Owned, fully inspected, serviced, descaled and calibrated by Coffee Machines Hub technicians, with free delivery and installation in Lahore and Islamabad.',
+      'The Promac Green Plus 2-Group (ME) is an Italian professional automatic volumetric 2-group espresso machine in a stainless finish, a good fit for busy cafés, restaurants and hotels. Its LCD display lets you control the boiler temperature and program on/off/day-off scheduling, and it shows the drink counter, water consumption and technical and scheduled maintenance alerts. Each group has a 6-button programmable volumetric keypad for single and double short and long doses plus continuous/stop. Standard features include a cup warmer, a hot-water mixer for tea, automatic boiler level and a dual-scale gauge showing boiler and pump pressure. Condition: Pre-Owned, fully inspected, serviced, descaled and calibrated by Coffee Machines Hub technicians, with free delivery and installation in Lahore and Islamabad.',
     specs: [
       { label: 'Brand / Model', value: 'Promac Green Plus (ME)' },
       { label: 'Configuration', value: '2-Group' },
       { label: 'Type', value: 'Italian professional automatic (ME volumetric) commercial espresso machine' },
-      { label: 'Finish', value: 'Black' },
+      { label: 'Finish', value: 'Stainless' },
       { label: 'Display', value: 'LCD display: boiler temperature control, on/off/day-off scheduling, drink counter, water consumption, technical and scheduled maintenance alerts' },
       { label: 'Dosing', value: '6-button programmable volumetric keypad per group (single/double short and long doses plus continuous/stop)' },
       { label: 'Boiler capacity', value: '11 L' },
@@ -280,5 +286,5 @@ export const REAL_PRODUCTS = [
   },
 ];
 
-// Photographed commercial machines first, then remaining placeholder demo listings (isDemo: true).
-export const DEFAULT_PRODUCTS = [...REAL_PRODUCTS, ...COMMERCIAL_MACHINES, ...DEMO_PRODUCTS];
+// Photographed commercial machines, pre-owned catalog and grinders first, then remaining placeholder demo listings (isDemo: true).
+export const DEFAULT_PRODUCTS = [...REAL_PRODUCTS, ...COMMERCIAL_MACHINES, ...PRE_OWNED_CATALOG, ...COMMERCIAL_GRINDERS, ...DEMO_PRODUCTS];

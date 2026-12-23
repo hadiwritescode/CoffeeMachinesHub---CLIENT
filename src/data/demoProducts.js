@@ -1,10 +1,11 @@
-// Demo (placeholder) listings, 15 per category (Pre-Owned: 3 real machines in
-// productData.js + 12 demos here). Real commercial models from brands Coffee Machines
-// Hub supplies. Specs are deliberately minimal: only the group count, product type or
-// burr size, which are stated in the manufacturer's own model naming/data. Everything
-// is Price on Request. Each demo has isDemo: true and a neutral "Photo coming soon"
-// placeholder, so it is noindex and out of the sitemap until the listing gets a real
-// photo (see docs/DEMO-PRODUCTS.md).
+// Demo (placeholder) listings. Photographed Pre-Owned machines live in
+// productData.js and preOwnedCatalog.js; photographed grinders live in
+// commercialGrinders.js. Remaining demos are real commercial models from brands
+// Coffee Machines Hub supplies. Specs are deliberately minimal: only the group
+// count, product type or burr size, which are stated in the manufacturer's own
+// model naming/data. Everything is Price on Request. Each demo has isDemo: true
+// and a neutral "Photo coming soon" placeholder, so it is noindex and out of the
+// sitemap until the listing gets a real photo (see docs/DEMO-PRODUCTS.md).
 
 const PRE_OWNED = 'Pre-Owned';
 const slug = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -124,10 +125,9 @@ export const DEMO_PRODUCTS = [
   A('Digital Barista Scale with Timer', 'Coffee Machines Hub', 'digital barista scale with timer', 'Barista Tools'),
   A('Backflush Brush and Blind Basket Kit', 'Coffee Machines Hub', 'backflush cleaning kit', 'Cleaning Supplies'),
 
-  // ----- Pre-Owned demos (12; the 3 real machines live in productData.js) -----
+  // ----- Pre-Owned demos (photographed catalog models live in productData.js / preOwnedCatalog.js) -----
   P('La Marzocco Linea Classic 2-Group', 'La Marzocco', 'espresso', 2),
   P('La Marzocco GB5 3-Group', 'La Marzocco', 'multi', 3),
-  P('Nuova Simonelli Appia II 2-Group', 'Nuova Simonelli', 'espresso', 2),
   P('Nuova Simonelli Aurelia II 3-Group', 'Nuova Simonelli', 'multi', 3),
   P('Faema E71E 3-Group', 'Faema', 'multi', 3),
   P('Rancilio Classe 8 USB 2-Group', 'Rancilio', 'espresso', 2),

@@ -1,11 +1,12 @@
 # Demo products
 
 The shop has photographed commercial machines in `src/data/commercialMachines.js`
-(76 models with real photos, Price on Request and WhatsApp buttons) plus the three
-real Pre-Owned machines in `src/data/productData.js`. Remaining **demo** listings
-(Grinders, Blenders, Accessories, Pre-Owned, and Machines models that do not yet
-have a catalog photo) live in `src/data/demoProducts.js` with a neutral
-"Photo coming soon" picture.
+(76 models with real photos, Price on Request and WhatsApp buttons), photographed
+Pre-Owned machines in `src/data/productData.js` and `src/data/preOwnedCatalog.js`,
+and photographed commercial grinders in `src/data/commercialGrinders.js`. Remaining
+**demo** listings (Blenders, Accessories, leftover Grinders / Pre-Owned / Machines
+models that do not yet have a catalog photo) live in `src/data/demoProducts.js`
+with a neutral "Photo coming soon" picture.
 
 ## How Google treats them
 
