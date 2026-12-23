@@ -1,0 +1,30 @@
+import type { Product } from '../types';
+
+export const PHONE_DISPLAY: string;
+export const WHATSAPP_NUMBER: string;
+export const EMAIL: string;
+export const HOURS: string;
+export const LAHORE_SHOWROOM: string;
+export const ISLAMABAD_SHOWROOM: string;
+export const SHOWROOM_BADGE: string;
+export const PRICE_BADGE: string;
+export const APPROVED_TERMS: string[];
+export const PHASE1_PAGES: Record<string, { path: string; file: string; title: string; description: string; h1: string; intro: string }>;
+export const ROI_FAQS: { question: string; answer: string }[];
+export const DEMO_FAQS: { question: string; answer: string }[];
+export const MATCHER_FAQS: { question: string; answer: string }[];
+export const BOOKING_FAQS: { question: string; answer: string }[];
+export const WARRANTY_FAQS: { question: string; answer: string }[];
+export const PACKAGE_FAQS: { question: string; answer: string }[];
+export const CAFE_PACKAGES: { id: string; name: string; summary: string; machineId: string; grinderId: string; fit: string }[];
+export const MATCHER_OVERVIEW: { title: string; text: string }[];
+export function findProduct(products: Product[], id: string): Product | null;
+export function matchCafeSetup(products: Product[], answers: { volume?: string; format?: string; condition?: string; grinder?: string }): {
+  groups: number;
+  wantBurr: number;
+  machine: Product | undefined;
+  grinder: Product | undefined;
+  machineAlts: Product[];
+  grinderAlts: Product[];
+};
+export function productBadge(p: Product | null | undefined): string;

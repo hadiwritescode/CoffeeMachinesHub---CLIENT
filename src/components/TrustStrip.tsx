@@ -6,7 +6,7 @@ import { ArrowRight } from 'lucide-react';
 const STATS = [
   { value: '5 Years', label: 'Leading supplier of Italian commercial coffee machines in Lahore' },
   { value: '300+', label: 'Cafés & restaurants supplied with equipment' },
-  { value: '2 Branches', label: 'Lahore & Islamabad' },
+  { value: '2 Showrooms', label: 'Lahore & Islamabad' },
   { value: 'Free', label: 'Delivery & installation in Lahore and Islamabad' },
 ];
 

@@ -70,15 +70,6 @@ const ProductDetail = () => {
     : [];
   const faqs = product ? productFaq(product) : [];
 
-  useEffect(() => {
-    if (product?.id !== 'nuova-simonelli-appia-life') return;
-    const el = document.getElementById('site-jsonld');
-    if (!el || !el.textContent) return;
-    const original = el.textContent;
-    el.textContent = original.replace(/Lahore Branch/g, 'Coffee Machines Hub Lahore').replace(/Islamabad Branch/g, 'Coffee Machines Hub Islamabad');
-    return () => { el.textContent = original; };
-  }, [product?.id]);
-
   useSeo(product ? {
     title: productSeoTitle(product),
     description: productSeoDescription(product),

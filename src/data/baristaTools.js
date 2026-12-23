@@ -260,20 +260,20 @@ export const BARISTA_TOOLS = [
     tags: ['Parts & Spares', 'Water Filter'],
     subtitle: 'Replacement water filter cartridge for commercial espresso machines.',
     description:
-      'This espresso machine water filter cartridge is a spare for commercial filtration setups. Send us your machine and filter housing model so we can confirm the correct cartridge.',
+      'This espresso machine water filter cartridge is a spare for commercial water-filter setups. Send us your machine and filter housing model so we can confirm the correct cartridge.',
     specs: [
       { label: 'Type', value: 'Water filter cartridge for commercial espresso machines' },
       { label: 'Fit', value: 'Confirm machine and housing model on WhatsApp' },
-      { label: 'Best suited for', value: 'Cafés maintaining commercial espresso water filtration' },
+      { label: 'Best suited for', value: 'Cafés maintaining commercial espresso water filters' },
     ],
     idealFor: [
       'Cafés replacing spent filter cartridges',
-      'Sites with inline commercial water filtration',
+      'Sites with inline commercial water filters',
       'Bars protecting boilers from scale',
     ],
     features: [
       { title: 'Matched to your setup', icon: 'droplet', content: 'We confirm the cartridge against your machine and filter housing before you order.' },
-      { title: 'Commercial spare', icon: 'box', content: 'Keep a spare cartridge on site so filtration changes do not interrupt service.' },
+      { title: 'Commercial spare', icon: 'box', content: 'Keep a spare cartridge on site so cartridge changes do not interrupt service.' },
     ],
     seoTitle: 'Espresso Water Filter Cartridge | Coffee Machines Hub',
     seoDescription: 'Water filter cartridge for commercial espresso machines in Pakistan. Price on request from Coffee Machines Hub.',
@@ -294,7 +294,7 @@ export const BARISTA_TOOLS = [
     ],
     idealFor: [
       'New commercial espresso installations',
-      'Sites adding filtration to an existing water line',
+      'Sites adding a water filter to an existing water line',
       'Bars protecting boilers and valves from scale',
     ],
     features: [
@@ -338,7 +338,7 @@ export const BARISTA_TOOLS = [
     tags: ['Cleaning Supplies'],
     subtitle: 'Descaling solution for commercial espresso machine boilers and water paths.',
     description:
-      'This espresso machine descaler is used on commercial equipment when scale builds up in boilers and water paths. Ask us which product suits your machine and water filtration setup.',
+      'This espresso machine descaler is used on commercial equipment when scale builds up in boilers and water paths. Ask us which product suits your machine and water filters setup.',
     specs: [
       { label: 'Type', value: 'Descaling solution for commercial espresso machines' },
       { label: 'Use', value: 'Confirm the correct descaler for your machine on WhatsApp' },

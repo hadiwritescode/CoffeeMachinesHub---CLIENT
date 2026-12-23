@@ -58,10 +58,8 @@ const Contact: React.FC = () => {
       {/* 1. HERO HEADER */}
       <div className="pt-32 md:pt-40 pb-12 md:pb-20 container mx-auto px-6 md:px-12 max-w-7xl">
         <div className="text-center mb-16 md:mb-32 fade-up">
-            <h1 className="font-serif font-bold mb-6 md:mb-8 text-nomad-black">
-                <span className="block font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6">Coffee Machine Branches in Lahore & Islamabad</span>
-                <span className="block text-4xl md:text-7xl lg:text-9xl leading-[0.9]">Get In Touch</span>
-            </h1>
+            <p className="font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6">Coffee Machine Showrooms in Lahore & Islamabad</p>
+            <h1 className="font-serif font-bold mb-6 md:mb-8 text-nomad-black text-4xl md:text-6xl lg:text-7xl leading-[0.95]">Contact Our Coffee Machine Showrooms in Lahore &amp; Islamabad</h1>
             <div className="w-16 md:w-24 h-1 bg-nomad-gold mx-auto mb-6 md:mb-8 opacity-50"></div>
             <p className="text-base md:text-2xl font-serif italic text-gray-500 max-w-2xl mx-auto leading-relaxed px-4">
                 Questions about coffee machine prices, commercial coffee machines, automatic coffee grinders, repair or installation? Visit our <Link to="/commercial-coffee-machines-lahore" className="underline">Lahore</Link> or <Link to="/commercial-coffee-machines-islamabad" className="underline">Islamabad</Link> showroom or message us on WhatsApp +923104811011.
@@ -79,7 +77,7 @@ const Contact: React.FC = () => {
                             <MapPin size={20} className="md:w-6 md:h-6" />
                         </div>
                         <div>
-                            <h4 className="font-bold text-sm uppercase tracking-wider mb-1 md:mb-2 text-nomad-black">Lahore Branch</h4>
+                            <h4 className="font-bold text-sm uppercase tracking-wider mb-1 md:mb-2 text-nomad-black">Lahore Showroom</h4>
                             <p className="text-gray-600 leading-relaxed mb-2 md:mb-3 text-base md:text-lg">189/F, P Block, Model Town Extension, Lahore</p>
                             <a 
                                 href={LAHORE_MAP_URL} 
@@ -88,9 +86,9 @@ const Contact: React.FC = () => {
                                 className="inline-flex items-center text-xs font-bold uppercase tracking-widest text-nomad-gold hover:text-nomad-black transition-colors border-b border-nomad-gold pb-1 hover:border-nomad-black"
                             >
                                 <Map size={14} className="mr-2" />
-                                View Lahore Branch on Map
+                                View Lahore Showroom on Map
                             </a>
-                            <h4 className="font-bold text-sm uppercase tracking-wider mt-5 md:mt-6 mb-1 md:mb-2 text-nomad-black">Islamabad Branch</h4>
+                            <h4 className="font-bold text-sm uppercase tracking-wider mt-5 md:mt-6 mb-1 md:mb-2 text-nomad-black">Islamabad Showroom</h4>
                             <p className="text-gray-600 leading-relaxed mb-2 md:mb-3 text-base md:text-lg">Street 2, Al Jannat Garden, Lehtrar Road, Islamabad</p>
                             <a 
                                 href={ISLAMABAD_MAP_URL} 
@@ -99,7 +97,7 @@ const Contact: React.FC = () => {
                                 className="inline-flex items-center text-xs font-bold uppercase tracking-widest text-nomad-gold hover:text-nomad-black transition-colors border-b border-nomad-gold pb-1 hover:border-nomad-black"
                             >
                                 <Map size={14} className="mr-2" />
-                                View Islamabad Branch on Map
+                                View Islamabad Showroom on Map
                             </a>
                         </div>
                     </div>

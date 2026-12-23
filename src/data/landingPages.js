@@ -11,8 +11,8 @@ export const LANDING_PAGES = [
     id: 'prices-2026',
     path: '/commercial-coffee-machine-prices-pakistan',
     file: 'commercial-coffee-machine-prices-pakistan.html',
-    title: 'Coffee Machine Prices Pakistan 2026 | Coffee Machines Hub',
-    description: 'Commercial coffee machine prices in Pakistan 2026: 1, 2 and 3-group espresso machines, super-automatics and grinders. Free install in Lahore & Islamabad.',
+    title: 'Commercial Coffee Machine Prices Pakistan 2026',
+    description: 'Commercial espresso machine prices in Pakistan 2026 for cafés: 1, 2 and 3-group machines and grinders. Price on Request. WhatsApp for a written quote.',
     h1: 'Commercial Coffee Machine Prices in Pakistan 2026',
     eyebrow: 'Pakistan price guide',
     intro: 'Use this 2026 guide to budget a commercial espresso machine, grinder and café setup in Pakistan. Coffee Machines Hub quotes every machine as Price on Request, with Free Delivery & Installation in Lahore and Islamabad.',
@@ -118,7 +118,7 @@ export const LANDING_PAGES = [
     faqs: [
       { question: 'What is the La Marzocco price in Pakistan?', answer: 'La Marzocco commercial espresso machines at Coffee Machines Hub are Price on Request. Premium Italian double-group machines are indicatively Rs 1.07 – 1.2 million+ depending on model and configuration. Message WhatsApp +923104811011 for a written quote.' },
       { question: 'Can I see a La Marzocco machine in Lahore or Islamabad?', answer: 'Yes. Visit the Lahore showroom at 189/F, P Block, Model Town Extension, Lahore, or the Islamabad showroom at Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Both are open daily 11:00 AM – 11:00 PM.' },
-      { question: 'Do you install La Marzocco machines?', answer: 'Yes. Free Delivery & Installation is included in Lahore and Islamabad. Our technicians connect water, power and filtration and calibrate the machine on site.' },
+      { question: 'Do you install La Marzocco machines?', answer: 'Yes. Free Delivery & Installation is included in Lahore and Islamabad. Our technicians connect water and power and calibrate the machine on site.' },
     ],
     related: [
       { label: 'Commercial coffee machines', path: '/category/commercial-coffee-machines' },
@@ -242,7 +242,7 @@ export const LANDING_PAGES = [
       {
         h2: 'Visit the Lahore showroom',
         paragraphs: [
-          'Lahore showroom: 189/F, P Block, Model Town Extension, Lahore. Open daily 11:00 AM – 11:00 PM. WhatsApp 0310-4811011 or call 0310-4811010.',
+          'Lahore showroom: 189/F, P Block, Model Town Extension, Lahore. Open daily 11:00 AM – 11:00 PM. WhatsApp or call +92 310 4811011.',
           'Coffee Machines Hub has spent 5+ years supplying Italian commercial coffee machines in Pakistan and has equipped 300+ cafés and restaurants.',
         ],
       },
@@ -258,12 +258,12 @@ export const LANDING_PAGES = [
       {
         h2: 'Service after installation',
         paragraphs: [
-          'Lahore cafés can book espresso machine repair and servicing, including maintenance, descaling, calibration and spare parts, with a 6-month service warranty on our workshop work.',
+          'Lahore cafés can book espresso machine repair and servicing, including maintenance, descaling, calibration and spare parts, with a 6 months service warranty for commercial machines.',
         ],
       },
     ],
     faqs: [
-      { question: 'Where is the Coffee Machines Hub showroom in Lahore?', answer: 'The Lahore showroom is at 189/F, P Block, Model Town Extension, Lahore. Open daily 11:00 AM – 11:00 PM. WhatsApp 0310-4811011.' },
+      { question: 'Where is the Coffee Machines Hub showroom in Lahore?', answer: 'The Lahore showroom is at 189/F, P Block, Model Town Extension, Lahore. Open daily 11:00 AM – 11:00 PM. WhatsApp +92 310 4811011.' },
       { question: 'Do you offer free delivery and installation in Lahore?', answer: 'Yes. Coffee Machines Hub offers Free Delivery & Installation in Lahore and Islamabad for commercial coffee machines and related café equipment.' },
       { question: 'Can I get a commercial coffee machine quote in Lahore?', answer: 'Yes. Message WhatsApp +923104811011 with your venue type, daily volume and preferred brand. Machines are quoted as Price on Request.' },
     ],
@@ -293,7 +293,7 @@ export const LANDING_PAGES = [
       {
         h2: 'Visit the Islamabad showroom',
         paragraphs: [
-          'Islamabad showroom: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Open daily 11:00 AM – 11:00 PM. WhatsApp 0310-4811011 or call 0310-4811010.',
+          'Islamabad showroom: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Open daily 11:00 AM – 11:00 PM. WhatsApp or call +92 310 4811011.',
           'Twin-city cafés, restaurants, hotels and offices can inspect commercial equipment locally instead of ordering without technician access.',
         ],
       },
@@ -308,8 +308,8 @@ export const LANDING_PAGES = [
       },
     ],
     faqs: [
-      { question: 'Where is the Coffee Machines Hub showroom in Islamabad?', answer: 'The Islamabad showroom is at Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Open daily 11:00 AM – 11:00 PM. WhatsApp 0310-4811011.' },
-      { question: 'Do you install commercial coffee machines in Islamabad?', answer: 'Yes. Free Delivery & Installation is available in Islamabad and Lahore. Our technicians connect water, power and filtration on site.' },
+      { question: 'Where is the Coffee Machines Hub showroom in Islamabad?', answer: 'The Islamabad showroom is at Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Open daily 11:00 AM – 11:00 PM. WhatsApp +92 310 4811011.' },
+      { question: 'Do you install commercial coffee machines in Islamabad?', answer: 'Yes. Free Delivery & Installation is available in Islamabad and Lahore. Our technicians connect water and power on site.' },
       { question: 'Do you also serve Rawalpindi?', answer: 'Yes. Buyers in Islamabad and Rawalpindi can visit the Lehtrar Road showroom or message WhatsApp +923104811011 for a commercial equipment quote.' },
     ],
     related: [
@@ -378,7 +378,7 @@ export const LANDING_PAGES = [
     path: '/espresso-machine-repair-lahore',
     file: 'espresso-machine-repair-lahore.html',
     title: 'Espresso Machine Repair Lahore | Coffee Machines Hub',
-    description: 'Espresso machine repair and servicing in Lahore: maintenance, descaling, calibration and spare parts. 6-month service warranty. WhatsApp to book.',
+    description: 'Espresso machine repair and servicing in Lahore: maintenance, descaling, calibration and spare parts. 6 months service warranty. WhatsApp to book.',
     h1: 'Espresso Machine Repair and Servicing in Lahore',
     eyebrow: 'Lahore workshop',
     intro: 'Coffee Machines Hub repairs and services commercial espresso machines in Lahore from our showroom and workshop at 189/F, P Block, Model Town Extension. Book maintenance, descaling, calibration, spare parts or emergency café support on WhatsApp.',
@@ -392,7 +392,7 @@ export const LANDING_PAGES = [
       {
         h2: 'How this page works with Services',
         paragraphs: [
-          'The Services page covers installation, barista training and support across Pakistan. This page is the Lahore repair and servicing desk: workshop visits, emergency café support and a 6-month service warranty on completed service work.',
+          'The Services page covers installation, barista training and support across Pakistan. This page is the Lahore repair and servicing desk: workshop visits, emergency café support and a 6 months service warranty for commercial machines.',
         ],
       },
       {
@@ -408,23 +408,128 @@ export const LANDING_PAGES = [
       {
         h2: 'Workshop and booking',
         paragraphs: [
-          'Lahore showroom and workshop: 189/F, P Block, Model Town Extension, Lahore. Open daily 11:00 AM – 11:00 PM. Send the machine brand, model, group count and symptoms on WhatsApp 0310-4811011, or call 0310-4811010.',
-          'Completed service work includes a 6-month service warranty. We diagnose first and quote before work starts.',
+          'Lahore showroom and workshop: 189/F, P Block, Model Town Extension, Lahore. Open daily 11:00 AM – 11:00 PM. Send the machine brand, model, group count and symptoms on WhatsApp or call +92 310 4811011.',
+          'Commercial machines include a 6 months service warranty. We diagnose first and quote before work starts.',
         ],
       },
     ],
     faqs: [
       { question: 'Do you repair commercial espresso machines in Lahore?', answer: 'Yes. Coffee Machines Hub repairs and services commercial espresso machines in Lahore, including maintenance, descaling, calibration and spare parts. Book on WhatsApp +923104811011.' },
-      { question: 'Is there a service warranty?', answer: 'Yes. Completed service work includes a 6-month service warranty. Ask our technicians to confirm the covered work on your service report.' },
+      { question: 'Is there a service warranty?', answer: 'Yes. Coffee Machines Hub provides a 6 months service warranty for commercial machines. Ask our technicians to confirm the covered work on your service report.' },
       { question: 'Where is the Lahore workshop?', answer: 'The Lahore showroom and workshop is at 189/F, P Block, Model Town Extension, Lahore. Open daily 11:00 AM – 11:00 PM.' },
-      { question: 'How is this different from the Services page?', answer: 'Services covers installation, training and nationwide support. This page is dedicated to espresso machine repair and servicing in Lahore, with workshop booking and the 6-month service warranty.' },
+      { question: 'How is this different from the Services page?', answer: 'Services covers installation, training and nationwide support. This page is dedicated to espresso machine repair and servicing in Lahore, with workshop booking and the 6 months service warranty.' },
     ],
     related: [
       { label: 'All services', path: '/services' },
       { label: 'Lahore commercial machines', path: '/commercial-coffee-machines-lahore' },
       { label: 'Repair and servicing guide', path: '/blogs/coffee-machine-repair-servicing-lahore' },
-      { label: 'Water filtration and descaling', path: '/blogs/espresso-machine-water-filtration-descaling-pakistan' },
+      { label: 'Water filters and descaling', path: '/blogs/espresso-machine-water-filtration-descaling-pakistan' },
       { label: 'Contact', path: '/contact' },
+      { label: 'Islamabad repair', path: '/espresso-machine-repair-islamabad' },
+      { label: 'Book a technician', path: '/coffee-machine-service-booking' },
+    ],
+  },
+  {
+    id: 'repair-islamabad',
+    path: '/espresso-machine-repair-islamabad',
+    file: 'espresso-machine-repair-islamabad.html',
+    title: 'Espresso Machine Repair Islamabad',
+    description: 'Commercial espresso machine repair and servicing in Islamabad and Rawalpindi. Islamabad Showroom on Lehtrar Road. WhatsApp +92 310 4811011.',
+    h1: 'Espresso Machine Repair and Servicing in Islamabad',
+    eyebrow: 'Islamabad workshop',
+    intro: 'Coffee Machines Hub repairs and services commercial espresso machines in Islamabad and Rawalpindi from our Islamabad Showroom at Street 2, Al Jannat Garden, Lehtrar Road. Book maintenance, descaling, calibration or emergency café support on WhatsApp +92 310 4811011.',
+    image: '/images/services-tech.jpg',
+    whatsapp: 'Hello Coffee Machines Hub, I need espresso machine repair or servicing in Islamabad or Rawalpindi.\n\nRef: repair-islamabad | Service',
+    ctaLabel: 'WhatsApp to book',
+    productFilter: null,
+    mapUrl: 'https://www.google.com/maps/place/Coffee+Machines+Hub+-+Islamabad/@33.630503,73.1243376,17z/data=!3m1!4b1!4m6!3m5!1s0x38dfeb004256610b:0xf5df3a4843859b9f!8m2!3d33.6304986!4d73.1269125!16s%2Fg%2F11zck361kh?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D',
+    address: 'Street 2, Al Jannat Garden, Lehtrar Road, Islamabad',
+    sections: [
+      {
+        h2: 'Islamabad and Rawalpindi repair desk',
+        paragraphs: [
+          'This page is the Islamabad repair and servicing desk for commercial espresso machines. The Services hub covers installation, training and nationwide support. Completed commercial machine work includes a 6 months service warranty.',
+        ],
+      },
+      {
+        h2: 'What we service in the twin cities',
+        bullets: [
+          'Preventive maintenance for commercial espresso machines',
+          'Descaling and water-system checks for Islamabad and Rawalpindi sites',
+          'Pressure, temperature and dose calibration',
+          'Spare parts such as gaskets, shower screens and related wear items',
+          'Emergency café support when the bar cannot serve',
+        ],
+      },
+      {
+        h2: 'Showroom and booking',
+        paragraphs: [
+          'Islamabad Showroom: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Open daily 11:00 AM – 11:00 PM. Send the machine brand, model, group count and symptoms on WhatsApp or call +92 310 4811011.',
+          'You can also use the coffee machine service booking form. We diagnose first and quote before work starts.',
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'Do you repair commercial espresso machines in Islamabad?', answer: 'Yes. Coffee Machines Hub repairs and services commercial espresso machines in Islamabad and Rawalpindi, including maintenance, descaling, calibration and spare parts. Book on WhatsApp +92 310 4811011.' },
+      { question: 'Where is the Islamabad Showroom?', answer: 'The Islamabad Showroom is at Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Open daily 11:00 AM – 11:00 PM.' },
+      { question: 'Do you also serve Rawalpindi?', answer: 'Yes. Cafés, restaurants and offices in Rawalpindi can book Islamabad Showroom servicing or a technician visit. Message WhatsApp +92 310 4811011 with the machine details.' },
+      { question: 'Is there a service warranty?', answer: 'Yes. Coffee Machines Hub provides a 6 months service warranty for commercial machines.' },
+    ],
+    related: [
+      { label: 'All services', path: '/services' },
+      { label: 'Lahore repair', path: '/espresso-machine-repair-lahore' },
+      { label: 'Service booking', path: '/coffee-machine-service-booking' },
+      { label: 'Islamabad commercial machines', path: '/commercial-coffee-machines-islamabad' },
+      { label: 'Warranty', path: '/warranty' },
+    ],
+  },
+  {
+    id: 'karachi',
+    path: '/commercial-coffee-machines-karachi',
+    file: 'commercial-coffee-machines-karachi.html',
+    title: 'Commercial Coffee Machines Karachi',
+    description: 'Commercial coffee machines for Karachi cafés, restaurants and offices. Nationwide delivery from Lahore and Islamabad showrooms. WhatsApp for a quote.',
+    h1: 'Commercial Coffee Machines for Karachi Cafés and Offices',
+    eyebrow: 'Karachi and nationwide delivery',
+    intro: 'Coffee Machines Hub supplies commercial espresso machines, grinders and barista equipment to Karachi cafés, restaurants, hotels and offices. Equipment ships from the Lahore and Islamabad showrooms. Free delivery and installation apply in Lahore and Islamabad; delivery and installation charges apply for Karachi and other cities across Pakistan.',
+    image: '/images/hero-machines.jpg',
+    whatsapp: 'Hello Coffee Machines Hub, I am looking for a commercial coffee machine for a Karachi café, restaurant or office.\n\nRef: karachi | Quote',
+    productFilter: { category: 'Machines' },
+    sections: [
+      {
+        h2: 'How Karachi buyers order',
+        paragraphs: [
+          'Visit or book a demo at the Lahore Showroom or Islamabad Showroom, or start with a WhatsApp quote. We confirm current stock, Price on Request figures, and delivery plus installation charges for Karachi before you order.',
+          'Coffee Machines Hub has supplied Italian commercial coffee machines in Pakistan for 5+ years and has equipped 300+ cafés and restaurants.',
+        ],
+      },
+      {
+        h2: 'What Karachi venues can order',
+        bullets: [
+          '1-group, 2-group and 3-group commercial espresso machines',
+          'Commercial coffee grinders, including 73mm and 83mm on-demand models',
+          'Inspected pre-owned commercial espresso machines',
+          'Nationwide delivery from Lahore and Islamabad, with delivery and installation charges for Karachi',
+        ],
+      },
+      {
+        h2: 'Support after delivery',
+        paragraphs: [
+          'Karachi buyers receive basic operational guidance plus 1 staff training session with commercial machine supply, and a 6 months service warranty for commercial machines. Technician dispatch across Pakistan is confirmed on the written quote.',
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'Do you supply commercial coffee machines to Karachi?', answer: 'Yes. Coffee Machines Hub supplies commercial espresso machines, grinders and barista equipment to Karachi from the Lahore and Islamabad showrooms. Message WhatsApp +92 310 4811011 for a quote.' },
+      { question: 'Is delivery free in Karachi?', answer: 'Free delivery and installation apply in Lahore and Islamabad. Delivery and installation charges apply for Karachi and other cities across Pakistan.' },
+      { question: 'Can I see machines before ordering for Karachi?', answer: 'Yes. Book a showroom demo in Lahore or Islamabad, or ask for photos, a condition report on pre-owned machines, and a written quote on WhatsApp.' },
+    ],
+    related: [
+      { label: 'Commercial coffee machines', path: '/category/commercial-coffee-machines' },
+      { label: 'Karachi buying guide', path: '/blogs/commercial-coffee-machine-karachi-buying-guide' },
+      { label: 'Café setup packages', path: '/cafe-setup-packages' },
+      { label: '2026 price guide', path: '/commercial-coffee-machine-prices-pakistan' },
+      { label: 'Book a showroom demo', path: '/book-showroom-demo' },
     ],
   },
 ];
