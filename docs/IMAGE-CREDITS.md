@@ -24,9 +24,9 @@ Studio-clean Pre-Owned espresso machine photos and commercial grinder photos sup
 
 | File | Subject | Source |
 | --- | --- | --- |
-| nuova-simonelli-appia-life-black-front.jpg | Brand New Nuova Simonelli Appia Life without display, Black 2-group, front view | Official product photo supplied by Coffee Machines Hub |
-| nuova-simonelli-appia-life-black-angled.jpg | Brand New Nuova Simonelli Appia Life without display, Black 2-group, angled view | Official product photo supplied by Coffee Machines Hub |
-| nuova-simonelli-appia-life-white-angled.jpg | Brand New Nuova Simonelli Appia Life without display, White 2-group, angled view | Official product photo supplied by Coffee Machines Hub |
+| nuova-simonelli-appia-life-black-front.jpg | Nuova Simonelli Appia Life without display, Black 2-group, front view | Official product photo supplied by Coffee Machines Hub |
+| nuova-simonelli-appia-life-black-angled.jpg | Nuova Simonelli Appia Life without display, Black 2-group, angled view | Official product photo supplied by Coffee Machines Hub |
+| nuova-simonelli-appia-life-white-angled.jpg | Nuova Simonelli Appia Life without display, White 2-group, angled view | Official product photo supplied by Coffee Machines Hub |
 
 ## Site icon
 

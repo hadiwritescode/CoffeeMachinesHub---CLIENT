@@ -185,7 +185,7 @@ for (const c of SHOP_CATEGORIES) {
     body += '<ul>' + list.map((p) => '<li><a href="' + productPath(p) + '"><img src="' + esc(p.image) + '" alt="' + esc(productImageAlt(p)) + '" width="240" loading="lazy" style="max-width:100%;height:auto"> ' + escText(p.title) + '</a> – ' + escText(p.subtitle || '') + ' Price on Request.</li>').join('') + '</ul>';
   }
   body += '<p><a href="' + esc(quote) + '" rel="noopener noreferrer">Ask for a quote on WhatsApp</a></p>';
-  if (c.slug === 'commercial-coffee-machines') body += '<p>Brand new listing: <a href="/product/nuova-simonelli-appia-life">Brand New Nuova Simonelli Appia Life</a> commercial espresso machine in Black and White. Price on Request.</p>';
+  if (c.slug === 'commercial-coffee-machines') body += '<p>Brand new listing: <a href="/product/nuova-simonelli-appia-life">Nuova Simonelli Appia Life</a> commercial espresso machine in Black and White. Price on Request.</p>';
   body += '<p>Other categories: ' + SHOP_CATEGORIES.filter((o) => o.slug !== c.slug).map((o) => '<a href="/category/' + o.slug + '">' + escText(o.name) + '</a>').join(' · ') + '</p>';
   const jsonLd = list.length ? [{ '@context': 'https://schema.org', '@type': 'ItemList', name: c.h1, itemListElement: list.filter((p) => !isDemoProduct(p)).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + productPath(p), name: p.title })) }] : [];
   build({
@@ -247,7 +247,7 @@ for (const p of PRODUCTS) {
   if (plainShowrooms) {
     const quote = 'https://wa.me/923104811011?text=' + encodeURIComponent((p.quoteMessage || '') + '\n\nRef: ' + p.id + ' | Quote');
     body += '<p>Nationwide delivery all over Pakistan. Free Delivery &amp; Installation in Lahore and Islamabad.</p>';
-    body += '<p><a href="' + esc(quote) + '" rel="noopener noreferrer">Get a WhatsApp quote for the Brand New Nuova Simonelli Appia Life in Black or White</a> · WhatsApp +92 310 4811011 · <a href="mailto:coffeemachineshub@gmail.com">coffeemachineshub@gmail.com</a></p>';
+    body += '<p><a href="' + esc(quote) + '" rel="noopener noreferrer">Get a WhatsApp quote for the Nuova Simonelli Appia Life in Black or White</a> · WhatsApp +92 310 4811011 · <a href="mailto:coffeemachineshub@gmail.com">coffeemachineshub@gmail.com</a></p>';
     body += '<p>Showroom viewing at Coffee Machines Hub, Lahore (189/F, P Block, Model Town Extension) and Islamabad (Street 2, Al Jannat Garden, Lehtrar Road).</p>';
   }
   if (p.subtitle) body += '<p>' + escText(p.subtitle) + '</p>';
@@ -274,7 +274,7 @@ for (const p of PRODUCTS) {
   });
   if (p.id === 'nuova-simonelli-appia-ii-2-group' || p.id === 'nuova-simonelli-appia-ii-3-group') {
     const file = resolve(dist, 'product/' + p.id + '.html');
-    const html = readFileSync(file, 'utf8').replace('</h1>', '</h1><p>Looking for a brand new machine? See the <a href="/product/nuova-simonelli-appia-life">Brand New Nuova Simonelli Appia Life</a>.</p>');
+    const html = readFileSync(file, 'utf8').replace('</h1>', '</h1><p>Looking for a brand new machine? See the <a href="/product/nuova-simonelli-appia-life">Nuova Simonelli Appia Life</a>.</p>');
     writeFileSync(file, html);
   }
   if (p.id === 'nuova-simonelli-appia-life') {

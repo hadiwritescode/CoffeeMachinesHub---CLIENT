@@ -505,7 +505,7 @@ const ProductDetail = () => {
         </section>
 
         {(product.id === 'nuova-simonelli-appia-ii-2-group' || product.id === 'nuova-simonelli-appia-ii-3-group') && (
-          <p className="mb-12 text-sm text-gray-600">Looking for a brand new machine? See the <Link to="/product/nuova-simonelli-appia-life" className="text-nomad-gold underline">Brand New Nuova Simonelli Appia Life</Link>.</p>
+          <p className="mb-12 text-sm text-gray-600">Looking for a brand new machine? See the <Link to="/product/nuova-simonelli-appia-life" className="text-nomad-gold underline">Nuova Simonelli Appia Life</Link>.</p>
         )}
 
         {/* Related products */}

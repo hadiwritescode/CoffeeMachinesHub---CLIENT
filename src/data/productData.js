@@ -32,7 +32,7 @@ export const LEGACY_PRODUCT_IDS = {
 export const REAL_PRODUCTS = [
   {
     id: 'nuova-simonelli-appia-life',
-    title: 'Brand New Nuova Simonelli Appia Life',
+    title: 'Nuova Simonelli Appia Life',
     brand: 'Nuova Simonelli',
     price: 0,
     priceOnRequest: true,
@@ -67,9 +67,9 @@ export const REAL_PRODUCTS = [
     tags: ['Brand New', 'Commercial', 'Espresso Machine', '2 Group', 'Nuova Simonelli', 'Appia Life', 'Without Display', 'Black', 'White', 'Commercial Espresso Machines'],
     isFeatured: true,
     isRecommended: true,
-    seoTitle: 'Brand New Nuova Simonelli Appia Life Price in Pakistan | Coffee Machines Hub',
+    seoTitle: 'Nuova Simonelli Appia Life Price in Pakistan | Coffee Machines Hub',
     seoDescription: 'Brand new Nuova Simonelli Appia Life commercial espresso machine in Black & White. Price on request. Nationwide delivery; free delivery & installation in Lahore & Islamabad.',
-    pageHeading: 'Brand New Nuova Simonelli Appia Life – Commercial Espresso Machine (Black & White)',
+    pageHeading: 'Nuova Simonelli Appia Life – Commercial Espresso Machine (Black & White)',
     seoJsonLdDescription: 'Brand new Nuova Simonelli Appia Life, an Italian commercial coffee machine for cafés in Pakistan. Standard 2-group model without display, available in Black or White. Price on request from Coffee Machines Hub, with free delivery and installation in Lahore and Islamabad.',
     overviewHeading: 'Appia Life price in Pakistan: Price on Request via WhatsApp',
     featuresHeading: 'Black and White finishes, without display',
@@ -78,10 +78,10 @@ export const REAL_PRODUCTS = [
     buyerHeading: 'Suitable for cafés and restaurants, with showroom viewing in Lahore and Islamabad',
     buyerCopy: 'This brand new commercial espresso machine suits cafés and restaurants that need a dependable 2-group bar. The Appia Life price in Pakistan is Price on Request: message Coffee Machines Hub on WhatsApp and we will confirm the Black or White finish. Nationwide delivery is available all over Pakistan, with free delivery and installation in Lahore and Islamabad. You can also book a showroom viewing in Lahore or Islamabad before you order.',
     contactEmail: 'coffeemachineshub@gmail.com',
-    quoteMessage: 'Hello Coffee Machines Hub, I am inquiring about the Brand New Nuova Simonelli Appia Life (Without Display) in Black or White. Please share the current price, availability and delivery details.',
+    quoteMessage: 'Hello Coffee Machines Hub, I am inquiring about the Nuova Simonelli Appia Life (Without Display) in Black or White. Please share the current price, availability and delivery details.',
     subtitle: 'Brand new Italian commercial coffee machine for cafés in Pakistan, available in Black and White without a display.',
     description:
-      'Coffee Machines Hub supplies the Brand New Nuova Simonelli Appia Life for cafés that want a reliable Italian commercial coffee machine in Pakistan. This is the standard 2-group Appia Life without display, available in Black and White. It suits a new coffee machine setup in Lahore or Islamabad, and we also arrange delivery to other cities. Ask us on WhatsApp for the Appia Life price in Pakistan; we confirm the finish, dosing layout and power setup on the quote instead of publishing a fixed list price. The machine uses an 11 litre insulated boiler, Soft Infusion System extraction, two steam wands and a hot-water wand, in a stainless steel body with ABS panels. Official size is 784 × 544 × 500 mm, with a net weight of 54 kg. Nationwide delivery all over Pakistan, with Free Delivery & Installation in Lahore and Islamabad.',
+      'Coffee Machines Hub supplies the Nuova Simonelli Appia Life for cafés that want a reliable Italian commercial coffee machine in Pakistan. This is the standard 2-group Appia Life without display, available in Black and White. It suits a new coffee machine setup in Lahore or Islamabad, and we also arrange delivery to other cities. Ask us on WhatsApp for the Appia Life price in Pakistan; we confirm the finish, dosing layout and power setup on the quote instead of publishing a fixed list price. The machine uses an 11 litre insulated boiler, Soft Infusion System extraction, two steam wands and a hot-water wand, in a stainless steel body with ABS panels. Official size is 784 × 544 × 500 mm, with a net weight of 54 kg. Nationwide delivery all over Pakistan, with Free Delivery & Installation in Lahore and Islamabad.',
     specs: [
       { label: 'Brand / Model', value: 'Nuova Simonelli Appia Life' },
       { label: 'Version', value: 'Standard Appia Life without display' },
@@ -118,7 +118,7 @@ export const REAL_PRODUCTS = [
     faq: [
       {
         question: 'What is the Appia Life price in Pakistan?',
-        answer: 'The Brand New Nuova Simonelli Appia Life is Price on Request. Message Coffee Machines Hub on WhatsApp +92 310 4811011 and we will send the current price for the Black or White finish. We do not publish a fixed list price.',
+        answer: 'The Nuova Simonelli Appia Life is Price on Request. Message Coffee Machines Hub on WhatsApp +92 310 4811011 and we will send the current price for the Black or White finish. We do not publish a fixed list price.',
       },
       {
         question: 'Is the Appia Life available in Black and White, and does it have a display?',
