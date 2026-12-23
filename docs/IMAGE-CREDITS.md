@@ -16,6 +16,10 @@ No third-party stock photos were downloaded for these tiles. The previous Machin
 
 Photographed commercial espresso machines, super-automatics and batch brewers added for `/category/commercial-coffee-machines`. Manufacturer logos may appear on the machines themselves. These files are catalog product photos used on the storefront listings.
 
+## Pre-Owned and grinder catalog photos (`public/images/products/`)
+
+Studio-clean Pre-Owned espresso machine photos and commercial grinder photos supplied by Coffee Machines Hub for `/category/pre-owned` and `/category/grinders`. Files are compressed JPEGs for the storefront listings. Manufacturer logos may appear on the equipment itself.
+
 ## Product photos (`public/images/products/`)
 
 | File | Subject | Source |
