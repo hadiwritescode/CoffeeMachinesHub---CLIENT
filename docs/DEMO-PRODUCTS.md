@@ -14,7 +14,7 @@ with a neutral "Photo coming soon" picture.
 | --- | --- | --- |
 | `<meta name="robots">` | `noindex, follow` | `index, follow, max-image-preview:large` |
 | In `sitemap.xml` | no | yes |
-| Product / FAQ JSON-LD | no | yes |
+| Product, ItemPage or FAQ JSON-LD | no | yes |
 | Breadcrumb JSON-LD | yes | yes |
 
 A product is a demo while it has `isDemo: true` **and** its main image is still a

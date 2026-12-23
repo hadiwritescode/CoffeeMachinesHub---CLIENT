@@ -171,31 +171,67 @@ export const whatsAppIntents = (p) => {
 
 const abs = (path) => (/^https?:/i.test(path) ? path : SITE_URL + (path.startsWith('/') ? '' : '/') + path);
 
-/** Product JSON-LD. No Offer unless a real price is stored (never a fake or zero price), no ratings. */
+const productSpecsLd = (p) =>
+  p.specs && p.specs.length ? p.specs.map((s) => ({ '@type': 'PropertyValue', name: s.label, value: s.value })) : undefined;
+
+/** Product-page JSON-LD. A published numeric price emits Product + Offer.
+ *  Price-on-Request listings emit ItemPage (never an incomplete Product, fake
+ *  price, review or rating) so Google Product snippets stay valid. */
 export const productJsonLd = (p) => {
   const url = SITE_URL + productPath(p);
   const images = (p.images && p.images.length ? p.images : [p.image]).filter(Boolean).map(abs);
+  const description = clip(p.seoJsonLdDescription || p.description || p.subtitle || p.title, 500);
+  const brand = { '@type': 'Brand', name: p.brand || SITE_NAME };
+  const specs = productSpecsLd(p);
+
+  // Google Product snippets require offers, review or aggregateRating, and any
+  // Offer must include a real price. Quote listings have none of those, so they
+  // use ItemPage + the page's BreadcrumbList/FAQPage instead of @type Product.
+  if (isQuoteProduct(p)) {
+    const about = {
+      '@type': 'Thing',
+      name: p.title,
+      url,
+      image: images,
+      description,
+      identifier: p.id,
+      brand,
+    };
+    if (p.category) about.category = p.category;
+    if (specs) about.additionalProperty = specs;
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'ItemPage',
+      name: p.title,
+      url,
+      description,
+      image: images,
+      inLanguage: 'en-PK',
+      about,
+    };
+  }
+
   const data = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: p.title,
     url,
     image: images,
-    description: clip(p.seoJsonLdDescription || p.description || p.subtitle || p.title, 500),
+    description,
     sku: p.id,
     category: p.category,
-    brand: { '@type': 'Brand', name: p.brand || SITE_NAME },
+    brand,
+    offers: {
+      '@type': 'Offer',
+      url,
+      priceCurrency: 'PKR',
+      price: p.price,
+      availability: p.soldOut ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+      itemCondition: isPreOwnedProduct(p) ? 'https://schema.org/UsedCondition' : 'https://schema.org/NewCondition',
+      seller: { '@type': 'Organization', name: SITE_NAME },
+    },
   };
-  if (p.specs && p.specs.length) {
-    data.additionalProperty = p.specs.map((s) => ({ '@type': 'PropertyValue', name: s.label, value: s.value }));
-  }
-  if (!isQuoteProduct(p)) {
-    data.offers = { '@type': 'Offer', url, priceCurrency: 'PKR', price: p.price, availability: p.soldOut ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock', itemCondition: isPreOwnedProduct(p) ? 'https://schema.org/UsedCondition' : 'https://schema.org/NewCondition', seller: { '@type': 'Organization', name: SITE_NAME } };
-  } else if (!isPreOwnedProduct(p)) {
-    // Quote listings have no public price, but a brand-new machine still needs NewCondition.
-    data.itemCondition = 'https://schema.org/NewCondition';
-    data.offers = { '@type': 'Offer', url, availability: p.soldOut ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', seller: { '@type': 'Organization', name: SITE_NAME } };
-  }
+  if (specs) data.additionalProperty = specs;
   return data;
 };
 

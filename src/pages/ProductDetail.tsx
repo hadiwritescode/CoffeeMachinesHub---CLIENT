@@ -85,12 +85,12 @@ const ProductDetail = () => {
     path: productPath(product),
     image: product.image,
     type: 'product',
-    // Placeholder (demo) listings are noindex and carry no Product/FAQ schema. They
-    // become normal indexable products as soon as they have a real photo.
+    // Placeholder (demo) listings are noindex and carry no Product/ItemPage/FAQ schema.
+    // They become normal indexable products as soon as they have a real photo.
     noindex: isDemoProduct(product),
     jsonLd: isDemoProduct(product)
       ? [breadcrumbJsonLd(crumbs)]
-      : [productJsonLd(product), breadcrumbJsonLd(crumbs), faqJsonLd(faqs)],
+      : [breadcrumbJsonLd(crumbs), productJsonLd(product), faqJsonLd(faqs)],
   } : { title: 'Coffee Machine', path: '/product/' + id, noindex: !dataLoading });
 
   if (legacyTarget) {

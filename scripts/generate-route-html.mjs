@@ -337,6 +337,37 @@ for (const pg of pages) {
   if (!pg.noindex && /<meta name="robots" content="[^"]*noindex/.test(html)) throw new Error('Indexable page is marked noindex: ' + pg.file);
   if (pg.noindex && /"@type":"(Product|FAQPage)"/.test(html)) throw new Error('Demo page must not carry Product/FAQ JSON-LD: ' + pg.file);
   if (/"@type":"Product"/.test(html) && !/"@type":"FAQPage"/.test(html)) throw new Error('Product page missing FAQ JSON-LD: ' + pg.file);
+  const ldBlocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
+  const walkLd = (node, visit) => {
+    if (Array.isArray(node)) { node.forEach((item) => walkLd(item, visit)); return; }
+    if (!node || typeof node !== 'object') return;
+    visit(node);
+    Object.values(node).forEach((value) => walkLd(value, visit));
+  };
+  const offerHasPrice = (offer) => {
+    if (!offer || typeof offer !== 'object') return false;
+    const spec = offer.priceSpecification;
+    const specPrice = spec && typeof spec === 'object' ? (Array.isArray(spec) ? spec[0] && spec[0].price : spec.price) : undefined;
+    return [offer.price, offer.lowPrice, specPrice].some((value) => value !== undefined && value !== null && value !== '' && Number(value) > 0);
+  };
+  for (const match of ldBlocks) {
+    let parsed;
+    try { parsed = JSON.parse(match[1]); } catch (err) { throw new Error('Invalid JSON-LD in ' + pg.file + ': ' + err.message); }
+    walkLd(parsed, (node) => {
+      const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
+      if (!types.includes('Product')) return;
+      const offers = node.offers == null ? [] : (Array.isArray(node.offers) ? node.offers : [node.offers]);
+      if (!offers.length && node.review == null && node.aggregateRating == null) {
+        throw new Error('Product JSON-LD missing offers/review/aggregateRating: ' + pg.file);
+      }
+      if (offers.some((offer) => !offerHasPrice(offer))) {
+        throw new Error('Product Offer JSON-LD missing price: ' + pg.file);
+      }
+    });
+  }
+  if (pg.path.startsWith('/product/') && !pg.noindex && !/"@type":"(Product|ItemPage)"/.test(html)) {
+    throw new Error('Indexable product page missing Product or ItemPage JSON-LD: ' + pg.file);
+  }
   if (!html.includes('<link rel="icon" href="/favicon.ico"')) throw new Error('Missing favicon.ico link in ' + pg.file);
   if (!html.includes('<link rel="shortcut icon" href="/favicon.ico"')) throw new Error('Missing shortcut icon link in ' + pg.file);
   if (!html.includes('href="/favicon-48x48.png"')) throw new Error('Missing 48x48 favicon link in ' + pg.file);
