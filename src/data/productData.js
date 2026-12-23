@@ -2,8 +2,8 @@
 // defaultProducts.ts) and the prerender script (scripts/generate-route-html.mjs) can
 // import them. They merge with products saved in Supabase (see StoreContext): a
 // saved product with the same id or name replaces the built-in one. Photographed
-// commercial catalog models live in commercialMachines.js, preOwnedCatalog.js and
-// commercialGrinders.js and are always merged in, even when the Supabase products
+// commercial catalog models live in commercialMachines.js, baristaTools.js,
+// preOwnedCatalog.js and commercialGrinders.js and are always merged in, even when the Supabase products
 // table is empty or smaller than the local catalog.
 // Price 0 = quote-based: the site shows "Price on Request" + Get Price, never "Rs. 0".
 // Only facts already confirmed for each machine belong here: no invented warranty,
@@ -11,6 +11,7 @@
 
 import { DEMO_PRODUCTS } from './demoProducts.js';
 import { COMMERCIAL_MACHINES } from './commercialMachines.js';
+import { BARISTA_TOOLS } from './baristaTools.js';
 import { PRE_OWNED_CATALOG } from './preOwnedCatalog.js';
 import { COMMERCIAL_GRINDERS } from './commercialGrinders.js';
 
@@ -286,5 +287,5 @@ export const REAL_PRODUCTS = [
   },
 ];
 
-// Photographed commercial machines, pre-owned catalog and grinders first, then remaining placeholder demo listings (isDemo: true).
-export const DEFAULT_PRODUCTS = [...REAL_PRODUCTS, ...COMMERCIAL_MACHINES, ...PRE_OWNED_CATALOG, ...COMMERCIAL_GRINDERS, ...DEMO_PRODUCTS];
+// Photographed commercial machines, barista tools, pre-owned catalog and grinders first, then remaining placeholder demo listings (isDemo: true).
+export const DEFAULT_PRODUCTS = [...REAL_PRODUCTS, ...COMMERCIAL_MACHINES, ...BARISTA_TOOLS, ...PRE_OWNED_CATALOG, ...COMMERCIAL_GRINDERS, ...DEMO_PRODUCTS];

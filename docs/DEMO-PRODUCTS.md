@@ -2,9 +2,10 @@
 
 The shop has photographed commercial machines in `src/data/commercialMachines.js`
 (76 models with real photos, Price on Request and WhatsApp buttons), photographed
+barista tools and accessories in `src/data/baristaTools.js`, photographed
 Pre-Owned machines in `src/data/productData.js` and `src/data/preOwnedCatalog.js`,
 and photographed commercial grinders in `src/data/commercialGrinders.js`. Remaining
-**demo** listings (Blenders, Accessories, leftover Grinders / Pre-Owned / Machines
+**demo** listings (Blenders, leftover Grinders / Pre-Owned / Machines
 models that do not yet have a catalog photo) live in `src/data/demoProducts.js`
 with a neutral "Photo coming soon" picture.
 

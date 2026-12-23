@@ -15,7 +15,7 @@ const POPULAR_TERMS: Record<string, string[]> = {
   machines: ['2 group espresso machine', '3 group espresso machine', 'La Marzocco', 'super automatic'],
   grinders: ['Mazzer 83mm', 'Fiorenzato F64E', 'on-demand grinder', 'Compak'],
   blenders: ['Vitamix', 'Blendtec', 'bar blender', 'quiet blender'],
-  accessories: ['PUQpress', 'tamper', 'milk pitcher', 'knock box'],
+  accessories: ['PUQpress', 'tamper', 'WDT', 'milk pitcher', 'knock box', 'puck screen'],
   'pre-owned': ['pre-owned espresso machine', 'La Cimbali', 'La Marzocco Strada', '3 group'],
   all: ['2 group espresso machine', 'EK43', 'PUQpress', 'commercial grinder'],
 };
