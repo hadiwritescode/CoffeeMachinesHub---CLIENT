@@ -1,10 +1,11 @@
-// Demo (placeholder) listings, 15 per category (Pre-Owned: 3 real machines in
-// productData.js + 12 demos here). Real commercial models from brands Coffee Machines
-// Hub supplies. Specs are deliberately minimal: only the group count, product type or
-// burr size, which are stated in the manufacturer's own model naming/data. Everything
-// is Price on Request. Each demo has isDemo: true and a neutral "Photo coming soon"
-// placeholder, so it is noindex and out of the sitemap until the listing gets a real
-// photo (see docs/DEMO-PRODUCTS.md).
+// Demo (placeholder) listings for Machines, Grinders, Blenders and Pre-Owned.
+// Photographed barista tools and accessories live in baristaTools.js.
+// Real commercial models from brands Coffee Machines Hub supplies. Specs are
+// deliberately minimal: only the group count, product type or burr size, which
+// are stated in the manufacturer's own model naming/data. Everything is Price
+// on Request. Each demo has isDemo: true and a neutral "Photo coming soon"
+// placeholder, so it is noindex and out of the sitemap until the listing gets a
+// real photo (see docs/DEMO-PRODUCTS.md).
 
 const PRE_OWNED = 'Pre-Owned';
 const slug = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -57,7 +58,6 @@ const make = ({ title, brand, category, kind, groups, burr, tags = [], sub, noun
 const M = (title, brand, groups, kind = 'espresso', extra = {}) => make({ title, brand, category: 'Machines', kind, groups, ...extra });
 const G = (title, brand, burr, extra = {}) => make({ title, brand, category: 'Grinders', kind: 'grinder', burr, ...extra });
 const B = (title, brand) => make({ title, brand, category: 'Blenders', kind: 'blender' });
-const A = (title, brand, noun, sub, extra = {}) => make({ title, brand, category: 'Accessories', kind: null, noun, sub, tags: ['Barista Equipment'], ...extra });
 const P = (title, brand, kind, groups, extra = {}) => make({ title, brand, category: PRE_OWNED, kind, groups, pre: true, sub: kind === 'grinder' ? 'Pre-Owned Grinders' : 'Pre-Owned Commercial Espresso Machines', ...extra });
 
 export const DEMO_PRODUCTS = [
@@ -106,23 +106,6 @@ export const DEMO_PRODUCTS = [
   B('Waring MX1000XTX Xtreme Blender', 'Waring'),
   B('Waring MX1200XTX Xtreme Blender', 'Waring'),
   B('Hamilton Beach HBH650 Tempest Bar Blender', 'Hamilton Beach'),
-
-  // ----- Accessories (15) -----
-  make({ title: 'PUQpress Q2 Automatic Tamper', brand: 'PUQpress', category: 'Accessories', kind: 'tamper', tags: ['Barista Equipment'] }),
-  make({ title: 'PUQpress M2 Automatic Tamper', brand: 'PUQpress', category: 'Accessories', kind: 'tamper', tags: ['Barista Equipment'] }),
-  make({ title: 'PUQpress Q1 Automatic Tamper', brand: 'PUQpress', category: 'Accessories', kind: 'tamper', tags: ['Barista Equipment'] }),
-  A('Barista Tamper', 'Coffee Machines Hub', 'barista tamper', 'Tampers & Dosing'),
-  A('Tamping Mat', 'Coffee Machines Hub', 'tamping mat', 'Barista Tools'),
-  A('Stainless Steel Milk Pitcher', 'Coffee Machines Hub', 'stainless steel milk pitcher', 'Barista Tools'),
-  A('Under-Counter Knock Box', 'Coffee Machines Hub', 'knock box', 'Barista Tools'),
-  A('Bench Knock Box', 'Coffee Machines Hub', 'knock box', 'Barista Tools'),
-  A('Espresso Machine Water Filter Cartridge', 'Coffee Machines Hub', 'water filter cartridge for commercial espresso machines', 'Parts & Spares'),
-  A('Inline Water Filter Housing', 'Coffee Machines Hub', 'inline water filter housing for commercial espresso machines', 'Parts & Spares'),
-  A('Espresso Machine Cleaning Tablets', 'Coffee Machines Hub', 'cleaning tablets for commercial espresso machines', 'Cleaning Supplies'),
-  A('Espresso Machine Descaler', 'Coffee Machines Hub', 'descaling solution for commercial espresso machines', 'Cleaning Supplies'),
-  A('Espresso Distribution Tool', 'Coffee Machines Hub', 'espresso distribution and leveling tool', 'Tampers & Dosing'),
-  A('Digital Barista Scale with Timer', 'Coffee Machines Hub', 'digital barista scale with timer', 'Barista Tools'),
-  A('Backflush Brush and Blind Basket Kit', 'Coffee Machines Hub', 'backflush cleaning kit', 'Cleaning Supplies'),
 
   // ----- Pre-Owned demos (12; the 3 real machines live in productData.js) -----
   P('La Marzocco Linea Classic 2-Group', 'La Marzocco', 'espresso', 2),

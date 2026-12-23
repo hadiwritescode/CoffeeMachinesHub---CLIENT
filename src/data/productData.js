@@ -10,6 +10,7 @@
 
 import { DEMO_PRODUCTS } from './demoProducts.js';
 import { COMMERCIAL_MACHINES } from './commercialMachines.js';
+import { BARISTA_TOOLS } from './baristaTools.js';
 
 export const PRE_OWNED_CATEGORY = 'Pre-Owned';
 export const PRE_OWNED_CONDITION = 'Pre-Owned – fully inspected, serviced, descaled and calibrated by Coffee Machines Hub technicians';
@@ -280,5 +281,5 @@ export const REAL_PRODUCTS = [
   },
 ];
 
-// Photographed commercial machines first, then remaining placeholder demo listings (isDemo: true).
-export const DEFAULT_PRODUCTS = [...REAL_PRODUCTS, ...COMMERCIAL_MACHINES, ...DEMO_PRODUCTS];
+// Photographed commercial machines and barista tools first, then remaining placeholder demo listings (isDemo: true).
+export const DEFAULT_PRODUCTS = [...REAL_PRODUCTS, ...COMMERCIAL_MACHINES, ...BARISTA_TOOLS, ...DEMO_PRODUCTS];

@@ -60,9 +60,9 @@ export const SHOP_CATEGORIES = [
     slug: 'accessories',
     guides: [{ label: 'Barista tools & espresso accessories checklist', path: '/blogs/barista-tools-commercial-espresso-accessories-checklist-pakistan' }, { label: 'Daily cleaning & backflushing', path: '/blogs/espresso-machine-daily-cleaning-backflushing-tutorial' }, { label: 'Water filtration & descaling', path: '/blogs/espresso-machine-water-filtration-descaling-pakistan' }], // buying guides linked under the category intro
     title: 'Barista Equipment & Accessories Pakistan | Coffee Machines Hub',
-    description: 'Barista tools, cleaning supplies, parts and spares for commercial espresso machines in Pakistan, from Coffee Machines Hub in Lahore and Islamabad.',
+    description: 'Barista tools, tampers, pitchers, knock boxes, scales, cleaning supplies and spare parts for commercial espresso machines in Pakistan.',
     h1: 'Barista Equipment & Accessories',
-    intro: 'Barista tools, machine cleaning supplies, parts and spares that keep a commercial espresso machine running well. Send us your machine model on WhatsApp and we will confirm what fits and what it costs.',
+    intro: 'Commercial barista tools for café espresso stations: tampers, WDT tools, dosing funnels, puck screens, milk pitchers, knock boxes, scales, cleaning supplies, parts and spares. Send us your machine model on WhatsApp and we will confirm what fits and what it costs.',
     match: ['accessories', 'accessory', 'barista tools', 'cleaning supplies', 'parts & spares', 'serveware'],
     chips: [
       { label: 'Barista Tools', match: ['barista tools'] },

@@ -1,9 +1,10 @@
 # Demo products
 
 The shop has photographed commercial machines in `src/data/commercialMachines.js`
-(76 models with real photos, Price on Request and WhatsApp buttons) plus the three
+(76 models with real photos, Price on Request and WhatsApp buttons), photographed
+barista tools and accessories in `src/data/baristaTools.js`, plus the three
 real Pre-Owned machines in `src/data/productData.js`. Remaining **demo** listings
-(Grinders, Blenders, Accessories, Pre-Owned, and Machines models that do not yet
+(Grinders, Blenders, Pre-Owned, and Machines models that do not yet
 have a catalog photo) live in `src/data/demoProducts.js` with a neutral
 "Photo coming soon" picture.
 
