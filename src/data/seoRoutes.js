@@ -11,16 +11,16 @@ export const SEO_ROUTES = {
   },
   "shop": {
     "path": "/shop",
-    "title": "Shop Italian Espresso Machines | Coffee Machines Hub",
-    "description": "Shop Italian commercial espresso machines, grinders and barista gear in Pakistan. Lahore & Islamabad showrooms. Free delivery and installation.",
+    "title": "Shop Commercial Coffee Machines Pakistan",
+    "description": "Shop commercial espresso machines, grinders and barista gear in Pakistan. Price on Request. Free delivery in Lahore & Islamabad. WhatsApp for a quote.",
     "h1": "Commercial Coffee Machines & Automatic Grinders in Pakistan",
     "intro": "Shop commercial coffee machines, commercial espresso machines, automatic coffee grinders and barista equipment. Ask for current coffee machine prices on WhatsApp +923104811011."
   },
   "services": {
     "path": "/services",
-    "title": "Coffee Machine Repair & Installation Lahore | Coffee Machines Hub",
-    "description": "Coffee machine repair, descaling, installation and barista training in Lahore and Islamabad. Commercial espresso machine technician and support across Pakistan.",
-    "h1": "Coffee Machine Repair, Installation & Barista Training in Lahore",
+    "title": "Coffee Machine Service Hub | Lahore & Islamabad",
+    "description": "Commercial coffee machine repair, servicing, installation and barista training in Lahore and Islamabad. Book a technician on WhatsApp +92 310 4811011.",
+    "h1": "Commercial Coffee Machine Service, Repair & Training",
     "intro": "Free delivery and installation in Lahore and Islamabad, coffee machine servicing, descaling and repair, café equipment setup and barista training from Coffee Machines Hub."
   },
   "about": {
@@ -35,13 +35,13 @@ export const SEO_ROUTES = {
     "title": "Coffee Machine Buying Guides Pakistan | Coffee Machines Hub",
     "description": "Coffee machine buying guides for Pakistan: commercial espresso machine prices, café equipment, automatic grinders, blenders, descaling and installation.",
     "h1": "Coffee Machine Buying Guides & Café Equipment Advice for Pakistan",
-    "intro": "Practical guides on commercial coffee machine prices, café equipment, automatic coffee grinders, water filtration and maintenance in Pakistan."
+    "intro": "Practical guides on commercial coffee machine prices, café equipment, automatic coffee grinders, water filters and maintenance in Pakistan."
   },
   "contact": {
     "path": "/contact",
-    "title": "Lahore & Islamabad Showrooms | Coffee Machines Hub",
-    "description": "Visit Lahore Model Town or Islamabad Lehtrar Road showrooms. Italian commercial espresso machines, free delivery and installation. WhatsApp us.",
+    "title": "Lahore & Islamabad Showrooms | WhatsApp Us",
+    "description": "Visit Lahore Model Town or Islamabad Lehtrar Road. Open daily 11:00 AM–11:00 PM. WhatsApp +92 310 4811011 for a commercial machine quote.",
     "h1": "Contact Our Coffee Machine Showrooms in Lahore & Islamabad",
-    "intro": "Visit Coffee Machines Hub at our Lahore Branch, 189/F, P Block, Model Town Extension, Lahore, or our Islamabad Branch, Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Open daily 11 AM to 11 PM, or message +923104811011 on WhatsApp."
+    "intro": "Visit Coffee Machines Hub at our Lahore Showroom, 189/F, P Block, Model Town Extension, Lahore, or our Islamabad Showroom, Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Open daily 11 AM to 11 PM, or message +923104811011 on WhatsApp."
   }
 };

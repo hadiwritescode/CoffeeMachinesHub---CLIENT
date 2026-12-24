@@ -96,15 +96,15 @@ const defaultSiteContent: SiteContent = {
   },
   about: { 
     heroTitle: "The Pursuit of \n Excellence", 
-    heroSubtitle: "Commercial coffee machines, automatic coffee grinders and barista equipment, supplied, installed and supported from our branches in Model Town Extension, Lahore and on Lehtrar Road, Islamabad.", 
+    heroSubtitle: "Commercial coffee machines, automatic coffee grinders and barista equipment, supplied, installed and supported from our showrooms in Model Town Extension, Lahore and on Lehtrar Road, Islamabad.", 
     heroImage: "/images/about-showroom.jpg", 
     storyTitle: "Your Coffee Machine Specialist in Lahore", 
     storyText: "Coffee Machines Hub is a Lahore-based coffee machine specialist supplying commercial coffee machines, commercial espresso machines, automatic coffee grinders and barista equipment to cafés, restaurants, hotels and offices across Pakistan.", 
     values: [{ title: "Quality", text: "We never compromise on the quality of our machines and equipment." }] 
   },
   contact: { 
-    address: "Lahore Branch: 189/F, P Block, Model Town Extension, Lahore | Islamabad Branch: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad", 
-    email: "info@coffeemachineshub.com", 
+    address: "Lahore Showroom: 189/F, P Block, Model Town Extension, Lahore | Islamabad Showroom: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad", 
+    email: "coffeemachineshub@gmail.com", 
     phone: "+923104811011", 
     faqs: FAQS 
   },
@@ -166,7 +166,7 @@ const HERO_IMAGE_FALLBACKS: Record<string, string> = {
 };
 
 // Saved CMS content (Admin > Content) may still hold the old Lahore showroom
-// address. Replace any such string with the current Lahore & Islamabad branches.
+// address. Replace any such string with the current Lahore & Islamabad showrooms.
 const OLD_ADDRESS_COPY = /(city\s*star|g-22|link\s*(rd|road))/i;
 
 const replaceOldAddress = (value: any, fallback: any): any => {

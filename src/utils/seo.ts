@@ -21,15 +21,15 @@ export const BUSINESS = {
   addressCountry: 'PK',
   branches: [
     {
-      id: 'lahore-branch',
-      name: 'Coffee Machines Hub - Lahore Branch',
+      id: 'lahore-showroom',
+      name: 'Coffee Machines Hub - Lahore Showroom',
       streetAddress: '189/F, P Block, Model Town Extension',
       addressLocality: 'Lahore',
       addressRegion: 'Punjab',
     },
     {
-      id: 'islamabad-branch',
-      name: 'Coffee Machines Hub - Islamabad Branch',
+      id: 'islamabad-showroom',
+      name: 'Coffee Machines Hub - Islamabad Showroom',
       streetAddress: 'Street 2, Al Jannat Garden, Lehtrar Road',
       addressLocality: 'Islamabad',
       addressRegion: 'Islamabad Capital Territory',

@@ -1078,7 +1078,67 @@
       "destination": "/product/on-demand-grinder-chrome-front-round-keypad.html"
     },
     {
-      "source": "/((?!assets/|images/|.*\\.(?:js|mjs|css|map|png|jpg|jpeg|gif|webp|avif|svg|ico|webmanifest|xml|txt|json|woff|woff2|ttf|otf|eot|mp4|webm|pdf)$).*)",
+      "source": "/espresso-machine-repair-islamabad",
+      "destination": "/espresso-machine-repair-islamabad.html"
+    },
+    {
+      "source": "/commercial-coffee-machines-karachi",
+      "destination": "/commercial-coffee-machines-karachi.html"
+    },
+    {
+      "source": "/cafe-roi-calculator",
+      "destination": "/cafe-roi-calculator.html"
+    },
+    {
+      "source": "/book-showroom-demo",
+      "destination": "/book-showroom-demo.html"
+    },
+    {
+      "source": "/cafe-setup-matcher",
+      "destination": "/cafe-setup-matcher.html"
+    },
+    {
+      "source": "/coffee-machine-service-booking",
+      "destination": "/coffee-machine-service-booking.html"
+    },
+    {
+      "source": "/warranty",
+      "destination": "/warranty.html"
+    },
+    {
+      "source": "/cafe-setup-packages",
+      "destination": "/cafe-setup-packages.html"
+    },
+    {
+      "source": "/404",
+      "destination": "/404.html"
+    },
+    {
+      "source": "/cart",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/login",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/profile",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/product/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blogs/:path*",
       "destination": "/index.html"
     }
   ],

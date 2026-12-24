@@ -28,10 +28,10 @@ const LandingPage: React.FC = () => {
       faqLd(page.faqs),
       ...(page.address ? [{
         '@context': 'https://schema.org',
-        '@type': page.id === 'repair-lahore' ? 'Service' : 'Store',
+        '@type': page.id === 'repair-lahore' || page.id === 'repair-islamabad' ? 'Service' : 'Store',
         name: page.h1,
         url: 'https://www.coffeemachineshub.com' + page.path,
-        areaServed: page.id === 'islamabad' ? 'Islamabad' : 'Lahore',
+        areaServed: page.id === 'islamabad' || page.id === 'repair-islamabad' ? ['Islamabad', 'Rawalpindi'] : page.id === 'karachi' ? 'Karachi' : 'Lahore',
         provider: { '@type': 'Store', name: 'Coffee Machines Hub' },
         address: page.address,
         telephone: '+923104811011',

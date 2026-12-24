@@ -34,6 +34,14 @@ const Footer: React.FC = () => {
     { label: 'Islamabad showroom', href: '/commercial-coffee-machines-islamabad' },
     { label: 'Commercial grinders', href: '/commercial-coffee-grinders-pakistan' },
     { label: 'Lahore repair', href: '/espresso-machine-repair-lahore' },
+    { label: 'Islamabad repair', href: '/espresso-machine-repair-islamabad' },
+    { label: 'Karachi machines', href: '/commercial-coffee-machines-karachi' },
+    { label: 'Café ROI calculator', href: '/cafe-roi-calculator' },
+    { label: 'Café setup matcher', href: '/cafe-setup-matcher' },
+    { label: 'Café setup packages', href: '/cafe-setup-packages' },
+    { label: 'Book a showroom demo', href: '/book-showroom-demo' },
+    { label: 'Service booking', href: '/coffee-machine-service-booking' },
+    { label: 'Warranty', href: '/warranty' },
     { label: 'La Marzocco', href: '/brands/la-marzocco' },
     { label: 'Nuova Simonelli', href: '/brands/nuova-simonelli' },
     { label: 'Rancilio', href: '/brands/rancilio' },
@@ -63,12 +71,14 @@ const Footer: React.FC = () => {
                    {description}
                 </p>
                 <address className="not-italic text-nomad-paper/60 text-xs leading-relaxed mt-4 max-w-xs">
-                   <strong className="text-nomad-paper/80">{plainShowrooms ? 'Coffee Machines Hub:' : 'Lahore Branch:'}</strong> 189/F, P Block, Model Town Extension, Lahore<br />
-                   <strong className="text-nomad-paper/80">{plainShowrooms ? 'Coffee Machines Hub:' : 'Islamabad Branch:'}</strong> Street 2, Al Jannat Garden, Lehtrar Road, Islamabad<br />
-                   Open daily 11 AM – 11 PM
+                   <strong className="text-nomad-paper/80">{plainShowrooms ? 'Coffee Machines Hub:' : 'Lahore Showroom:'}</strong> 189/F, P Block, Model Town Extension, Lahore<br />
+                   <strong className="text-nomad-paper/80">{plainShowrooms ? 'Coffee Machines Hub:' : 'Islamabad Showroom:'}</strong> Street 2, Al Jannat Garden, Lehtrar Road, Islamabad<br />
+                   Open daily 11 AM – 11 PM<br />
+                   Phone / WhatsApp: +92 310 4811011<br />
+                   Email: <a href="mailto:coffeemachineshub@gmail.com" className="text-nomad-gold hover:text-white">coffeemachineshub@gmail.com</a>
                    <span className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
                      {BRANCH_MAPS.map(b => (
-                       <a key={b.name} href={b.mapUrl} target="_blank" rel="noopener noreferrer" className="text-nomad-gold hover:text-white transition-colors underline underline-offset-2">{b.name.replace(' Branch','')} map</a>
+                       <a key={b.name} href={b.mapUrl} target="_blank" rel="noopener noreferrer" className="text-nomad-gold hover:text-white transition-colors underline underline-offset-2">{b.name.replace(' Showroom','')} map</a>
                      ))}
                    </span>
                 </address>

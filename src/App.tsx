@@ -18,6 +18,12 @@ const Blogs = React.lazy(() => import('./pages/Blogs'));
 const BlogPost = React.lazy(() => import('./pages/BlogPost'));
 const Contact = React.lazy(() => import('./pages/Contact'));
 const LandingPage = React.lazy(() => import('./pages/LandingPage'));
+const CafeRoiCalculator = React.lazy(() => import('./pages/CafeRoiCalculator'));
+const BookShowroomDemo = React.lazy(() => import('./pages/BookShowroomDemo'));
+const CafeSetupMatcher = React.lazy(() => import('./pages/CafeSetupMatcher'));
+const CoffeeMachineServiceBooking = React.lazy(() => import('./pages/CoffeeMachineServiceBooking'));
+const Warranty = React.lazy(() => import('./pages/Warranty'));
+const CafeSetupPackages = React.lazy(() => import('./pages/CafeSetupPackages'));
 const Cart = React.lazy(() => import('./pages/Cart'));
 const Login = React.lazy(() => import('./pages/Login'));
 const Profile = React.lazy(() => import('./pages/Profile'));
@@ -184,6 +190,14 @@ const AppContent = () => {
                   <Route path="/commercial-coffee-machines-islamabad" element={<LandingPage />} />
                   <Route path="/commercial-coffee-grinders-pakistan" element={<LandingPage />} />
                   <Route path="/espresso-machine-repair-lahore" element={<LandingPage />} />
+                  <Route path="/espresso-machine-repair-islamabad" element={<LandingPage />} />
+                  <Route path="/commercial-coffee-machines-karachi" element={<LandingPage />} />
+                  <Route path="/cafe-roi-calculator" element={<CafeRoiCalculator />} />
+                  <Route path="/book-showroom-demo" element={<BookShowroomDemo />} />
+                  <Route path="/cafe-setup-matcher" element={<CafeSetupMatcher />} />
+                  <Route path="/coffee-machine-service-booking" element={<CoffeeMachineServiceBooking />} />
+                  <Route path="/warranty" element={<Warranty />} />
+                  <Route path="/cafe-setup-packages" element={<CafeSetupPackages />} />
                   <Route path="/brands/:slug" element={<LandingPage />} />
                   <Route path="/cart" element={<Cart />} />
                   <Route path="/login" element={<Login />} />

@@ -13,7 +13,7 @@ export const NAVIGATION_LINKS: NavLink[] = [
     href: '/shop'
   },
   { label: 'SERVICES', href: '/services' },
-  { label: 'BOOK A CONSULTATION', href: '/#book-consultation' },
+  { label: 'BOOK A DEMO', href: '/book-showroom-demo' },
   { label: 'ABOUT', href: '/about' },
   { label: 'BLOGS', href: '/blogs' },
   { label: 'CONTACT', href: '/contact' },
@@ -72,6 +72,6 @@ export const FAQS: FAQItem[] = [
   },
   {
     question: 'Where is Coffee Machines Hub located?',
-    answer: 'We have two branches. Lahore Branch: 189/F, P Block, Model Town Extension, Lahore. Islamabad Branch: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Both are open daily from 11 AM to 11 PM.'
+    answer: 'We have two showrooms. Lahore Showroom: 189/F, P Block, Model Town Extension, Lahore. Islamabad Showroom: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Both are open daily from 11 AM to 11 PM.'
   }
 ];

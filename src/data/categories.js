@@ -14,8 +14,8 @@ export const SHOP_CATEGORIES = [
     name: 'Machines',
     slug: 'commercial-coffee-machines', // primary URL (was /category/machines, now a 301)
     guides: [{ label: '2026 Pakistan price guide', path: '/commercial-coffee-machine-prices-pakistan' }, { label: 'La Marzocco', path: '/brands/la-marzocco' }, { label: 'Nuova Simonelli', path: '/brands/nuova-simonelli' }, { label: 'Rancilio', path: '/brands/rancilio' }, { label: 'Lahore showroom', path: '/commercial-coffee-machines-lahore' }, { label: 'Islamabad showroom', path: '/commercial-coffee-machines-islamabad' }, { label: '1-group vs 2-group vs 3-group machines', path: '/blogs/1-group-vs-2-group-vs-3-group-espresso-machine' }], // buying guides linked under the category intro
-    title: 'Commercial Italian Espresso Machines | Coffee Machines Hub',
-    description: 'Italian commercial espresso machines in Pakistan for cafés and hotels. Lahore & Islamabad showrooms. Free delivery and installation. Ask for a quote.',
+    title: 'Commercial Coffee Machine Prices Pakistan',
+    description: 'Compare commercial coffee machine prices in Pakistan: La Marzocco, Nuova Simonelli, Rancilio and more. Price on Request. Free install in Lahore & Islamabad.',
     h1: 'Commercial Espresso Machines',
     intro: 'Commercial coffee machines and espresso machines for cafés, restaurants, hotels and offices, from brands such as La Marzocco, Victoria Arduino, Nuova Simonelli, Faema, La San Marco, Slayer, Conti, CAYE, Tempesta, FETCO and Bunn. Every machine is quoted on request, with Free Delivery & Installation in Lahore and Islamabad.',
     match: ['machines', 'espresso machine', 'commercial espresso machines', 'commercial coffee machine', 'coffee machine', 'multi group machines'],
@@ -58,7 +58,7 @@ export const SHOP_CATEGORIES = [
   {
     name: 'Accessories',
     slug: 'accessories',
-    guides: [{ label: 'Barista tools & espresso accessories checklist', path: '/blogs/barista-tools-commercial-espresso-accessories-checklist-pakistan' }, { label: 'Daily cleaning & backflushing', path: '/blogs/espresso-machine-daily-cleaning-backflushing-tutorial' }, { label: 'Water filtration & descaling', path: '/blogs/espresso-machine-water-filtration-descaling-pakistan' }], // buying guides linked under the category intro
+    guides: [{ label: 'Barista tools & espresso accessories checklist', path: '/blogs/barista-tools-commercial-espresso-accessories-checklist-pakistan' }, { label: 'Daily cleaning & backflushing', path: '/blogs/espresso-machine-daily-cleaning-backflushing-tutorial' }, { label: 'Water filters & descaling', path: '/blogs/espresso-machine-water-filtration-descaling-pakistan' }], // buying guides linked under the category intro
     title: 'Barista Equipment & Accessories Pakistan | Coffee Machines Hub',
     description: 'Barista tools, tampers, pitchers, knock boxes, scales, cleaning supplies and spare parts for commercial espresso machines in Pakistan.',
     h1: 'Barista Equipment & Accessories',

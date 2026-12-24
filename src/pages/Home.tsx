@@ -354,7 +354,7 @@ const Home: React.FC = () => {
                   ))}
                 </ul>
                 <p className="mt-8 text-gray-600">
-                  Need a coffee machine repair, installation or barista training in Lahore? See our <Link to="/services" className="text-nomad-gold underline">services</Link>, <Link to="/espresso-machine-repair-lahore" className="text-nomad-gold underline">Lahore espresso machine repair</Link>, <Link to="/commercial-coffee-machines-lahore" className="text-nomad-gold underline">Lahore showroom</Link> or <Link to="/commercial-coffee-machines-islamabad" className="text-nomad-gold underline">Islamabad showroom</Link>, or message us on <a href={contactWhatsApp} target="_blank" rel="noreferrer" className="text-nomad-gold underline">WhatsApp +923104811011</a>.
+                  Need a coffee machine repair, installation or barista training? See our <Link to="/services" className="text-nomad-gold underline">services</Link>, <Link to="/espresso-machine-repair-lahore" className="text-nomad-gold underline">Lahore repair</Link>, <Link to="/espresso-machine-repair-islamabad" className="text-nomad-gold underline">Islamabad repair</Link>, <Link to="/cafe-setup-matcher" className="text-nomad-gold underline">café setup matcher</Link>, <Link to="/cafe-roi-calculator" className="text-nomad-gold underline">ROI calculator</Link> or <Link to="/book-showroom-demo" className="text-nomad-gold underline">book a showroom demo</Link>, or message us on <a href={contactWhatsApp} target="_blank" rel="noreferrer" className="text-nomad-gold underline">WhatsApp +923104811011</a>.
                 </p>
               </div>
             </div>

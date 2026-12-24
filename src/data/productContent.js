@@ -10,8 +10,8 @@ export const WHATSAPP_NUMBER = '923104811011';
 export const EMAIL = 'coffeemachineshub@gmail.com';
 export const OFFER_TEXT = 'Free Delivery & Installation in Lahore and Islamabad';
 export const BRANCHES = [
-  { name: 'Lahore Branch', address: '189/F, P Block, Model Town Extension, Lahore' },
-  { name: 'Islamabad Branch', address: 'Street 2, Al Jannat Garden, Lehtrar Road, Islamabad' },
+  { name: 'Lahore Showroom', address: '189/F, P Block, Model Town Extension, Lahore' },
+  { name: 'Islamabad Showroom', address: 'Street 2, Al Jannat Garden, Lehtrar Road, Islamabad' },
 ];
 export const HOURS_TEXT = 'Open daily 11:00 AM – 11:00 PM';
 
@@ -102,7 +102,7 @@ export const productIncluded = (p) => {
   if (p.included && p.included.length) return p.included;
   const list = [
     OFFER_TEXT + ' (nationwide delivery and technician dispatch available across Pakistan)',
-    'Pre-installation electrical, plumbing and water filtration consultation',
+    'Pre-installation electrical, plumbing and water filters consultation',
     'On-site pressure and temperature calibration plus barista handover',
   ];
   if (isPreOwnedProduct(p)) {
@@ -148,7 +148,7 @@ export const productFaq = (p) => {
   }
   faqs.push({
     question: 'Can I see the ' + p.title + ' before buying?',
-    answer: 'Yes. Message us on WhatsApp to arrange a viewing or demo at our Lahore Branch (189/F, P Block, Model Town Extension) or Islamabad Branch (Street 2, Al Jannat Garden, Lehtrar Road). We are open daily 11:00 AM to 11:00 PM.',
+    answer: 'Yes. Message us on WhatsApp to arrange a viewing or demo at our Lahore Showroom (189/F, P Block, Model Town Extension) or Islamabad Showroom (Street 2, Al Jannat Garden, Lehtrar Road). We are open daily 11:00 AM to 11:00 PM.',
   });
   return faqs;
 };
