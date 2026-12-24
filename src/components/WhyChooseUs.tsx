@@ -60,7 +60,7 @@ const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const WhyChooseUs: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
   const [values, setValues] = useState(() => STATS.map((s) => s.target));
@@ -77,7 +77,7 @@ const WhyChooseUs: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    const node = sectionRef.current;
+    const node = gridRef.current;
     if (!node || reduceMotion) return;
 
     const observer = new IntersectionObserver(
@@ -87,7 +87,7 @@ const WhyChooseUs: React.FC = () => {
           observer.disconnect();
         }
       },
-      { threshold: 0.28, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.35, rootMargin: '0px 0px -8% 0px' }
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -113,7 +113,6 @@ const WhyChooseUs: React.FC = () => {
 
   return (
     <section
-      ref={sectionRef}
       id="why-choose-us"
       className="bg-nomad-paper rounded-t-[3rem] md:rounded-t-[5rem] pt-20 pb-16 md:pt-28 md:pb-24 shadow-[0_-20px_40px_rgba(0,0,0,0.08)] relative z-30 -mt-16"
       aria-labelledby="why-choose-us-heading"
@@ -132,7 +131,7 @@ const WhyChooseUs: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {STATS.map((stat, idx) => {
             const Icon = stat.Icon;
             return (
