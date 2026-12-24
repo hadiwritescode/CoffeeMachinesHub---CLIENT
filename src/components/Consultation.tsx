@@ -42,7 +42,7 @@ const Consultation: React.FC = () => {
       'Name: ' + name.trim(),
     ];
     if (business.trim()) lines.push('Business: ' + business.trim());
-    lines.push('City / branch: ' + city);
+    lines.push('City / showroom: ' + city);
     lines.push('Preferred day: ' + (date || 'Flexible'));
     lines.push('Preferred time: ' + slot);
     lines.push('Mode: ' + mode);
@@ -96,7 +96,7 @@ const Consultation: React.FC = () => {
           </div>
 
           <fieldset className="mb-6">
-            <legend className={label}>City or branch</legend>
+            <legend className={label}>City or showroom</legend>
             <div className="flex flex-wrap gap-2">
               {CITIES.map((c) => (
                 <button key={c} type="button" aria-pressed={city === c} onClick={() => setCity(c)} className={chip(city === c)}>{c}</button>

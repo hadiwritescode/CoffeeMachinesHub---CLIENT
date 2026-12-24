@@ -55,7 +55,7 @@ const About: React.FC = () => {
           {[
             { v: '5 Years', l: 'Leading supplier of Italian commercial coffee machines in Lahore' },
             { v: '300+', l: 'Cafés & restaurants supplied with equipment' },
-            { v: '2 Branches', l: 'Lahore & Islamabad' },
+            { v: '2 Showrooms', l: 'Lahore & Islamabad' },
             { v: 'Free', l: 'Delivery & installation in Lahore and Islamabad' },
           ].map((s) => (
             <div key={s.v} className="bg-nomad-black text-nomad-paper rounded-2xl md:rounded-3xl p-5 md:p-8 text-center border border-nomad-gold/20">
@@ -76,7 +76,7 @@ const About: React.FC = () => {
           <h2 className="text-3xl md:text-5xl font-serif font-bold mb-6 text-nomad-black leading-tight">Five years supplying Italian commercial coffee machines</h2>
           <div className="text-gray-600 leading-relaxed space-y-4 text-base md:text-lg">
             <p>Coffee Machines Hub is a Lahore-based supplier of commercial coffee equipment. For five years, we have been a leading supplier of Italian commercial coffee machines in Lahore.</p>
-            <p>We have successfully delivered equipment to 300+ cafés and restaurants. Today we serve customers from two branches, in Model Town Extension, Lahore and on Lehtrar Road, Islamabad, with technical support and servicing across Pakistan.</p>
+            <p>We have successfully delivered equipment to 300+ cafés and restaurants. Today we serve customers from two showrooms, in Model Town Extension, Lahore and on Lehtrar Road, Islamabad, with technical support and servicing across Pakistan.</p>
           </div>
         </section>
 
@@ -148,7 +148,7 @@ const About: React.FC = () => {
         <section className="mb-16 md:mb-24">
           <div className="text-center mb-10">
             <span className="text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase mb-3 block">Visit Us</span>
-            <h2 className="text-3xl md:text-5xl font-serif font-bold text-nomad-black">Our branches</h2>
+            <h2 className="text-3xl md:text-5xl font-serif font-bold text-nomad-black">Our showrooms</h2>
             <p className="text-gray-500 mt-3 text-sm">Open daily 11:00 AM – 11:00 PM</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">

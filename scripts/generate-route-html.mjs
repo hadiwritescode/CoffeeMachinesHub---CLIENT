@@ -22,6 +22,10 @@ import {
 } from '../src/data/productContent.js';
 import { BRANCH_MAPS } from '../src/data/branchMaps.js';
 import { LANDING_PAGES } from '../src/data/landingPages.js';
+import {
+  PHASE1_PAGES, ROI_FAQS, DEMO_FAQS, MATCHER_FAQS, BOOKING_FAQS, WARRANTY_FAQS, PACKAGE_FAQS,
+  CAFE_PACKAGES, MATCHER_OVERVIEW, APPROVED_TERMS, findProduct,
+} from '../src/data/phase1Pages.js';
 import { parseBlocks, parseInline, tableOfContents, howToSteps, readTime, countWords, slugify } from '../src/data/blogMarkup.js';
 
 const SITE = 'https://www.coffeemachineshub.com';
@@ -41,9 +45,9 @@ const abs = (p) => (/^https?:/i.test(p) ? p : SITE + p);
 
 const NAV = '<nav aria-label="Main"><a href="/shop">Shop coffee machines</a> · ' +
   SHOP_CATEGORIES.map((c) => '<a href="/category/' + c.slug + '">' + escText(c.name) + '</a>').join(' · ') +
-  ' · <a href="/commercial-coffee-machine-prices-pakistan">2026 price guide</a> · <a href="/brands/la-marzocco">La Marzocco</a> · <a href="/brands/nuova-simonelli">Nuova Simonelli</a> · <a href="/brands/rancilio">Rancilio</a> · <a href="/commercial-coffee-machines-lahore">Lahore</a> · <a href="/commercial-coffee-machines-islamabad">Islamabad</a> · <a href="/commercial-coffee-grinders-pakistan">Commercial grinders</a> · <a href="/espresso-machine-repair-lahore">Lahore repair</a>' +
-  ' · <a href="/services">Services</a> · <a href="/about">About</a> · <a href="/blogs">Blog</a> · <a href="/contact">Contact</a></nav>';
-const ADDRESS = '<p>Lahore Branch: 189/F, P Block, Model Town Extension, Lahore (<a href="' + esc(BRANCH_MAPS[0].mapUrl) + '" target="_blank" rel="noopener noreferrer">map</a>) · Islamabad Branch: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad (<a href="' + esc(BRANCH_MAPS[1].mapUrl) + '" target="_blank" rel="noopener noreferrer">map</a>) · Open daily 11:00 AM – 11:00 PM · WhatsApp +923104811011 · Free Delivery &amp; Installation in Lahore and Islamabad</p>';
+  ' · <a href="/commercial-coffee-machine-prices-pakistan">2026 price guide</a> · <a href="/brands/la-marzocco">La Marzocco</a> · <a href="/brands/nuova-simonelli">Nuova Simonelli</a> · <a href="/brands/rancilio">Rancilio</a> · <a href="/commercial-coffee-machines-lahore">Lahore</a> · <a href="/commercial-coffee-machines-islamabad">Islamabad</a> · <a href="/commercial-coffee-machines-karachi">Karachi</a> · <a href="/commercial-coffee-grinders-pakistan">Commercial grinders</a> · <a href="/espresso-machine-repair-lahore">Lahore repair</a> · <a href="/espresso-machine-repair-islamabad">Islamabad repair</a>' +
+  ' · <a href="/services">Services</a> · <a href="/about">About</a> · <a href="/blogs">Blog</a> · <a href="/contact">Contact</a> · <a href="/cafe-roi-calculator">ROI calculator</a> · <a href="/cafe-setup-matcher">Setup matcher</a> · <a href="/cafe-setup-packages">Café packages</a> · <a href="/book-showroom-demo">Book a demo</a> · <a href="/coffee-machine-service-booking">Service booking</a> · <a href="/warranty">Warranty</a></nav>';
+const ADDRESS = '<p>Lahore Showroom: 189/F, P Block, Model Town Extension, Lahore (<a href="' + esc(BRANCH_MAPS[0].mapUrl) + '" target="_blank" rel="noopener noreferrer">map</a>) · Islamabad Showroom: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad (<a href="' + esc(BRANCH_MAPS[1].mapUrl) + '" target="_blank" rel="noopener noreferrer">map</a>) · Open daily 11:00 AM – 11:00 PM · WhatsApp +92 310 4811011 · <a href="mailto:coffeemachineshub@gmail.com">coffeemachineshub@gmail.com</a> · Free Delivery &amp; Installation in Lahore and Islamabad</p>';
 const APPIA_ADDRESS = '<p>Coffee Machines Hub: 189/F, P Block, Model Town Extension, Lahore (<a href="' + esc(BRANCH_MAPS[0].mapUrl) + '" target="_blank" rel="noopener noreferrer">map</a>) · Coffee Machines Hub: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad (<a href="' + esc(BRANCH_MAPS[1].mapUrl) + '" target="_blank" rel="noopener noreferrer">map</a>) · Open daily 11:00 AM – 11:00 PM · WhatsApp +923104811011 · <a href="mailto:coffeemachineshub@gmail.com">coffeemachineshub@gmail.com</a> · Nationwide delivery all over Pakistan · Free Delivery &amp; Installation in Lahore and Islamabad</p>';
 
 // Replace a whole tag (the old version used "$1…$2" with a function replacer, which
@@ -168,9 +172,9 @@ for (const [key, r] of Object.entries(SEO_ROUTES)) {
   let body = '<p>' + escText(r.intro) + '</p>';
   if (key === 'blogs') body += '<ul>' + DEFAULT_BLOG_POSTS.map((p) => '<li><a href="/blogs/' + p.id + '">' + escText(p.title) + '</a> – ' + escText(p.excerpt) + '</li>').join('') + '</ul>';
   if (key === 'shop') body += '<h2>Shop by category</h2><ul>' + SHOP_CATEGORIES.map((c) => '<li><a href="/category/' + c.slug + '">' + escText(c.name) + '</a> – ' + escText(c.h1) + '</li>').join('') + '</ul><h2>Buying guides</h2><ul><li><a href="/commercial-coffee-machine-prices-pakistan">Commercial coffee machine prices in Pakistan 2026</a></li><li><a href="/brands/la-marzocco">La Marzocco</a></li><li><a href="/brands/nuova-simonelli">Nuova Simonelli</a></li><li><a href="/brands/rancilio">Rancilio</a></li><li><a href="/commercial-coffee-machines-lahore">Commercial coffee machines in Lahore</a></li><li><a href="/commercial-coffee-machines-islamabad">Commercial coffee machines in Islamabad</a></li><li><a href="/commercial-coffee-grinders-pakistan">Commercial coffee grinders in Pakistan</a></li></ul><h2>Featured machines</h2>' + productLinks(PRODUCTS.filter((p) => !isDemoProduct(p)));
-  if (key === 'services') body += '<p>Lahore espresso machine repair and servicing: <a href="/espresso-machine-repair-lahore">repair and servicing in Lahore</a>.</p>';
-  if (key === 'contact') body += '<p>City pages: <a href="/commercial-coffee-machines-lahore">Lahore showroom</a> · <a href="/commercial-coffee-machines-islamabad">Islamabad showroom</a>.</p>';
-  if (key === 'about') body += '<h2>What we do</h2><p>We supply, install, train and calibrate, and service commercial coffee equipment. Free Delivery &amp; Installation in Lahore and Islamabad, with technical support and servicing across Pakistan.</p><h2>Who we serve</h2><p>Cafés, restaurants, hotels and offices.</p><h2>Brands we supply</h2><p><a href="/brands/la-marzocco">La Marzocco</a>, <a href="/brands/nuova-simonelli">Nuova Simonelli</a>, Victoria Arduino, Faema, Sanremo, <a href="/brands/rancilio">Rancilio</a>, Mahlkönig, Fiorenzato and PUQpress.</p><h2>Our branches</h2><p>Lahore Branch: 189/F, P Block, Model Town Extension, Lahore. Islamabad Branch: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Open daily 11:00 AM – 11:00 PM. WhatsApp +923104811011.</p><p><a href="/shop">Shop equipment</a> · <a href="/commercial-coffee-machine-prices-pakistan">2026 price guide</a></p>';
+  if (key === 'services') body += '<p>Repair desks: <a href="/espresso-machine-repair-lahore">Lahore repair</a> · <a href="/espresso-machine-repair-islamabad">Islamabad repair</a> · <a href="/coffee-machine-service-booking">service booking</a> · <a href="/warranty">warranty</a>.</p>';
+  if (key === 'contact') body += '<p>City pages: <a href="/commercial-coffee-machines-lahore">Lahore showroom</a> · <a href="/commercial-coffee-machines-islamabad">Islamabad showroom</a> · <a href="/commercial-coffee-machines-karachi">Karachi delivery</a> · <a href="/book-showroom-demo">book a showroom demo</a>.</p>';
+  if (key === 'about') body += '<h2>What we do</h2><p>We supply, install, train and calibrate, and service commercial coffee equipment. Free Delivery &amp; Installation in Lahore and Islamabad, with technical support and servicing across Pakistan.</p><h2>Who we serve</h2><p>Cafés, restaurants, hotels and offices.</p><h2>Brands we supply</h2><p><a href="/brands/la-marzocco">La Marzocco</a>, <a href="/brands/nuova-simonelli">Nuova Simonelli</a>, Victoria Arduino, Faema, Sanremo, <a href="/brands/rancilio">Rancilio</a>, Mahlkönig, Fiorenzato and PUQpress.</p><h2>Our showrooms</h2><p>Lahore Showroom: 189/F, P Block, Model Town Extension, Lahore. Islamabad Showroom: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Open daily 11:00 AM – 11:00 PM. WhatsApp +92 310 4811011. Email coffeemachineshub@gmail.com.</p><p><a href="/shop">Shop equipment</a> · <a href="/commercial-coffee-machine-prices-pakistan">2026 price guide</a></p>';
   const [changefreq, priority] = ROUTE_META[key] || ['monthly', '0.6'];
   build({ path: r.path, title: r.title, description: r.description, h1: r.h1, bodyHtml: body, crumbs: [{ name: 'Home', path: '/' }, { name: r.h1.length > 40 ? key[0].toUpperCase() + key.slice(1) : r.h1, path: r.path }], file: r.path.slice(1) + '.html', changefreq, priority });
 }
@@ -225,7 +229,16 @@ for (const page of LANDING_PAGES) {
   body += '<p><a href="' + esc(quote) + '" rel="noopener noreferrer">' + escText(page.ctaLabel || 'Ask for a quote on WhatsApp') + '</a></p>';
   build({
     path: page.path, title: page.title, description: page.description, h1: page.h1, bodyHtml: body, image: page.image,
-    jsonLd: [faqJsonLd(page.faqs)],
+    jsonLd: [
+      faqJsonLd(page.faqs),
+      ...((page.id === 'repair-lahore' || page.id === 'repair-islamabad') ? [{
+        '@context': 'https://schema.org', '@type': 'Service', name: page.h1,
+        serviceType: 'Commercial espresso machine repair and servicing',
+        provider: { '@type': 'Store', name: 'Coffee Machines Hub' },
+        areaServed: page.id === 'repair-islamabad' ? ['Islamabad', 'Rawalpindi'] : 'Lahore',
+        telephone: '+923104811011',
+      }] : []),
+    ],
     crumbs: [{ name: 'Home', path: '/' }, { name: page.h1, path: page.path }],
     file: page.file, changefreq: 'weekly', priority: '0.8',
   });
@@ -280,10 +293,37 @@ for (const p of PRODUCTS) {
   if (p.id === 'nuova-simonelli-appia-life') {
     const file = resolve(dist, 'product/nuova-simonelli-appia-life.html');
     let html = readFileSync(file, 'utf8');
-    html = html.replace(/Lahore Branch/g, 'Coffee Machines Hub Lahore').replace(/Islamabad Branch/g, 'Coffee Machines Hub Islamabad');
+    html = html.replace(/Lahore Showroom/g, 'Coffee Machines Hub Lahore').replace(/Islamabad Showroom/g, 'Coffee Machines Hub Islamabad');
     if (/water filtration/i.test(html)) throw new Error('Appia Life page must not mention water filtration');
     writeFileSync(file, html);
   }
+}
+
+
+// ---------- Phase 1 tools, booking, warranty and packages ----------
+const faqHtml = (faqs) => '<h2>Questions</h2>' + faqs.map((f) => '<h3>' + escText(f.question) + '</h3><p>' + escText(f.answer) + '</p>').join('');
+const phaseBodies = {
+  roi: () => '<p>' + escText(PHASE1_PAGES.roi.intro) + '</p><h2>Editable PKR inputs</h2><ul><li>Expected daily cups</li><li>Average cup price in PKR</li><li>Ingredient and milk cost per cup</li><li>Estimated equipment budget or tier</li></ul><h2>Outputs</h2><p>The calculator estimates monthly revenue, gross profit and payback period in months. Figures are planning estimates for coffee shop setup cost in Pakistan and commercial espresso machine ROI, not a Coffee Machines Hub promise.</p><p><a href="/book-showroom-demo">Book a showroom demo</a> · <a href="https://wa.me/923104811011">WhatsApp a tailored quote</a></p>' + faqHtml(ROI_FAQS),
+  demo: () => '<p>' + escText(PHASE1_PAGES.demo.intro) + '</p><h2>Showrooms</h2><p>Lahore Showroom: 189/F, P Block, Model Town Extension, Lahore. Islamabad Showroom: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Open daily 11:00 AM – 11:00 PM.</p><p>The form collects showroom choice, preferred day and time, café type and equipment of interest, then opens WhatsApp +92 310 4811011.</p>' + faqHtml(DEMO_FAQS),
+  matcher: () => '<p>' + escText(PHASE1_PAGES.matcher.intro) + '</p><h2>How recommendations work</h2>' + MATCHER_OVERVIEW.map((x) => '<h3>' + escText(x.title) + '</h3><p>' + escText(x.text) + '</p>').join('') + '<p>Matched listings show Available at Lahore &amp; Islamabad Showrooms and Price on Request. Pre-owned machines are labelled Pre-Owned.</p>' + faqHtml(MATCHER_FAQS),
+  booking: () => '<p>' + escText(PHASE1_PAGES.booking.intro) + '</p><p>The form asks for machine brand, model, group count, issue, city, preferred day and pickup or on-site visit, then opens WhatsApp +92 310 4811011.</p>' + faqHtml(BOOKING_FAQS),
+  warranty: () => '<p>' + escText(PHASE1_PAGES.warranty.intro) + '</p><ul>' + APPROVED_TERMS.map((t) => '<li>' + escText(t) + '</li>').join('') + '</ul>' + faqHtml(WARRANTY_FAQS),
+  packages: () => '<p>' + escText(PHASE1_PAGES.packages.intro) + '</p>' + CAFE_PACKAGES.map((pkg) => {
+    const machine = findProduct(PRODUCTS, pkg.machineId);
+    const grinder = findProduct(PRODUCTS, pkg.grinderId);
+    return '<h2>' + escText(pkg.name) + '</h2><p>' + escText(pkg.summary) + '</p><p>' + escText(pkg.fit) + ' Price on Request.</p><ul><li>' + escText(machine ? machine.title : pkg.machineId) + '</li><li>' + escText(grinder ? grinder.title : pkg.grinderId) + '</li></ul><ul>' + APPROVED_TERMS.map((t) => '<li>' + escText(t) + '</li>').join('') + '</ul>';
+  }).join('') + faqHtml(PACKAGE_FAQS),
+};
+const phaseFaqs = { roi: ROI_FAQS, demo: DEMO_FAQS, matcher: MATCHER_FAQS, booking: BOOKING_FAQS, warranty: WARRANTY_FAQS, packages: PACKAGE_FAQS };
+for (const [key, page] of Object.entries(PHASE1_PAGES)) {
+  const jsonLd = [faqJsonLd(phaseFaqs[key])];
+  if (key === 'booking') jsonLd.push({ '@context': 'https://schema.org', '@type': 'Service', name: page.h1, serviceType: 'Commercial coffee machine repair and servicing', provider: { '@type': 'Store', name: 'Coffee Machines Hub' }, areaServed: ['Lahore', 'Islamabad', 'Rawalpindi', 'Pakistan'], telephone: '+923104811011' });
+  build({
+    path: page.path, title: page.title, description: page.description, h1: page.h1,
+    bodyHtml: phaseBodies[key](), jsonLd,
+    crumbs: [{ name: 'Home', path: '/' }, { name: page.h1, path: page.path }],
+    file: page.file, changefreq: 'weekly', priority: '0.8',
+  });
 }
 
 // ---------- blogs ----------
@@ -314,21 +354,38 @@ for (const p of DEFAULT_BLOG_POSTS) {
   });
 }
 
+// ---------- 404 ----------
+build({
+  path: '/404', title: 'Page Not Found | Coffee Machines Hub',
+  description: 'This page could not be found. Browse commercial coffee machines, grinders and service pages at Coffee Machines Hub.',
+  h1: 'Page Not Found', noindex: true, sitemap: false,
+  bodyHtml: '<p>The page you are looking for might have been moved, deleted, or never existed.</p><p><a href="/">Home</a> · <a href="/shop">Shop</a> · <a href="/services">Services</a></p>',
+  crumbs: [{ name: 'Home', path: '/' }, { name: 'Page Not Found', path: '/404' }],
+  file: '404.html',
+});
+
 // ---------- checks ----------
 const vercel = JSON.parse(readFileSync(resolve(process.cwd(), 'vercel.json'), 'utf8'));
 const rewrites = vercel.rewrites || [];
 if (vercel.cleanUrls) throw new Error('vercel.json must not use cleanUrls');
-if (!rewrites.length || !String(rewrites[rewrites.length - 1].source).startsWith('/((') || rewrites[rewrites.length - 1].destination !== '/index.html') throw new Error('vercel.json: the SPA catch-all (excluding /assets and static files) -> /index.html must be the last rewrite');
+if (rewrites.some((r) => String(r.source).startsWith('/((') && r.destination === '/index.html')) throw new Error('vercel.json must not rewrite unknown URLs to the homepage');
+if (!existsSync(resolve(dist, '404.html'))) throw new Error('dist/404.html is required so unknown URLs return a real 404');
 const rewriteMap = new Map(rewrites.map((r) => [r.source, r.destination]));
 const seenTitles = new Map();
 const seenDescriptions = new Map();
 for (const pg of pages) {
   if (pg.path !== '/' && rewriteMap.get(pg.path) !== '/' + pg.file) throw new Error('vercel.json is missing a rewrite ' + pg.path + ' -> /' + pg.file);
+  const strictSeo = new Set(['/shop', '/category/commercial-coffee-machines', '/contact', '/blogs/1-group-vs-2-group-vs-3-group-espresso-machine', '/blogs/coffee-machine-repair-servicing-lahore', '/commercial-coffee-machine-prices-pakistan', '/cafe-roi-calculator', '/book-showroom-demo', '/cafe-setup-matcher', '/coffee-machine-service-booking', '/warranty', '/cafe-setup-packages', '/espresso-machine-repair-islamabad', '/commercial-coffee-machines-karachi', '/services']);
+  if (strictSeo.has(pg.path) && pg.title.length > 60) throw new Error('Title longer than 60 chars on ' + pg.path + ': ' + pg.title);
+  if (strictSeo.has(pg.path) && pg.description.length > 160) throw new Error('Description longer than 160 chars on ' + pg.path);
   if (seenTitles.has(pg.title)) throw new Error('Duplicate title: ' + pg.title + ' (' + pg.path + ', ' + seenTitles.get(pg.title) + ')');
   if (seenDescriptions.has(pg.description)) throw new Error('Duplicate description on ' + pg.path);
   seenTitles.set(pg.title, pg.path);
   seenDescriptions.set(pg.description, pg.path);
   const html = readFileSync(resolve(dist, pg.file), 'utf8');
+  if (/Lahore Branch|Islamabad Branch/i.test(html)) throw new Error('Branch label leaked into ' + pg.file);
+  if (/water filtration/i.test(html)) throw new Error('Unconfirmed water filtration claim leaked into ' + pg.file);
+  if (/0310-4811010|info@coffeemachineshub\.com/.test(html)) throw new Error('Wrong phone or email leaked into ' + pg.file);
   if (/\$[12]/.test(html.slice(0, html.indexOf('</head>')))) throw new Error('Leftover $1/$2 in head of ' + pg.file);
   if ((html.match(/<h1[\s>]/g) || []).length !== 1) throw new Error('Expected exactly one <h1> in ' + pg.file);
   if (!html.includes('<link rel="canonical" href="' + SITE + pg.path + '"')) throw new Error('Bad canonical in ' + pg.file);
