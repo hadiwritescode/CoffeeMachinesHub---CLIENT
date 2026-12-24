@@ -6,6 +6,7 @@ export const BRANCHES: { name: string; address: string }[];
 export function isPreOwnedProduct(p: Pick<P, 'category' | 'tags'>): boolean;
 export function isQuoteProduct(p: Pick<P, 'price' | 'priceOnRequest'>): boolean;
 export function isDemoProduct(p: Pick<P, 'isDemo' | 'image'>): boolean;
+export function isStudioCatalogImage(src: string | undefined | null): boolean;
 export function productPath(p: Pick<P, 'id'>): string;
 export function productSeoTitle(p: P): string;
 export function productSeoDescription(p: P): string;

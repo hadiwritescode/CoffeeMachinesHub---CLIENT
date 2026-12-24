@@ -13,7 +13,7 @@ import { Feature } from '../types';
 import { useSeo, whatsAppUrl } from '../utils/seo';
 import { LEGACY_PRODUCT_IDS } from '../data/defaultProducts';
 import {
-  isQuoteProduct, isPreOwnedProduct, isDemoProduct, productSeoTitle, productSeoDescription, productImageAlt, productGlance,
+  isQuoteProduct, isPreOwnedProduct, isDemoProduct, isStudioCatalogImage, productSeoTitle, productSeoDescription, productImageAlt, productGlance,
   productIdealFor, productIncluded, productFaq, productJsonLd, faqJsonLd, breadcrumbJsonLd, productPath,
   PHONE, BRANCHES, OFFER_TEXT,
 } from '../data/productContent';
@@ -119,6 +119,7 @@ const ProductDetail = () => {
     ? selectedFinish.images
     : (product.images && product.images.length > 0 ? product.images : [product.image, product.hoverImage].filter(Boolean) as string[]);
   const currentImage = images.includes(activeImage) ? activeImage : images[0];
+  const isStudioCatalog = isStudioCatalogImage(product.image) || isStudioCatalogImage(currentImage);
   const galleryIndex = (src: string) => {
     const all = product.images && product.images.length > 0 ? product.images : images;
     const idx = all.indexOf(src);
@@ -188,7 +189,7 @@ const ProductDetail = () => {
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 xl:gap-20 mb-16 md:mb-20">
           {/* Gallery */}
           <div className="w-full lg:w-[55%] flex flex-col gap-4 md:gap-6">
-            <div className="bg-[#F9F9F9] rounded-[2rem] overflow-hidden w-full aspect-square md:aspect-[4/5] relative shadow-sm">
+            <div className={(isStudioCatalog ? 'bg-[#2c2f34] aspect-[4/3]' : 'bg-[#F9F9F9] aspect-square md:aspect-[4/5]') + ' rounded-[2rem] overflow-hidden w-full relative shadow-sm'}>
               <img src={currentImage} alt={productImageAlt(product, galleryIndex(currentImage))} className="w-full h-full object-contain" />
               {product.soldOut && (
                 <div className="absolute top-6 left-6 bg-white/90 backdrop-blur px-4 py-2 text-[10px] font-bold uppercase tracking-widest border border-gray-100">Sold Out</div>
@@ -224,7 +225,7 @@ const ProductDetail = () => {
               <div className="grid grid-cols-4 gap-2 md:gap-4">
                 {images.map((img, idx) => (
                   <button key={img} onClick={() => setActiveImage(img)} aria-label={'Show photo ' + (idx + 1)}
-                    className={'bg-[#F9F9F9] rounded-xl overflow-hidden aspect-square border-2 transition-all ' + (currentImage === img ? 'border-nomad-gold' : 'border-transparent hover:border-gray-200')}>
+                    className={(isStudioCatalogImage(img) ? 'bg-[#2c2f34] ' : 'bg-[#F9F9F9] ') + 'rounded-xl overflow-hidden aspect-square border-2 transition-all ' + (currentImage === img ? 'border-nomad-gold' : 'border-transparent hover:border-gray-200')}>
                     <img src={img} alt={productImageAlt(product, galleryIndex(img))} className="w-full h-full object-contain" />
                   </button>
                 ))}
