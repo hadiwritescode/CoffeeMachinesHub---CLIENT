@@ -8,13 +8,13 @@ import Logo from './Logo';
 import { useStore } from '../context/StoreContext';
 import { Product } from '../types';
 import { categoryPath } from '../data/categories';
+import { SIDEBAR_PRIMARY_LINKS, SIDEBAR_SECTIONS, isSidebarLinkActive } from '../data/sidebarNav';
 
 const Header: React.FC = () => {
   const { cart, products, categories, siteContent, currentUser } = useStore();
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mobileSubmenuOpen, setMobileSubmenuOpen] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   
@@ -78,7 +78,6 @@ const Header: React.FC = () => {
     setMobileMenuOpen(false);
     setActiveDropdown(null);
     setSearchOpen(false);
-    setMobileSubmenuOpen(null);
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
   }, [location]);
 
@@ -131,12 +130,13 @@ const Header: React.FC = () => {
           
           {/* 1. Left Side: Mobile Menu Toggle & Desktop Logo */}
           <div className="flex-1 flex items-center justify-start z-[110]">
-              {/* Mobile Toggle */}
-              <div className="md:hidden">
+              {/* Sidebar toggle: available on mobile and desktop */}
+              <div className="mr-3">
                 <button 
                     className="focus:outline-none p-1"
                     onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                     aria-label="Toggle Menu"
+                    aria-expanded={mobileMenuOpen}
                 >
                     {mobileMenuOpen ? <X size={24} className="text-nomad-black" /> : <Menu size={24} className={isTransparentRoute && !isScrolled ? "text-white" : "text-nomad-black"} />}
                 </button>
@@ -200,6 +200,21 @@ const Header: React.FC = () => {
                                         >
                                           {item}
                                         </Link>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              ))}
+                          </div>
+
+                          <div className="w-full lg:w-72 shrink-0 border-t lg:border-t-0 lg:border-l border-nomad-black/10 pt-8 lg:pt-0 lg:pl-12 space-y-8">
+                              {SIDEBAR_SECTIONS.filter((section) => section.title !== 'Shop Categories').map((section) => (
+                                <div key={section.title}>
+                                  <span className="text-[10px] font-bold uppercase tracking-widest text-nomad-black/40 mb-4 block">{section.title}</span>
+                                  <ul className="space-y-2">
+                                    {section.links.map((item) => (
+                                      <li key={item.href}>
+                                        <Link to={item.href} className="text-sm font-medium text-nomad-black/70 hover:text-nomad-gold">{item.label}</Link>
                                       </li>
                                     ))}
                                   </ul>
@@ -289,56 +304,59 @@ const Header: React.FC = () => {
             </div>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Sidebar drawer */}
         <div 
-          className={`fixed inset-y-0 left-0 w-[85%] max-w-sm h-screen bg-nomad-paper z-[150] transform transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] md:hidden flex flex-col shadow-2xl ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}
+          className={`fixed inset-y-0 left-0 w-[85%] max-w-sm h-screen bg-nomad-paper z-[150] transform transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] flex flex-col shadow-2xl ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}
+          aria-hidden={!mobileMenuOpen}
         >
-          <div className="p-8 border-b border-gray-200 mt-10">
+          <div className="p-8 border-b border-gray-200 mt-10 flex items-center justify-between gap-4">
              <Logo className="h-14 w-auto" fill="#3B261B" />
+             <button
+               type="button"
+               onClick={() => setMobileMenuOpen(false)}
+               className="p-2 rounded-full hover:bg-white text-nomad-black"
+               aria-label="Close menu"
+             >
+               <X size={22} />
+             </button>
           </div>
-          <div className="flex-grow overflow-y-auto p-8 space-y-6">
-             {dynamicNavLinks.map((link) => (
-               <div key={link.label} className="border-b border-gray-100 pb-4">
-                  {link.subItems ? (
-                    <>
-                      <button onClick={() => setMobileSubmenuOpen(mobileSubmenuOpen === link.label ? null : link.label)} className="w-full text-lg font-serif font-bold text-nomad-black flex justify-between items-center">
-                        {link.label}
-                        <ChevronDown size={18} className={`transition-transform ${mobileSubmenuOpen === link.label ? 'rotate-180' : ''}`} />
-                      </button>
-                      <div className={`mt-4 space-y-4 overflow-hidden transition-all duration-300 ${mobileSubmenuOpen === link.label ? 'max-h-96' : 'max-h-0'}`}>
-                        {link.subItems.map(sub => (
-                          <div key={sub.title} className="pl-4">
-                             <Link 
-                               to={categoryPath(sub.title)} 
-                               className="block text-sm font-bold text-nomad-black mb-2" 
-                               onClick={() => setMobileMenuOpen(false)}
-                             >
-                               {sub.title}
-                             </Link>
-                             <div className="pl-3 border-l border-gray-200 space-y-2">
-                               {sub.items.map(item => (
-                                   <Link 
-                                     key={item} 
-                                     to={categoryPath(sub.title) + '?subcategory=' + encodeURIComponent(item)}
-                                     className="block text-xs text-gray-500 hover:text-nomad-gold"
-                                     onClick={() => setMobileMenuOpen(false)}
-                                   >
-                                     {item}
-                                   </Link>
-                               ))}
-                             </div>
-                          </div>
-                        ))}
-                      </div>
-                    </>
-                  ) : (
-                    <Link to={link.href} className="text-lg font-serif font-bold text-nomad-black block" onClick={() => setMobileMenuOpen(false)}>
-                      {link.label}
-                    </Link>
-                  )}
+          <nav className="flex-grow overflow-y-auto p-6 md:p-8 space-y-8" aria-label="Sidebar">
+             <div className="space-y-3">
+               {SIDEBAR_PRIMARY_LINKS.map((link) => {
+                 const active = isSidebarLinkActive(link.href, location.pathname, location.search);
+                 return (
+                   <Link
+                     key={link.href}
+                     to={link.href}
+                     className={`block text-lg font-serif font-bold ${active ? 'text-nomad-gold' : 'text-nomad-black'}`}
+                     onClick={() => setMobileMenuOpen(false)}
+                   >
+                     {link.label}
+                   </Link>
+                 );
+               })}
+             </div>
+             {SIDEBAR_SECTIONS.map((section) => (
+               <div key={section.title}>
+                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-nomad-gold mb-3">{section.title}</p>
+                 <div className="space-y-1">
+                   {section.links.map((link) => {
+                     const active = isSidebarLinkActive(link.href, location.pathname, location.search);
+                     return (
+                       <Link
+                         key={link.href}
+                         to={link.href}
+                         className={`block rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${active ? 'bg-nomad-black text-white' : 'text-nomad-black hover:bg-white hover:text-nomad-gold'}`}
+                         onClick={() => setMobileMenuOpen(false)}
+                       >
+                         {link.label}
+                       </Link>
+                     );
+                   })}
+                 </div>
                </div>
              ))}
-          </div>
+          </nav>
           <div className="p-8 bg-nomad-gray border-t border-gray-200 space-y-4">
              <a href={`https://wa.me/${waPhone}`} target="_blank" rel="noreferrer" className="flex items-center space-x-3 text-sm font-bold uppercase tracking-wider text-gray-600 hover:text-nomad-black">
                <Phone size={18} /> <span>{displayPhone}</span>
@@ -355,7 +373,7 @@ const Header: React.FC = () => {
         
         {/* Mobile Menu Backdrop */}
         {mobileMenuOpen && (
-            <div className="fixed inset-0 bg-black/50 z-[140] md:hidden backdrop-blur-sm" onClick={() => setMobileMenuOpen(false)}></div>
+            <div className="fixed inset-0 bg-black/50 z-[140] backdrop-blur-sm" onClick={() => setMobileMenuOpen(false)}></div>
         )}
       </header>
     </>

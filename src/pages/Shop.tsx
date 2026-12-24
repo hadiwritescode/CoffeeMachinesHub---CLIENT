@@ -8,6 +8,7 @@ import { useSeo, breadcrumbLd } from '../utils/seo';
 import { aliasTarget } from '../data/categoryAliases';
 import { SEO_ROUTES } from '../data/seoRoutes';
 import { SHOP_CATEGORIES, categoryBySlug, categoryByName, categoryPath, categorySlug, productInCategory, productMatchesChip } from '../data/categories';
+import { SHOP_CATEGORY_LINKS, isSidebarLinkActive } from '../data/sidebarNav';
 import { whatsAppUrl } from '../utils/seo';
 
 type SortOption = 'featured' | 'newest' | 'price-low' | 'price-high';
@@ -51,9 +52,6 @@ const Shop: React.FC = () => {
     noindex: !!searchParam || unknownCategory,
     jsonLd: breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, ...(activeCategory ? [{ name: activeCategory.name, path: categoryPagePath }] : [])]),
   });
-
-  // Categories from context (Navigation structure)
-  const allCategories = categories;
 
   // Close drawers on resize or route change
   useEffect(() => {
@@ -115,21 +113,6 @@ const Shop: React.FC = () => {
             return (a.isFeatured === b.isFeatured) ? 0 : a.isFeatured ? -1 : 1;
       }
   });
-
-  // Update URL helpers
-  const toggleCategory = (cat: string) => {
-    navigate(categoryParam === cat ? '/shop' : categoryPath(cat));
-  };
-
-  const toggleSubcategory = (sub: string) => {
-    const newParams = new URLSearchParams(searchParams);
-    if (subcategoryParam === sub) {
-        newParams.delete('subcategory');
-    } else {
-        newParams.set('subcategory', sub);
-    }
-    setSearchParams(newParams);
-  };
 
   const clearFilters = () => {
     if (slug) navigate('/shop'); else setSearchParams({});
@@ -381,11 +364,11 @@ const Shop: React.FC = () => {
 
       {/* --- Filter Drawer (Right Side) --- */}
       <div 
-        className={`fixed inset-0 z-[60] bg-nomad-black/50 backdrop-blur-sm transition-opacity duration-300 ${isFilterOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+        className={`fixed inset-0 z-[160] bg-nomad-black/50 backdrop-blur-sm transition-opacity duration-300 ${isFilterOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
         onClick={() => setIsFilterOpen(false)}
       ></div>
       
-      <div className={`fixed inset-y-0 right-0 z-[61] w-full max-w-sm bg-white shadow-2xl transform transition-transform duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] flex flex-col ${isFilterOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+      <div className={`fixed top-[60px] md:top-[74px] bottom-0 right-0 z-[161] w-full max-w-sm bg-white shadow-2xl transform transition-transform duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] flex flex-col ${isFilterOpen ? 'translate-x-0' : 'translate-x-full'}`}>
             <div className="p-6 border-b border-gray-100 flex justify-between items-center bg-white z-10">
                 <h2 className="font-serif font-bold text-xl text-nomad-black">Filters</h2>
                 <button onClick={() => setIsFilterOpen(false)} className="p-2 hover:bg-gray-100 rounded-full transition-colors text-gray-500">
@@ -396,39 +379,20 @@ const Shop: React.FC = () => {
             <div className="flex-grow overflow-y-auto p-6 space-y-8">
                 {/* Categories List */}
                 <div>
-                    <h3 className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">Categories</h3>
+                    <h3 className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">Shop Categories</h3>
                     <div className="space-y-2">
-                        {allCategories.map(cat => {
-                           const isSelected = categoryParam?.toLowerCase() === cat.title.toLowerCase();
-                           
+                        {SHOP_CATEGORY_LINKS.map((link) => {
+                           const isSelected = isSidebarLinkActive(link.href, location.pathname, location.search);
                            return (
-                             <div key={cat.title} className="space-y-1">
-                                {/* Main Category Button */}
-                                <button 
-                                    onClick={() => toggleCategory(cat.title)}
-                                    className={`w-full flex items-center justify-between p-3 rounded-xl text-left transition-all duration-200 ${isSelected ? 'bg-nomad-black text-white shadow-md' : 'bg-gray-50 text-gray-600 hover:bg-gray-100'}`}
-                                >
-                                    <span className="font-bold text-sm tracking-wide">{cat.title}</span>
-                                    {isSelected && <Check size={14} />}
-                                </button>
-                                
-                                {/* Subcategories (Animated Expansion) */}
-                                <div className={`overflow-hidden transition-all duration-300 ease-in-out ${isSelected ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
-                                    <div className="pl-4 pt-1 space-y-1 border-l-2 border-gray-100 ml-4 my-2">
-                                        {cat.items.map(sub => (
-                                            <button 
-                                                key={sub}
-                                                onClick={() => toggleSubcategory(sub)}
-                                                className={`w-full flex items-center gap-3 p-2 text-sm transition-colors rounded-lg ${subcategoryParam === sub ? 'text-nomad-gold font-bold bg-nomad-gold/5' : 'text-gray-500 hover:text-nomad-black hover:bg-gray-50'}`}
-                                            >
-                                                <div className={`w-3 h-3 rounded-full border flex items-center justify-center transition-colors ${subcategoryParam === sub ? 'border-nomad-gold bg-nomad-gold' : 'border-gray-300'}`}>
-                                                </div>
-                                                {sub}
-                                            </button>
-                                        ))}
-                                    </div>
-                                </div>
-                             </div>
+                             <Link
+                               key={link.href}
+                               to={link.href}
+                               onClick={() => setIsFilterOpen(false)}
+                               className={`w-full flex items-center justify-between p-3 rounded-xl text-left transition-all duration-200 ${isSelected ? 'bg-nomad-black text-white shadow-md' : 'bg-gray-50 text-gray-600 hover:bg-gray-100'}`}
+                             >
+                               <span className="font-bold text-sm tracking-wide">{link.label}</span>
+                               {isSelected && <Check size={14} />}
+                             </Link>
                            );
                         })}
                     </div>
