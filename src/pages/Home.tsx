@@ -4,7 +4,8 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import CategoryCard from '../components/CategoryCard';
 import SearchSuggest from '../components/SearchSuggest';
-import TrustStrip from '../components/TrustStrip';
+import WhyChooseUs from '../components/WhyChooseUs';
+import GoogleReviews from '../components/GoogleReviews';
 import Consultation from '../components/Consultation';
 import { useStore } from '../context/StoreContext';
 import { ArrowRight, Search, Quote } from 'lucide-react';
@@ -265,7 +266,9 @@ const Home: React.FC = () => {
 
           <Consultation />
 
-          <TrustStrip />
+          <WhyChooseUs />
+
+          <GoogleReviews />
 
           {/* TESTIMONIALS (Paper BG, Rounded Cut) */}
           <section className="bg-nomad-paper rounded-t-[3rem] md:rounded-t-[5rem] pt-20 pb-24 md:pt-32 md:pb-40 shadow-[0_-20px_40px_rgba(0,0,0,0.1)] relative z-30 -mt-20">
