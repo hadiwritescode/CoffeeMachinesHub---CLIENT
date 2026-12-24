@@ -59,25 +59,26 @@ const formatValue = (stat: Stat, value: number) => {
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const WhyChooseUs: React.FC = () => {
-  const gridRef = useRef<HTMLDivElement>(null);
+const StatCard: React.FC<{ stat: Stat; delayMs: number }> = ({ stat, delayMs }) => {
+  const cardRef = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
-  const [values, setValues] = useState(() => STATS.map((s) => s.target));
+  const [value, setValue] = useState(stat.target);
+  const Icon = stat.Icon;
 
   useLayoutEffect(() => {
     const reduced = prefersReducedMotion();
     setReduceMotion(reduced);
     if (reduced) {
       setInView(true);
-      setValues(STATS.map((s) => s.target));
+      setValue(stat.target);
     } else {
-      setValues(STATS.map(() => 0));
+      setValue(0);
     }
-  }, []);
+  }, [stat.target]);
 
   useEffect(() => {
-    const node = gridRef.current;
+    const node = cardRef.current;
     if (!node || reduceMotion) return;
 
     const observer = new IntersectionObserver(
@@ -87,7 +88,7 @@ const WhyChooseUs: React.FC = () => {
           observer.disconnect();
         }
       },
-      { threshold: 0.35, rootMargin: '0px 0px -8% 0px' }
+      { threshold: 0.45, rootMargin: '0px 0px -6% 0px' }
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -97,72 +98,77 @@ const WhyChooseUs: React.FC = () => {
     if (!inView || reduceMotion) return;
 
     let frame = 0;
-    const start = performance.now();
+    let start = 0;
+    const delay = window.setTimeout(() => {
+      start = performance.now();
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - start) / DURATION_MS);
+        setValue(stat.target * easeOutCubic(t));
+        if (t < 1) frame = requestAnimationFrame(tick);
+        else setValue(stat.target);
+      };
+      frame = requestAnimationFrame(tick);
+    }, delayMs);
 
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / DURATION_MS);
-      const eased = easeOutCubic(t);
-      setValues(STATS.map((s) => s.target * eased));
-      if (t < 1) frame = requestAnimationFrame(tick);
-      else setValues(STATS.map((s) => s.target));
+    return () => {
+      window.clearTimeout(delay);
+      cancelAnimationFrame(frame);
     };
-
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [inView, reduceMotion]);
+  }, [inView, reduceMotion, stat.target, delayMs]);
 
   return (
-    <section
-      id="why-choose-us"
-      className="bg-nomad-paper rounded-t-[3rem] md:rounded-t-[5rem] pt-20 pb-16 md:pt-28 md:pb-24 shadow-[0_-20px_40px_rgba(0,0,0,0.08)] relative z-30 -mt-16"
-      aria-labelledby="why-choose-us-heading"
+    <article
+      ref={cardRef}
+      className={`why-stat-card bg-white rounded-2xl md:rounded-3xl p-6 md:p-7 border border-nomad-black/5 shadow-[0_10px_30px_rgba(59,38,27,0.06)] ${
+        inView || reduceMotion ? 'is-visible' : ''
+      }`}
+      style={{ transitionDelay: reduceMotion ? '0ms' : `${delayMs}ms` }}
     >
-      <span id="why-coffee-machines-hub" className="sr-only" />
-      <div className="container mx-auto px-6 md:px-12">
-        <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
-          <span className="inline-flex items-center rounded-full border border-nomad-gold/30 bg-white/80 px-4 py-1.5 text-[10px] md:text-xs font-bold uppercase tracking-[0.22em] text-nomad-gold shadow-sm">
-            Why Choose Us
-          </span>
-          <h2 id="why-choose-us-heading" className="mt-5 text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-nomad-black leading-tight">
-            Commercial Coffee Equipment. Backed by Real Support.
-          </h2>
-          <p className="mt-4 text-sm md:text-base text-gray-600 leading-relaxed">
-            Italian commercial espresso machines, grinders, and barista equipment, supplied with installation and after-sales care across Pakistan.
-          </p>
-        </div>
-
-        <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-          {STATS.map((stat, idx) => {
-            const Icon = stat.Icon;
-            return (
-              <article
-                key={stat.title}
-                className={`why-stat-card bg-white rounded-2xl md:rounded-3xl p-6 md:p-7 border border-nomad-black/5 shadow-[0_10px_30px_rgba(59,38,27,0.06)] ${
-                  inView || reduceMotion ? 'is-visible' : ''
-                }`}
-                style={{ transitionDelay: reduceMotion ? '0ms' : `${idx * 90}ms` }}
-              >
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-nomad-gold/25 bg-nomad-paper text-nomad-gold" aria-hidden="true">
-                  <Icon size={22} strokeWidth={1.6} />
-                </span>
-                <p className="mt-5 font-serif text-4xl md:text-[2.6rem] font-bold text-nomad-black leading-none tabular-nums">
-                  {formatValue(stat, values[idx])}
-                </p>
-                <h3 className="mt-3 text-sm md:text-base font-bold text-nomad-gold">{stat.title}</h3>
-                <p className="mt-2 text-xs md:text-sm text-gray-600 leading-relaxed">{stat.description}</p>
-              </article>
-            );
-          })}
-        </div>
-
-        <div className="mt-10 md:mt-12 text-center">
-          <Link to="/about" className="inline-flex items-center text-xs font-bold uppercase tracking-widest text-nomad-black border-b border-nomad-gold pb-1 hover:text-nomad-gold transition-colors">
-            More about us <ArrowRight size={14} className="ml-2" />
-          </Link>
-        </div>
-      </div>
-    </section>
+      <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-nomad-gold/25 bg-nomad-paper text-nomad-gold" aria-hidden="true">
+        <Icon size={22} strokeWidth={1.6} />
+      </span>
+      <p className="mt-5 font-serif text-4xl md:text-[2.6rem] font-bold text-nomad-black leading-none tabular-nums">
+        {formatValue(stat, value)}
+      </p>
+      <h3 className="mt-3 text-sm md:text-base font-bold text-nomad-gold">{stat.title}</h3>
+      <p className="mt-2 text-xs md:text-sm text-gray-600 leading-relaxed">{stat.description}</p>
+    </article>
   );
 };
+
+const WhyChooseUs: React.FC = () => (
+  <section
+    id="why-choose-us"
+    className="bg-nomad-paper rounded-t-[3rem] md:rounded-t-[5rem] pt-20 pb-16 md:pt-28 md:pb-24 shadow-[0_-20px_40px_rgba(0,0,0,0.08)] relative z-30 -mt-16"
+    aria-labelledby="why-choose-us-heading"
+  >
+    <span id="why-coffee-machines-hub" className="sr-only" />
+    <div className="container mx-auto px-6 md:px-12">
+      <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
+        <span className="inline-flex items-center rounded-full border border-nomad-gold/30 bg-white/80 px-4 py-1.5 text-[10px] md:text-xs font-bold uppercase tracking-[0.22em] text-nomad-gold shadow-sm">
+          Why Choose Us
+        </span>
+        <h2 id="why-choose-us-heading" className="mt-5 text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-nomad-black leading-tight">
+          Commercial Coffee Equipment. Backed by Real Support.
+        </h2>
+        <p className="mt-4 text-sm md:text-base text-gray-600 leading-relaxed">
+          Italian commercial espresso machines, grinders, and barista equipment, supplied with installation and after-sales care across Pakistan.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        {STATS.map((stat, idx) => (
+          <StatCard key={stat.title} stat={stat} delayMs={idx * 90} />
+        ))}
+      </div>
+
+      <div className="mt-10 md:mt-12 text-center">
+        <Link to="/about" className="inline-flex items-center text-xs font-bold uppercase tracking-widest text-nomad-black border-b border-nomad-gold pb-1 hover:text-nomad-gold transition-colors">
+          More about us <ArrowRight size={14} className="ml-2" />
+        </Link>
+      </div>
+    </div>
+  </section>
+);
 
 export default WhyChooseUs;
