@@ -26,11 +26,15 @@ import {
   PHASE1_PAGES, ROI_FAQS, DEMO_FAQS, MATCHER_FAQS, BOOKING_FAQS, WARRANTY_FAQS, PACKAGE_FAQS,
   CAFE_PACKAGES, MATCHER_OVERVIEW, APPROVED_TERMS, findProduct,
 } from '../src/data/phase1Pages.js';
+import {
+  PHASE2_PAGES, PARTS_FAQS, GUIDES_FAQS, TRACKER_FAQS, CARE_SECTIONS, MACHINE_SPARES, FEATURED_MODEL_IDS,
+  catalogModels, PARTS_CATEGORY_PATH, CLEANING_CATEGORY_PATH,
+} from '../src/data/phase2Pages.js';
 import { parseBlocks, parseInline, tableOfContents, howToSteps, readTime, countWords, slugify } from '../src/data/blogMarkup.js';
 
 const SITE = 'https://www.coffeemachineshub.com';
 // Date of the last site-wide content/markup release (sitemap lastmod for non-blog pages).
-const SITE_UPDATED = '2026-12-23';
+const SITE_UPDATED = '2026-12-24';
 const dist = resolve(process.cwd(), 'dist');
 const indexPath = resolve(dist, 'index.html');
 if (!existsSync(indexPath)) {
@@ -46,7 +50,7 @@ const abs = (p) => (/^https?:/i.test(p) ? p : SITE + p);
 const NAV = '<nav aria-label="Main"><a href="/shop">Shop coffee machines</a> · ' +
   SHOP_CATEGORIES.map((c) => '<a href="/category/' + c.slug + '">' + escText(c.name) + '</a>').join(' · ') +
   ' · <a href="/commercial-coffee-machine-prices-pakistan">2026 price guide</a> · <a href="/brands/la-marzocco">La Marzocco</a> · <a href="/brands/nuova-simonelli">Nuova Simonelli</a> · <a href="/brands/rancilio">Rancilio</a> · <a href="/commercial-coffee-machines-lahore">Lahore</a> · <a href="/commercial-coffee-machines-islamabad">Islamabad</a> · <a href="/commercial-coffee-machines-karachi">Karachi</a> · <a href="/commercial-coffee-grinders-pakistan">Commercial grinders</a> · <a href="/espresso-machine-repair-lahore">Lahore repair</a> · <a href="/espresso-machine-repair-islamabad">Islamabad repair</a>' +
-  ' · <a href="/services">Services</a> · <a href="/about">About</a> · <a href="/blogs">Blog</a> · <a href="/contact">Contact</a> · <a href="/cafe-roi-calculator">ROI calculator</a> · <a href="/cafe-setup-matcher">Setup matcher</a> · <a href="/cafe-setup-packages">Café packages</a> · <a href="/book-showroom-demo">Book a demo</a> · <a href="/coffee-machine-service-booking">Service booking</a> · <a href="/warranty">Warranty</a></nav>';
+  ' · <a href="/services">Services</a> · <a href="/about">About</a> · <a href="/blogs">Blog</a> · <a href="/contact">Contact</a> · <a href="/cafe-roi-calculator">ROI calculator</a> · <a href="/cafe-setup-matcher">Setup matcher</a> · <a href="/cafe-setup-packages">Café packages</a> · <a href="/book-showroom-demo">Book a demo</a> · <a href="/coffee-machine-service-booking">Service booking</a> · <a href="/warranty">Warranty</a> · <a href="/spare-parts-finder">Spare parts finder</a> · <a href="/barista-care-guides">Barista care guides</a> · <a href="/machine-care-tracker">Machine care tracker</a></nav>';
 const ADDRESS = '<p>Lahore Showroom: 189/F, P Block, Model Town Extension, Lahore (<a href="' + esc(BRANCH_MAPS[0].mapUrl) + '" target="_blank" rel="noopener noreferrer">map</a>) · Islamabad Showroom: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad (<a href="' + esc(BRANCH_MAPS[1].mapUrl) + '" target="_blank" rel="noopener noreferrer">map</a>) · Open daily 11:00 AM – 11:00 PM · WhatsApp +92 310 4811011 · <a href="mailto:coffeemachineshub@gmail.com">coffeemachineshub@gmail.com</a> · Free Delivery &amp; Installation in Lahore and Islamabad</p>';
 const APPIA_ADDRESS = '<p>Coffee Machines Hub: 189/F, P Block, Model Town Extension, Lahore (<a href="' + esc(BRANCH_MAPS[0].mapUrl) + '" target="_blank" rel="noopener noreferrer">map</a>) · Coffee Machines Hub: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad (<a href="' + esc(BRANCH_MAPS[1].mapUrl) + '" target="_blank" rel="noopener noreferrer">map</a>) · Open daily 11:00 AM – 11:00 PM · WhatsApp +923104811011 · <a href="mailto:coffeemachineshub@gmail.com">coffeemachineshub@gmail.com</a> · Nationwide delivery all over Pakistan · Free Delivery &amp; Installation in Lahore and Islamabad</p>';
 
@@ -326,6 +330,24 @@ for (const [key, page] of Object.entries(PHASE1_PAGES)) {
   });
 }
 
+// ---------- Phase 2 spare parts, care guides and machine tracker ----------
+const phase2Models = catalogModels(PRODUCTS);
+const featuredModels = FEATURED_MODEL_IDS.map((id) => phase2Models.find((m) => m.id === id)).filter(Boolean);
+const phase2Bodies = {
+  parts: () => '<p>' + escText(PHASE2_PAGES.parts.intro) + '</p><h2>Catalog models</h2><ul>' + featuredModels.map((m) => '<li><a href="/product/' + esc(m.id) + '">' + escText(m.title) + '</a>' + (m.preOwned ? ' · Pre-Owned' : '') + (m.burrSize ? ' · ' + m.burrSize + 'mm burrs' : '') + '</li>').join('') + '</ul><h2>Compatible maintenance items</h2><ul>' + MACHINE_SPARES.map((item) => '<li><strong>' + escText(item.name) + ':</strong> ' + escText(item.summary) + ' <a href="' + esc(item.categoryPath) + '">Browse category</a>' + item.productIds.map((id) => { const p = PRODUCTS.find((x) => x.id === id); return p ? ' · <a href="/product/' + esc(p.id) + '">' + escText(p.title) + '</a>' : ''; }).join('') + '</li>').join('') + '</ul><p>Grinder models show replacement burrs matched to confirmed 64mm, 73mm or 83mm size. All matching listings are Price on Request.</p><p><a href="' + PARTS_CATEGORY_PATH + '">Parts and spares</a> · <a href="' + CLEANING_CATEGORY_PATH + '">Cleaning supplies</a> · <a href="https://wa.me/923104811011">WhatsApp a spare parts quote</a></p>' + faqHtml(PARTS_FAQS),
+  guides: () => '<p>' + escText(PHASE2_PAGES.guides.intro) + '</p>' + CARE_SECTIONS.map((section) => '<h2>' + escText(section.en.title) + '</h2><p>' + escText(section.en.intro) + '</p><ol>' + section.en.steps.map((s) => '<li>' + escText(s) + '</li>').join('') + '</ol><h3 lang="ur">' + escText(section.ur.title) + '</h3><p lang="ur">' + escText(section.ur.intro) + '</p><ol lang="ur">' + section.ur.steps.map((s) => '<li>' + escText(s) + '</li>').join('') + '</ol>').join('') + '<p><a href="/coffee-machine-service-booking">Book a technician</a> · <a href="/spare-parts-finder">Spare parts finder</a> · <a href="https://wa.me/923104811011">WhatsApp +92 310 4811011</a></p>' + faqHtml(GUIDES_FAQS),
+  tracker: () => '<p>' + escText(PHASE2_PAGES.tracker.intro) + '</p><h2>What the tracker stores on this device</h2><ul><li>Catalog or custom machine and grinder models</li><li>Optional serial number and installation date</li><li>6 months service warranty status and expiry date</li><li>Daily, weekly and monthly preventive maintenance checks</li></ul><p>WhatsApp buttons book a technician or order parts for the saved model. Data stays in localStorage on the visitor device.</p><p><a href="/warranty">Warranty terms</a> · <a href="/barista-care-guides">Barista care guides</a> · <a href="/spare-parts-finder">Spare parts finder</a></p>' + faqHtml(TRACKER_FAQS),
+};
+const phase2Faqs = { parts: PARTS_FAQS, guides: GUIDES_FAQS, tracker: TRACKER_FAQS };
+for (const [key, page] of Object.entries(PHASE2_PAGES)) {
+  build({
+    path: page.path, title: page.title, description: page.description, h1: page.h1,
+    bodyHtml: phase2Bodies[key](), jsonLd: [faqJsonLd(phase2Faqs[key])],
+    crumbs: [{ name: 'Home', path: '/' }, { name: page.h1, path: page.path }],
+    file: page.file, changefreq: 'weekly', priority: '0.8',
+  });
+}
+
 // ---------- blogs ----------
 const blogJsonLd = (p, path, image) => {
   const url = SITE + path;
@@ -375,7 +397,7 @@ const seenTitles = new Map();
 const seenDescriptions = new Map();
 for (const pg of pages) {
   if (pg.path !== '/' && rewriteMap.get(pg.path) !== '/' + pg.file) throw new Error('vercel.json is missing a rewrite ' + pg.path + ' -> /' + pg.file);
-  const strictSeo = new Set(['/shop', '/category/commercial-coffee-machines', '/contact', '/blogs/1-group-vs-2-group-vs-3-group-espresso-machine', '/blogs/coffee-machine-repair-servicing-lahore', '/commercial-coffee-machine-prices-pakistan', '/cafe-roi-calculator', '/book-showroom-demo', '/cafe-setup-matcher', '/coffee-machine-service-booking', '/warranty', '/cafe-setup-packages', '/espresso-machine-repair-islamabad', '/commercial-coffee-machines-karachi', '/services']);
+  const strictSeo = new Set(['/shop', '/category/commercial-coffee-machines', '/contact', '/blogs/1-group-vs-2-group-vs-3-group-espresso-machine', '/blogs/coffee-machine-repair-servicing-lahore', '/commercial-coffee-machine-prices-pakistan', '/cafe-roi-calculator', '/book-showroom-demo', '/cafe-setup-matcher', '/coffee-machine-service-booking', '/warranty', '/cafe-setup-packages', '/espresso-machine-repair-islamabad', '/commercial-coffee-machines-karachi', '/services', '/spare-parts-finder', '/barista-care-guides', '/machine-care-tracker']);
   if (strictSeo.has(pg.path) && pg.title.length > 60) throw new Error('Title longer than 60 chars on ' + pg.path + ': ' + pg.title);
   if (strictSeo.has(pg.path) && pg.description.length > 160) throw new Error('Description longer than 160 chars on ' + pg.path);
   if (seenTitles.has(pg.title)) throw new Error('Duplicate title: ' + pg.title + ' (' + pg.path + ', ' + seenTitles.get(pg.title) + ')');
@@ -431,7 +453,8 @@ for (const pg of pages) {
   if (!html.includes('href="/favicon-96x96.png"')) throw new Error('Missing 96x96 favicon link in ' + pg.file);
   if (!html.includes('href="/favicon-192x192.png"')) throw new Error('Missing 192x192 favicon link in ' + pg.file);
   if (!html.includes('<link rel="apple-touch-icon"')) throw new Error('Missing apple-touch-icon link in ' + pg.file);
-  if (!html.includes('href="/site.webmanifest"')) throw new Error('Missing web manifest link in ' + pg.file);
+  if (!html.includes('href="/manifest.webmanifest"') && !html.includes('href="/site.webmanifest"')) throw new Error('Missing web manifest link in ' + pg.file);
+  if (!html.includes('apple-mobile-web-app-capable')) throw new Error('Missing Apple mobile web app meta in ' + pg.file);
   if (!html.includes('"logo":"https://www.coffeemachineshub.com/icon-512.png"') && !html.includes('"logo":{"@type":"ImageObject","url":"https://www.coffeemachineshub.com/icon-512.png"}')) {
     throw new Error('Missing absolute Organization/Store logo URL in ' + pg.file);
   }
@@ -443,7 +466,7 @@ for (const blocked of ['/favicon.ico', '/favicon-48x48.png', '/favicon-96x96.png
   const disallow = new RegExp('Disallow:\\s*' + blocked.replace('.', '\\.') + '\\s*$', 'im');
   if (disallow.test(robots)) throw new Error('robots.txt blocks favicon/logo file ' + blocked);
 }
-for (const asset of ['favicon.ico', 'favicon-48x48.png', 'favicon-96x96.png', 'favicon-192x192.png', 'apple-touch-icon.png', 'icon-512.png', 'site.webmanifest']) {
+for (const asset of ['favicon.ico', 'favicon-48x48.png', 'favicon-96x96.png', 'favicon-192x192.png', 'apple-touch-icon.png', 'icon-512.png', 'site.webmanifest', 'manifest.webmanifest', 'sw.js']) {
   if (!existsSync(resolve(dist, asset))) throw new Error('Missing built favicon/logo asset dist/' + asset);
 }
 

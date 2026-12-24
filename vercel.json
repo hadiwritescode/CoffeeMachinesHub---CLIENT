@@ -107,6 +107,16 @@
       "permanent": true
     },
     {
+      "source": "/category/parts-spares",
+      "destination": "/category/accessories?subcategory=Parts%20%26%20Spares",
+      "permanent": true
+    },
+    {
+      "source": "/category/cleaning-supplies",
+      "destination": "/category/accessories?subcategory=Cleaning%20Supplies",
+      "permanent": true
+    },
+    {
       "source": "/category/serveware",
       "destination": "/category/accessories",
       "permanent": true
@@ -1108,6 +1118,18 @@
     {
       "source": "/cafe-setup-packages",
       "destination": "/cafe-setup-packages.html"
+    },
+    {
+      "source": "/spare-parts-finder",
+      "destination": "/spare-parts-finder.html"
+    },
+    {
+      "source": "/barista-care-guides",
+      "destination": "/barista-care-guides.html"
+    },
+    {
+      "source": "/machine-care-tracker",
+      "destination": "/machine-care-tracker.html"
     },
     {
       "source": "/404",

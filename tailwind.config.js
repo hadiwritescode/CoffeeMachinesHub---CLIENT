@@ -6,6 +6,7 @@ export default {
       fontFamily: {
         sans: ['Manrope', 'sans-serif'],
         serif: ['Playfair Display', 'serif'],
+        urdu: ['"Noto Nastaliq Urdu"', 'serif'],
       },
       colors: {
         'nomad-black': '#3B261B',

@@ -142,6 +142,12 @@ const Shop: React.FC = () => {
     .filter(c => c.count > 0);
   const quoteUrl = whatsAppUrl('+923104811011', 'Hello Coffee Machines Hub, I am looking for ' + (categoryParam ? categoryParam.toLowerCase() : 'commercial coffee equipment') + '. Could you please share what is available and a quote?\n\nRef: ' + (slug ? 'category-' + slug : 'shop') + ' | Quote');
 
+  if (slug === 'parts-spares') {
+    return <Navigate to="/category/accessories?subcategory=Parts%20%26%20Spares" replace />;
+  }
+  if (slug === 'cleaning-supplies') {
+    return <Navigate to="/category/accessories?subcategory=Cleaning%20Supplies" replace />;
+  }
   if (alias) {
     return <Navigate to={'/category/' + alias + (location.search || '')} replace />;
   }
