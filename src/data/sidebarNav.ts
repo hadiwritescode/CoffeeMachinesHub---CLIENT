@@ -54,6 +54,14 @@ export const SIDEBAR_SECTIONS: SidebarSection[] = [
       { label: 'Warranty', href: '/warranty' },
     ],
   },
+  {
+    title: 'Care & Spare Parts',
+    links: [
+      { label: 'Spare Parts Finder', href: '/spare-parts-finder' },
+      { label: 'Barista Care Guides', href: '/barista-care-guides' },
+      { label: 'Machine Care Tracker', href: '/machine-care-tracker' },
+    ],
+  },
 ];
 
 export const SIDEBAR_PRIMARY_LINKS: SidebarLink[] = [

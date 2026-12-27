@@ -7,6 +7,7 @@ import Footer from './components/Footer';
 import WhatsAppWidget from './components/WhatsAppWidget';
 import FeaturesBanner from './components/FeaturesBanner';
 import ScrollToTop from './components/ScrollToTop';
+import { PwaInstallBanner } from './components/PwaInstall';
 
 // Production lazy loading strategy
 const Home = React.lazy(() => import('./pages/Home'));
@@ -24,6 +25,9 @@ const CafeSetupMatcher = React.lazy(() => import('./pages/CafeSetupMatcher'));
 const CoffeeMachineServiceBooking = React.lazy(() => import('./pages/CoffeeMachineServiceBooking'));
 const Warranty = React.lazy(() => import('./pages/Warranty'));
 const CafeSetupPackages = React.lazy(() => import('./pages/CafeSetupPackages'));
+const SparePartsFinder = React.lazy(() => import('./pages/SparePartsFinder'));
+const BaristaCareGuides = React.lazy(() => import('./pages/BaristaCareGuides'));
+const MachineCareTracker = React.lazy(() => import('./pages/MachineCareTracker'));
 const Cart = React.lazy(() => import('./pages/Cart'));
 const Login = React.lazy(() => import('./pages/Login'));
 const Profile = React.lazy(() => import('./pages/Profile'));
@@ -149,6 +153,7 @@ const LayoutWithHeaderFooter = ({ children }: { children?: React.ReactNode }) =>
       </div>
       
       <WhatsAppWidget />
+      <PwaInstallBanner />
     </div>
   );
 };
@@ -198,6 +203,9 @@ const AppContent = () => {
                   <Route path="/coffee-machine-service-booking" element={<CoffeeMachineServiceBooking />} />
                   <Route path="/warranty" element={<Warranty />} />
                   <Route path="/cafe-setup-packages" element={<CafeSetupPackages />} />
+                  <Route path="/spare-parts-finder" element={<SparePartsFinder />} />
+                  <Route path="/barista-care-guides" element={<BaristaCareGuides />} />
+                  <Route path="/machine-care-tracker" element={<MachineCareTracker />} />
                   <Route path="/brands/:slug" element={<LandingPage />} />
                   <Route path="/cart" element={<Cart />} />
                   <Route path="/login" element={<Login />} />

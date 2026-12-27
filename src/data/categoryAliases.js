@@ -18,6 +18,8 @@ export const CATEGORY_ALIASES = {
   'drinkware': 'accessories',
   'drink-ware': 'accessories',
   'serveware': 'accessories',
+  'parts-spares': 'accessories',
+  'cleaning-supplies': 'accessories',
   'cups': 'accessories',
   'mugs': 'accessories',
 };

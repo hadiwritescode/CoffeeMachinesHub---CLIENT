@@ -19,6 +19,9 @@ const HUB_LINKS = [
   { title: 'Warranty', path: '/warranty', text: 'Approved 6 months service warranty, delivery and training terms.' },
   { title: 'Showroom demo', path: '/book-showroom-demo', text: 'See machines at the Lahore or Islamabad showroom.' },
   { title: 'Café setup packages', path: '/cafe-setup-packages', text: 'Turnkey machine and grinder bundles, Price on Request.' },
+  { title: 'Spare parts finder', path: '/spare-parts-finder', text: 'Match commercial spare parts to a catalog machine or grinder.' },
+  { title: 'Barista care guides', path: '/barista-care-guides', text: 'English and Urdu backflush, grinder and troubleshooting guides.' },
+  { title: 'Machine care tracker', path: '/machine-care-tracker', text: 'Track warranty dates and daily café maintenance on this device.' },
 ];
 
 const Services: React.FC = () => {
