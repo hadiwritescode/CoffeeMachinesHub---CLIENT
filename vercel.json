@@ -135,7 +135,7 @@
           "value": "Drinkware"
         }
       ],
-      "destination": "/category/accessories",
+      "destination": "/category/accessories?subcategory=",
       "permanent": true
     },
     {
@@ -147,7 +147,7 @@
           "value": "Drinkware"
         }
       ],
-      "destination": "/category/accessories",
+      "destination": "/category/accessories?subcategory=",
       "permanent": true
     }
   ],
