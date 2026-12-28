@@ -5,8 +5,9 @@
 //
 // Vercel serves /shop from dist/shop.html, /blogs/<slug> from dist/blogs/<slug>.html,
 // /category/<slug> from dist/category/<slug>.html and /product/<id> from
-// dist/product/<id>.html through explicit rewrites in vercel.json. Every other path
-// (including products and posts saved later in Admin) falls through to the SPA.
+// dist/product/<id>.html through explicit rewrites in vercel.json. Unknown
+// /product/* and /blogs/* URLs must not rewrite to index.html; they fall through
+// to 404.html with HTTP 404, matching unknown top-level and /category/* paths.
 // It also writes sitemap.xml (dist/ and public/) from the same route list.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -463,6 +464,10 @@ const vercel = JSON.parse(readFileSync(resolve(process.cwd(), 'vercel.json'), 'u
 const rewrites = vercel.rewrites || [];
 if (vercel.cleanUrls) throw new Error('vercel.json must not use cleanUrls');
 if (rewrites.some((r) => String(r.source).startsWith('/((') && r.destination === '/index.html')) throw new Error('vercel.json must not rewrite unknown URLs to the homepage');
+if (rewrites.some((r) => {
+  const source = String(r.source);
+  return (source === '/product/:path*' || source === '/blogs/:path*' || source.startsWith('/product/:') || source.startsWith('/blogs/:')) && r.destination === '/index.html';
+})) throw new Error('vercel.json must not rewrite unknown /product/* or /blogs/* URLs to the homepage');
 if (!existsSync(resolve(dist, '404.html'))) throw new Error('dist/404.html is required so unknown URLs return a real 404');
 const rewriteMap = new Map(rewrites.map((r) => [r.source, r.destination]));
 const seenTitles = new Map();

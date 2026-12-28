@@ -45,7 +45,7 @@ Database tables, policies and storage buckets are in `database.sql`; see `SUPABA
 - `index.html` holds the default title, description, canonical, Open Graph / Twitter tags and `Store` + `WebSite` JSON-LD (with a SearchAction).
 - `src/utils/seo.ts` (`useSeo`) sets title, description, canonical, Open Graph, robots and JSON-LD per route (`Product`, `BlogPosting`, `FAQPage`, `BreadcrumbList`). Admin, cart, login and profile pages are `noindex`.
 - `public/robots.txt` and `public/sitemap.xml` are served as static files. Add new public pages to the sitemap and to `scripts/generate-route-html.mjs`.
-- `vercel.json` rewrites only extension-less app routes to `index.html`, so static files (robots.txt, sitemap.xml, /assets/*) are never replaced by the app shell.
+- `vercel.json` rewrites each prerendered public route to its own HTML file. App-only routes (`/cart`, `/login`, `/profile`, `/admin`) rewrite to `index.html`. Unknown URLs, including unknown `/product/*` and `/blogs/*` paths, return `404.html` with HTTP 404. Static files (robots.txt, sitemap.xml, /assets/*) are never replaced by the app shell.
 
 ## Content
 
