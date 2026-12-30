@@ -12,6 +12,30 @@
 
 The earlier Machines, Grinders and Accessories tiles used studio scene images (`hero-machines.jpg`, `commercial-grinder.jpg`, `cafe-equipment-bar.jpg`). Those files remain in place for other pages. No third-party stock photos were downloaded for these tiles. The previous Machines tile used the Unsplash photo `photo-1517686469429-8bdb88b9f907` (hands kneading dough), which has been removed from the site.
 
+## Homepage brand logos (`public/images/brands/`)
+
+Official brand marks, self-hosted. Transparent padding was trimmed for alignment. Artwork was not redrawn.
+
+| Brand | File | Source |
+| --- | --- | --- |
+| La Marzocco | la-marzocco.svg | Official header logo SVG from lamarzocco.com |
+| Nuova Simonelli | nuova-simonelli.svg | Official logo from nuovasimonelli.com |
+| Rancilio | rancilio.png | Official Rancilio logo PNG from ranciliogroup.com |
+| La Cimbali | la-cimbali.png | Wikimedia Commons `Lacimbali logo 2048x708.png`, credited to cimbali.com. The logo on cimbali.com itself is only 154×37. |
+| Faema | faema.svg | Official logo SVG from media.faema.com. The current official mark is a light wordmark, so it is shown on a dark tile. |
+| Casadio | casadio.png | Official black logo from casadio.com |
+| Victoria Arduino | victoria-arduino.svg | Official header logo SVG from victoriaarduino.com |
+| Synesso | synesso.svg | Official header logo SVG from synesso.com |
+| Carimali | carimali.svg | Official logo SVG from carimali.com |
+| La Spaziale | la-spaziale.png | Official logo PNG from laspaziale.com |
+| Sanremo | sanremo.png | Official black logo from sanremomachines.com |
+| Wega | wega.svg | Official logo SVG from wega.it |
+| Mahlkönig | mahlkonig.png | Official logo PNG from mahlkoenig.com |
+| Fiorenzato | fiorenzato.png | Official colour logo PNG from fiorenzato.com |
+| PUQpress | puqpress.png | Official logo PNG from puq.coffee |
+
+Wega and Synesso are shown because they are in the approved brand set. The current catalogue has no Wega or Synesso listings, so those logos link to shop search.
+
 ## Homepage buying-guide cards (`public/images/guides/`)
 
 | Card | File | Source |

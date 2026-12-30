@@ -52,10 +52,34 @@ export const INITIAL_CATEGORIES = [
   }
 ];
 
-// Commercial brands
-export const BRAND_LOGOS = [
-  'La Marzocco', 'Nuova Simonelli', 'Victoria Arduino', 'Faema', 'Sanremo', 'Rancilio', 'Mahlkönig', 'Fiorenzato', 'PUQpress'
+// Commercial brands shown on the homepage. Logo files are self-hosted official marks.
+export interface SuppliedBrand {
+  name: string;
+  logo: string;
+  href: string;
+  darkTile?: boolean;
+}
+
+export const SUPPLIED_BRANDS: SuppliedBrand[] = [
+  { name: 'La Marzocco', logo: '/images/brands/la-marzocco.svg', href: '/brands/la-marzocco' },
+  { name: 'Nuova Simonelli', logo: '/images/brands/nuova-simonelli.svg', href: '/brands/nuova-simonelli' },
+  { name: 'Rancilio', logo: '/images/brands/rancilio.png', href: '/brands/rancilio' },
+  { name: 'La Cimbali', logo: '/images/brands/la-cimbali.png', href: '/shop?search=La%20Cimbali' },
+  // Faema's current official site logo is a light wordmark made for dark headers.
+  { name: 'Faema', logo: '/images/brands/faema.svg', href: '/shop?search=Faema', darkTile: true },
+  { name: 'Casadio', logo: '/images/brands/casadio.png', href: '/shop?search=Casadio' },
+  { name: 'Victoria Arduino', logo: '/images/brands/victoria-arduino.svg', href: '/shop?search=Victoria%20Arduino' },
+  { name: 'Synesso', logo: '/images/brands/synesso.svg', href: '/shop?search=Synesso' },
+  { name: 'Carimali', logo: '/images/brands/carimali.svg', href: '/shop?search=Carimali' },
+  { name: 'La Spaziale', logo: '/images/brands/la-spaziale.png', href: '/shop?search=La%20Spaziale' },
+  { name: 'Sanremo', logo: '/images/brands/sanremo.png', href: '/shop?search=Sanremo' },
+  { name: 'Wega', logo: '/images/brands/wega.svg', href: '/shop?search=Wega' },
+  { name: 'Mahlkönig', logo: '/images/brands/mahlkonig.png', href: '/shop?search=Mahlk%C3%B6nig' },
+  { name: 'Fiorenzato', logo: '/images/brands/fiorenzato.png', href: '/shop?search=Fiorenzato' },
+  { name: 'PUQpress', logo: '/images/brands/puqpress.png', href: '/shop?search=PUQpress' },
 ];
+
+export const BRAND_LOGOS = SUPPLIED_BRANDS.map(brand => brand.name);
 
 export const FAQS: FAQItem[] = [
   {

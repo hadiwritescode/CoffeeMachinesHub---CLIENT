@@ -63,9 +63,6 @@ const Home: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-
-;
-
   const latestGuides = [...publishedBlogPosts]
     .sort((a, b) => {
       const aTime = Date.parse(a.isoDate || a.dateModified || a.date) || 0;
