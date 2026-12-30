@@ -12,6 +12,13 @@
 
 The earlier Machines, Grinders and Accessories tiles used studio scene images (`hero-machines.jpg`, `commercial-grinder.jpg`, `cafe-equipment-bar.jpg`). Those files remain in place for other pages. No third-party stock photos were downloaded for these tiles. The previous Machines tile used the Unsplash photo `photo-1517686469429-8bdb88b9f907` (hands kneading dough), which has been removed from the site.
 
+## Homepage buying-guide cards (`public/images/guides/`)
+
+| Card | File | Source |
+| --- | --- | --- |
+| Commercial coffee machines for cafés & restaurants | buying-guide-machine.webp | Catalogue photo `public/images/products/la-marzocco-gb5-x-av-2-group.jpg` |
+| Automatic coffee grinders & barista equipment | buying-guide-grinder.webp | Catalogue photo `public/images/products/fiorenzato-f64e.jpg`, cropped to the grinder |
+
 ## Commercial machine product photos (`public/images/products/`)
 
 Photographed commercial espresso machines, super-automatics and batch brewers added for `/category/commercial-coffee-machines`. Manufacturer logos may appear on the machines themselves. These files are catalog product photos used on the storefront listings.
