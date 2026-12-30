@@ -144,7 +144,7 @@ const LayoutWithHeaderFooter = ({ children }: { children?: React.ReactNode }) =>
         className="relative z-10"
         style={revealFooter ? { marginBottom: `${footerHeight}px` } : undefined}
       >
-        <main id="main-content" className="flex-grow min-h-screen">
+        <main id="main-content" tabIndex={-1} className="flex-grow min-h-screen outline-none">
           {children}
         </main>
         <FeaturesBanner />
