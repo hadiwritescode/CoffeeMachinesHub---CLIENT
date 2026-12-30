@@ -17,6 +17,7 @@ import { isQuoteProduct } from '../data/defaultProducts';
 import { productImageAlt } from '../data/productContent';
 import { BEST_SELLER_IDS, ESSENTIALS_IDS, productsByIds } from '../data/homeCatalog';
 import CommercialBuyerGuides from '../components/guides/CommercialBuyerGuides';
+import CafePlanningTools from '../components/CafePlanningTools';
 
 const Home: React.FC = () => {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
@@ -268,6 +269,8 @@ const Home: React.FC = () => {
                 </div>
             </div>
           </section>
+
+          <CafePlanningTools />
 
           <Consultation />
 
