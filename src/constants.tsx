@@ -23,25 +23,25 @@ export const INITIAL_CATEGORIES = [
   {
     title: 'Machines',
     items: ['Commercial Espresso Machines', 'Multi-Group Machines', 'Automatic', 'Manual Lever'],
-    image: `/images/categories/machines.jpg`,
+    image: `/images/categories/machines-product.webp`,
     video: ''
   },
   {
     title: 'Grinders',
     items: ['Automatic Coffee Grinders', 'Commercial Grinders', 'Burr Sets', 'Tampers & Dosing'],
-    image: `/images/categories/grinders.jpg`,
+    image: `/images/categories/grinders-product.webp`,
     video: ''
   },
   {
     title: 'Blenders',
     items: ['High-Performance', 'Commercial Blenders', 'Bar Blenders'],
-    image: `/images/categories/blenders.jpg`,
+    image: `/images/categories/blenders-product.webp`,
     video: ''
   },
   {
     title: 'Accessories',
     items: ['Barista Tools', 'Cleaning Supplies', 'Parts & Spares', 'Serveware'],
-    image: `/images/categories/accessories.jpg`,
+    image: `/images/categories/accessories-product.webp`,
     video: ''
   },
   {
