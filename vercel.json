@@ -1277,14 +1277,6 @@
     {
       "source": "/admin/:path*",
       "destination": "/index.html"
-    },
-    {
-      "source": "/product/:path*",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/blogs/:path*",
-      "destination": "/index.html"
     }
   ],
   "headers": [
